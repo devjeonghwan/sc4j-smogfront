@@ -1,0 +1,52 @@
+{
+ "asset": "seren-scrubber",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Drive",
+   "sheet": "seren-scrubber-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 192,
+   "frameHeight": 176
+  },
+  {
+   "name": "Work",
+   "sheet": "seren-scrubber-work",
+   "frames": 30,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 240,
+   "frameHeight": 228
+  },
+  {
+   "name": "DeployIn",
+   "sheet": "seren-scrubber-deploy-in",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 228
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "seren-scrubber-deploy-out",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 228
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-scrubber-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 256,
+   "frameHeight": 228
+  }
+ ]
+}

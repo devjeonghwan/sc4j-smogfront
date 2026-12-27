@@ -1,0 +1,43 @@
+{
+ "asset": "faber-runt",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-runt-idle",
+   "frames": 8,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 104,
+   "frameHeight": 92
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-runt-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 104,
+   "frameHeight": 96
+  },
+  {
+   "name": "Attack",
+   "sheet": "faber-runt-attack",
+   "frames": 8,
+   "seconds": 0.3,
+   "loop": false,
+   "frameWidth": 104,
+   "frameHeight": 92
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-runt-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 120,
+   "frameHeight": 100
+  }
+ ]
+}

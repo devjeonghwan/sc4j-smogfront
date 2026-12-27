@@ -1,0 +1,25 @@
+{
+ "asset": "faber-picket-deploy",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "DeployIn",
+   "sheet": "faber-picket-deploy-deploy-in",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 220,
+   "frameHeight": 204
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "faber-picket-deploy-deploy-out",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 220,
+   "frameHeight": 204
+  }
+ ]
+}

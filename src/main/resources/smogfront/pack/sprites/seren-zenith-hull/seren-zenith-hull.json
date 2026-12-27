@@ -1,0 +1,16 @@
+{
+ "asset": "seren-zenith-hull",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-zenith-hull-idle",
+   "frames": 1,
+   "seconds": 0,
+   "loop": false,
+   "frameWidth": 232,
+   "frameHeight": 200
+  }
+ ]
+}

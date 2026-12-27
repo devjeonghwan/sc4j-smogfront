@@ -1,0 +1,16 @@
+{
+ "asset": "faber-picket-deployed-hull",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-picket-deployed-hull-idle",
+   "frames": 45,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 164,
+   "frameHeight": 184
+  }
+ ]
+}

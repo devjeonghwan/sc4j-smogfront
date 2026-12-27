@@ -1,0 +1,19 @@
+{
+ "blocks": "caligo-rack-idle.blocks",
+ "frameWidth": 244,
+ "frameHeight": 148,
+ "columns": 30,
+ "rows": 1,
+ "anchor": {
+  "x": 100,
+  "y": 92
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Idle",
+ "seconds": 4.0,
+ "loop": true,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 3}, {"frame": 2}, {"wait": 3}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 3}, {"frame": 5}, {"wait": 3}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 3}, {"frame": 8}, {"wait": 3}, {"frame": 9}, {"wait": 2}, {"frame": 10}, {"wait": 3}, {"frame": 11}, {"wait": 3}, {"frame": 12}, {"wait": 2}, {"frame": 13}, {"wait": 3}, {"frame": 14}, {"wait": 3}, {"frame": 15}, {"wait": 2}, {"frame": 16}, {"wait": 3}, {"frame": 17}, {"wait": 3}, {"frame": 18}, {"wait": 2}, {"frame": 19}, {"wait": 3}, {"frame": 20}, {"wait": 3}, {"frame": 21}, {"wait": 2}, {"frame": 22}, {"wait": 3}, {"frame": 23}, {"wait": 3}, {"frame": 24}, {"wait": 2}, {"frame": 25}, {"wait": 3}, {"frame": 26}, {"wait": 3}, {"frame": 27}, {"wait": 2}, {"frame": 28}, {"wait": 3}, {"frame": 29}, {"wait": 3}, {"jump": "idle"}]
+ }
+}

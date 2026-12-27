@@ -1,0 +1,34 @@
+{
+ "asset": "faber-crawler-deployed",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-crawler-deployed-idle",
+   "frames": 80,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 404,
+   "frameHeight": 404
+  },
+  {
+   "name": "Work",
+   "sheet": "faber-crawler-deployed-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 404,
+   "frameHeight": 404
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-crawler-deployed-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 404,
+   "frameHeight": 404
+  }
+ ]
+}

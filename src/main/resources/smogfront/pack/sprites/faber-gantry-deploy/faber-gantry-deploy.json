@@ -1,0 +1,25 @@
+{
+ "asset": "faber-gantry-deploy",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "DeployIn",
+   "sheet": "faber-gantry-deploy-deploy-in",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 360,
+   "frameHeight": 432
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "faber-gantry-deploy-deploy-out",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 360,
+   "frameHeight": 432
+  }
+ ]
+}

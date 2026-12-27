@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-redoubt-turret-shadow.blocks",
+ "frameWidth": 236,
+ "frameHeight": 196,
+ "columns": 1,
+ "rows": 16,
+ "anchor": {
+  "x": 104,
+  "y": 120
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Shadow",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "shadow": [{"frame": 0}, {"wait": 30}, {"jump": "shadow"}]
+ }
+}

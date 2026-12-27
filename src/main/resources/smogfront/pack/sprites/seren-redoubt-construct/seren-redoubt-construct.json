@@ -1,0 +1,16 @@
+{
+ "asset": "seren-redoubt-construct",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Construct",
+   "sheet": "seren-redoubt-construct-construct",
+   "frames": 40,
+   "seconds": 4.0,
+   "loop": false,
+   "frameWidth": 200,
+   "frameHeight": 208
+  }
+ ]
+}

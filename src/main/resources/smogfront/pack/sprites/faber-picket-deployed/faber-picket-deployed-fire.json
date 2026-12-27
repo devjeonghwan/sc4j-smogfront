@@ -1,0 +1,21 @@
+{
+ "blocks": "faber-picket-deployed-fire.blocks",
+ "frameWidth": 164,
+ "frameHeight": 184,
+ "columns": 10,
+ "rows": 1,
+ "anchor": {
+  "x": 72,
+  "y": 108
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Fire",
+ "seconds": 0.5,
+ "loop": false,
+ "animations": {
+  "attack": [{"frame": 0}, {"wait": 1}, {"frame": 1}, {"wait": 1}, {"frame": 2}, {"wait": 1}, {"frame": 3}, {"wait": 1}, {"frame": 4}, {"wait": 1}, {"frame": 5}, {"wait": 1}, {"frame": 6}, {"wait": 1}, {"frame": 7}, {"wait": 1}, {"frame": 8}, {"wait": 1}, {"frame": 9}, {"wait": 1}, {"label": "attack-hold"}, {"frame": 9}, {"wait": 40}, {"jump": "attack-hold"}],
+  "refire": [{"frame": 0}, {"wait": 1}, {"frame": 1}, {"wait": 1}, {"frame": 2}, {"wait": 1}, {"frame": 3}, {"wait": 1}, {"frame": 4}, {"wait": 1}, {"frame": 5}, {"wait": 1}, {"frame": 6}, {"wait": 1}, {"frame": 7}, {"wait": 1}, {"frame": 8}, {"wait": 1}, {"frame": 9}, {"wait": 1}, {"label": "refire-hold"}, {"frame": 9}, {"wait": 40}, {"jump": "refire-hold"}],
+  "refire-again": [{"frame": 0}, {"wait": 1}, {"frame": 1}, {"wait": 1}, {"frame": 2}, {"wait": 1}, {"frame": 3}, {"wait": 1}, {"frame": 4}, {"wait": 1}, {"frame": 5}, {"wait": 1}, {"frame": 6}, {"wait": 1}, {"frame": 7}, {"wait": 1}, {"frame": 8}, {"wait": 1}, {"frame": 9}, {"wait": 1}, {"label": "refire-again-hold"}, {"frame": 9}, {"wait": 40}, {"jump": "refire-again-hold"}]
+ }
+}

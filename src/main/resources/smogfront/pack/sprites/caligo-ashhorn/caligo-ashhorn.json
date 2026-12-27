@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-ashhorn",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-ashhorn-idle",
+   "frames": 17,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 232,
+   "frameHeight": 196
+  },
+  {
+   "name": "Walk",
+   "sheet": "caligo-ashhorn-walk",
+   "frames": 8,
+   "seconds": 1.2,
+   "loop": true,
+   "frameWidth": 232,
+   "frameHeight": 196
+  },
+  {
+   "name": "Attack",
+   "sheet": "caligo-ashhorn-attack",
+   "frames": 8,
+   "seconds": 0.7,
+   "loop": false,
+   "frameWidth": 236,
+   "frameHeight": 204
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-ashhorn-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 232,
+   "frameHeight": 204
+  }
+ ]
+}

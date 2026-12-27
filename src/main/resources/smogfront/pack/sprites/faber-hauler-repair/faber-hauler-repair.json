@@ -1,0 +1,16 @@
+{
+ "asset": "faber-hauler-repair",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Work",
+   "sheet": "faber-hauler-repair-work",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 124,
+   "frameHeight": 108
+  }
+ ]
+}

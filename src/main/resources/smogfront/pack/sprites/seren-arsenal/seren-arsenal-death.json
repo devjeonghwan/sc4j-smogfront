@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-arsenal-death.blocks",
+ "frameWidth": 260,
+ "frameHeight": 156,
+ "columns": 28,
+ "rows": 1,
+ "anchor": {
+  "x": 112,
+  "y": 100
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Death",
+ "seconds": 1.8,
+ "loop": false,
+ "animations": {
+  "death": [{"frame": 0}, {"wait": 1}, {"frame": 1}, {"wait": 1}, {"frame": 2}, {"wait": 1}, {"frame": 3}, {"wait": 1}, {"frame": 4}, {"wait": 1}, {"frame": 5}, {"wait": 1}, {"frame": 6}, {"wait": 1}, {"frame": 7}, {"wait": 1}, {"frame": 8}, {"wait": 1}, {"frame": 9}, {"wait": 1}, {"frame": 10}, {"wait": 1}, {"frame": 11}, {"wait": 1}, {"frame": 12}, {"wait": 1}, {"frame": 13}, {"wait": 1}, {"frame": 14}, {"wait": 1}, {"frame": 15}, {"wait": 1}, {"frame": 16}, {"wait": 1}, {"frame": 17}, {"wait": 1}, {"frame": 18}, {"wait": 1}, {"frame": 19}, {"wait": 1}, {"frame": 20}, {"wait": 1}, {"frame": 21}, {"wait": 1}, {"frame": 22}, {"wait": 1}, {"frame": 23}, {"wait": 1}, {"frame": 24}, {"wait": 1}, {"frame": 25}, {"wait": 1}, {"frame": 26}, {"wait": 1}, {"frame": 27}, {"wait": 1}, {"end": true}]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-den",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-den-idle",
+   "frames": 32,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 220,
+   "frameHeight": 160
+  },
+  {
+   "name": "Work",
+   "sheet": "caligo-den-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 224,
+   "frameHeight": 160
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-den-death",
+   "frames": 16,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 228,
+   "frameHeight": 156
+  },
+  {
+   "name": "SetUp",
+   "sheet": "caligo-den-set-up",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 248,
+   "frameHeight": 188
+  }
+ ]
+}

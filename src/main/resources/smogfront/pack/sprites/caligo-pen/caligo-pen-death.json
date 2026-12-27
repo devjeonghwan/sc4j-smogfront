@@ -1,0 +1,19 @@
+{
+ "blocks": "caligo-pen-death.blocks",
+ "frameWidth": 316,
+ "frameHeight": 276,
+ "columns": 16,
+ "rows": 1,
+ "anchor": {
+  "x": 152,
+  "y": 160
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Death",
+ "seconds": 1.5,
+ "loop": false,
+ "animations": {
+  "death": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"frame": 8}, {"wait": 2}, {"frame": 9}, {"wait": 2}, {"frame": 10}, {"wait": 2}, {"frame": 11}, {"wait": 2}, {"frame": 12}, {"wait": 2}, {"frame": 13}, {"wait": 2}, {"frame": 14}, {"wait": 2}, {"frame": 15}, {"wait": 2}, {"end": true}]
+ }
+}

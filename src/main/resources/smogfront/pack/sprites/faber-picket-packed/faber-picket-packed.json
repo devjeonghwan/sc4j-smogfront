@@ -1,0 +1,34 @@
+{
+ "asset": "faber-picket-packed",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-picket-packed-idle",
+   "frames": 4,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 256,
+   "frameHeight": 220
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-picket-packed-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 256,
+   "frameHeight": 220
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-picket-packed-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 260,
+   "frameHeight": 232
+  }
+ ]
+}

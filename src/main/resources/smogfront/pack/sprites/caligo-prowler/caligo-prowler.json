@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-prowler",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-prowler-idle",
+   "frames": 13,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 88,
+   "frameHeight": 80
+  },
+  {
+   "name": "Walk",
+   "sheet": "caligo-prowler-walk",
+   "frames": 8,
+   "seconds": 0.8,
+   "loop": true,
+   "frameWidth": 104,
+   "frameHeight": 88
+  },
+  {
+   "name": "Attack",
+   "sheet": "caligo-prowler-attack",
+   "frames": 8,
+   "seconds": 0.5,
+   "loop": false,
+   "frameWidth": 132,
+   "frameHeight": 104
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-prowler-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 120,
+   "frameHeight": 112
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "asset": "seren-extractor-construct",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Construct",
+   "sheet": "seren-extractor-construct-construct",
+   "frames": 40,
+   "seconds": 4.0,
+   "loop": false,
+   "frameWidth": 184,
+   "frameHeight": 160
+  }
+ ]
+}

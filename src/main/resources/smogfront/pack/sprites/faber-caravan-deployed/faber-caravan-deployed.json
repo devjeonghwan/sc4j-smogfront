@@ -1,0 +1,25 @@
+{
+ "asset": "faber-caravan-deployed",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-caravan-deployed-idle",
+   "frames": 29,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 292,
+   "frameHeight": 272
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-caravan-deployed-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 296,
+   "frameHeight": 272
+  }
+ ]
+}

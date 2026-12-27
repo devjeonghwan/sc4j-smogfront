@@ -1,0 +1,19 @@
+{
+ "blocks": "caligo-drover-work.blocks",
+ "frameWidth": 188,
+ "frameHeight": 164,
+ "columns": 15,
+ "rows": 16,
+ "anchor": {
+  "x": 76,
+  "y": 90
+ },
+ "pixelsPerMetre": 42.67,
+ "texelsPerUnit": 2,
+ "clip": "Work",
+ "seconds": 1.0,
+ "loop": true,
+ "animations": {
+  "work": [{"frame": 0}, {"wait": 1}, {"frame": 1}, {"wait": 1}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 1}, {"frame": 4}, {"wait": 1}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 1}, {"frame": 7}, {"wait": 1}, {"frame": 8}, {"wait": 2}, {"frame": 9}, {"wait": 1}, {"frame": 10}, {"wait": 1}, {"frame": 11}, {"wait": 2}, {"frame": 12}, {"wait": 1}, {"frame": 13}, {"wait": 1}, {"frame": 14}, {"wait": 2}, {"jump": "work"}]
+ }
+}

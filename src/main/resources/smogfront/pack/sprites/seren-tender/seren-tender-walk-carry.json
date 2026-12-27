@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-tender-walk-carry.blocks",
+ "frameWidth": 116,
+ "frameHeight": 92,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 48,
+  "y": 42
+ },
+ "pixelsPerMetre": 42.67,
+ "texelsPerUnit": 2,
+ "clip": "WalkCarry",
+ "seconds": 1.0,
+ "loop": true,
+ "animations": {
+  "walk-carry": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"jump": "walk-carry"}]
+ }
+}

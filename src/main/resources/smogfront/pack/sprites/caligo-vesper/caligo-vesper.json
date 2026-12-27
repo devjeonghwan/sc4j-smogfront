@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-vesper",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-vesper-idle",
+   "frames": 19,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 148,
+   "frameHeight": 136
+  },
+  {
+   "name": "Walk",
+   "sheet": "caligo-vesper-walk",
+   "frames": 8,
+   "seconds": 1.2,
+   "loop": true,
+   "frameWidth": 156,
+   "frameHeight": 140
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-vesper-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 224,
+   "frameHeight": 196
+  },
+  {
+   "name": "Cast",
+   "sheet": "caligo-vesper-cast",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 176,
+   "frameHeight": 156
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "asset": "seren-bulwark",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-bulwark-idle",
+   "frames": 15,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 240,
+   "frameHeight": 212
+  },
+  {
+   "name": "Walk",
+   "sheet": "seren-bulwark-walk",
+   "frames": 8,
+   "seconds": 1.2,
+   "loop": true,
+   "frameWidth": 244,
+   "frameHeight": 216
+  },
+  {
+   "name": "Attack",
+   "sheet": "seren-bulwark-attack",
+   "frames": 8,
+   "seconds": 0.5,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 212
+  },
+  {
+   "name": "BraceIn",
+   "sheet": "seren-bulwark-brace-in",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 212
+  },
+  {
+   "name": "BraceIdle",
+   "sheet": "seren-bulwark-brace-idle",
+   "frames": 10,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 212,
+   "frameHeight": 188
+  },
+  {
+   "name": "BraceAttack",
+   "sheet": "seren-bulwark-brace-attack",
+   "frames": 8,
+   "seconds": 0.5,
+   "loop": false,
+   "frameWidth": 208,
+   "frameHeight": 184
+  },
+  {
+   "name": "BraceOut",
+   "sheet": "seren-bulwark-brace-out",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 212
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-bulwark-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 316,
+   "frameHeight": 276
+  }
+ ]
+}

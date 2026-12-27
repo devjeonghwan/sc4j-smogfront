@@ -1,0 +1,19 @@
+{
+ "blocks": "faber-picket-packed-idle.blocks",
+ "frameWidth": 256,
+ "frameHeight": 220,
+ "columns": 4,
+ "rows": 16,
+ "anchor": {
+  "x": 108,
+  "y": 140
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Idle",
+ "seconds": 2.0,
+ "loop": true,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 10}, {"frame": 1}, {"wait": 10}, {"frame": 2}, {"wait": 10}, {"frame": 3}, {"wait": 10}, {"jump": "idle"}]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "asset": "map-stack-stopped",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Still",
+   "sheet": "map-stack-stopped-still",
+   "frames": 1,
+   "seconds": 0,
+   "loop": false,
+   "frameWidth": 436,
+   "frameHeight": 456
+  }
+ ]
+}

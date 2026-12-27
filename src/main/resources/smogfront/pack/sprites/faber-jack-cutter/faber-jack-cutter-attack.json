@@ -1,0 +1,21 @@
+{
+ "blocks": "faber-jack-cutter-attack.blocks",
+ "frameWidth": 288,
+ "frameHeight": 252,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 132,
+  "y": 138
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Attack",
+ "seconds": 0.8,
+ "loop": false,
+ "animations": {
+  "attack": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"label": "attack-hold"}, {"frame": 7}, {"wait": 40}, {"jump": "attack-hold"}],
+  "refire": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"label": "refire-hold"}, {"frame": 7}, {"wait": 40}, {"jump": "refire-hold"}],
+  "refire-again": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"label": "refire-again-hold"}, {"frame": 7}, {"wait": 40}, {"jump": "refire-again-hold"}]
+ }
+}

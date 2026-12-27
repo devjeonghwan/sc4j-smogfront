@@ -1,0 +1,19 @@
+{
+ "blocks": "map-husk-low-still.blocks",
+ "frameWidth": 256,
+ "frameHeight": 204,
+ "columns": 1,
+ "rows": 1,
+ "anchor": {
+  "x": 128,
+  "y": 104
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Still",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 30}, {"jump": "idle"}]
+ }
+}

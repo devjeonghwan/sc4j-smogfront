@@ -1,0 +1,52 @@
+{
+ "asset": "seren-zenith",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Drive",
+   "sheet": "seren-zenith-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 428,
+   "frameHeight": 348
+  },
+  {
+   "name": "Fire",
+   "sheet": "seren-zenith-fire",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 308,
+   "frameHeight": 308
+  },
+  {
+   "name": "DeployIn",
+   "sheet": "seren-zenith-deploy-in",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 448,
+   "frameHeight": 392
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "seren-zenith-deploy-out",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 452,
+   "frameHeight": 392
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-zenith-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 432,
+   "frameHeight": 364
+  }
+ ]
+}

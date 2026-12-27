@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "test",
+  "acts": [
+    {
+      "id": "test-act-1",
+      "name": {"en": "Test Act 1", "ko": "시험용 막 1"},
+      "faction": "smogfront:seren",
+      "missions": [
+        {
+          "id": "test-1",
+          "name": {"en": "Test Mission 1", "ko": "시험용 임무 1"},
+          "summary": {
+            "en": "Test content. Bring the squad along the road to the marked place.",
+            "ko": "시험용 내용입니다. 분대를 길을 따라 표시된 곳까지 데려가세요."
+          },
+          "map": "test-mission-1.json"
+        },
+        {
+          "id": "test-2",
+          "name": {"en": "Test Mission 2", "ko": "시험용 임무 2"},
+          "summary": {
+            "en": "Test content. Hold the place for 90 seconds with the units that came out of the first mission.",
+            "ko": "시험용 내용입니다. 첫 임무에서 살아남은 유닛으로 90초 동안 버티세요."
+          },
+          "map": "test-mission-2.json"
+        }
+      ]
+    },
+    {
+      "id": "test-act-2",
+      "name": {"en": "Test Act 2", "ko": "시험용 막 2"},
+      "faction": "smogfront:faber",
+      "missions": [
+        {
+          "id": "test-3",
+          "name": {"en": "Test Mission 3", "ko": "시험용 임무 3"},
+          "summary": {
+            "en": "Test content. Opens when the depot of the first mission was taken. The same map as the second one.",
+            "ko": "시험용 내용입니다. 첫 임무에서 보급소를 확보하면 열립니다. 두 번째 임무와 같은 맵입니다."
+          },
+          "map": "test-mission-2.json",
+          "unlock": "chosen"
+        }
+      ]
+    }
+  ]
+}

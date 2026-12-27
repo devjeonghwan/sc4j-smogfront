@@ -1,0 +1,15 @@
+plugins {
+    // The version is sc4jVersion of gradle.properties (settings.gradle).
+    id 'org.fogofwarlabs.sc4j.mod'
+}
+
+tasks.named('javadoc', Javadoc) {
+    options.addBooleanOption('Xdoclint:all,-missing', true)
+    options.addBooleanOption('Werror', true)
+    options.tags('apiNote:a:API Note:', 'implSpec:a:Implementation Requirements:', 'implNote:a:Implementation Note:')
+}
+
+sc4jMod {
+    // The licences of the fonts and the recordings join LICENSE and NOTICE in META-INF/.
+    licenses.setFrom(files('LICENSE', 'NOTICE', 'licenses/CC0-1.0.txt', 'licenses/Pretendard-OFL-1.1.txt'))
+}

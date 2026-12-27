@@ -1,0 +1,19 @@
+{
+ "blocks": "faber-picket-packed-drive.blocks",
+ "frameWidth": 256,
+ "frameHeight": 220,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 108,
+  "y": 140
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Drive",
+ "seconds": 1.0,
+ "loop": true,
+ "animations": {
+  "walk": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 3}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 3}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 3}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 3}, {"jump": "walk"}]
+ }
+}

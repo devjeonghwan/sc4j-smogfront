@@ -1,0 +1,25 @@
+{
+ "asset": "faber-jack",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Drive",
+   "sheet": "faber-jack-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 156,
+   "frameHeight": 132
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-jack-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 180,
+   "frameHeight": 148
+  }
+ ]
+}

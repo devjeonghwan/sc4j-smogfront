@@ -1,0 +1,19 @@
+{
+ "blocks": "faber-workshop-deployed-idle.blocks",
+ "frameWidth": 308,
+ "frameHeight": 288,
+ "columns": 78,
+ "rows": 1,
+ "anchor": {
+  "x": 140,
+  "y": 176
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Idle",
+ "seconds": 4.0,
+ "loop": true,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 1}, {"frame": 1}, {"wait": 1}, {"frame": 2}, {"wait": 1}, {"frame": 3}, {"wait": 1}, {"frame": 4}, {"wait": 1}, {"frame": 5}, {"wait": 1}, {"frame": 6}, {"wait": 1}, {"frame": 7}, {"wait": 1}, {"frame": 8}, {"wait": 1}, {"frame": 9}, {"wait": 1}, {"frame": 10}, {"wait": 1}, {"frame": 11}, {"wait": 1}, {"frame": 12}, {"wait": 1}, {"frame": 13}, {"wait": 1}, {"frame": 14}, {"wait": 1}, {"frame": 15}, {"wait": 1}, {"frame": 16}, {"wait": 1}, {"frame": 17}, {"wait": 1}, {"frame": 18}, {"wait": 1}, {"frame": 19}, {"wait": 1}, {"frame": 20}, {"wait": 1}, {"frame": 21}, {"wait": 1}, {"frame": 22}, {"wait": 1}, {"frame": 23}, {"wait": 1}, {"frame": 24}, {"wait": 1}, {"frame": 25}, {"wait": 1}, {"frame": 26}, {"wait": 1}, {"frame": 27}, {"wait": 1}, {"frame": 28}, {"wait": 1}, {"frame": 29}, {"wait": 1}, {"frame": 30}, {"wait": 1}, {"frame": 31}, {"wait": 1}, {"frame": 32}, {"wait": 1}, {"frame": 33}, {"wait": 1}, {"frame": 34}, {"wait": 1}, {"frame": 35}, {"wait": 1}, {"frame": 36}, {"wait": 1}, {"frame": 37}, {"wait": 1}, {"frame": 38}, {"wait": 2}, {"frame": 39}, {"wait": 1}, {"frame": 40}, {"wait": 1}, {"frame": 41}, {"wait": 1}, {"frame": 42}, {"wait": 1}, {"frame": 43}, {"wait": 1}, {"frame": 44}, {"wait": 1}, {"frame": 45}, {"wait": 1}, {"frame": 46}, {"wait": 1}, {"frame": 47}, {"wait": 1}, {"frame": 48}, {"wait": 1}, {"frame": 49}, {"wait": 1}, {"frame": 50}, {"wait": 1}, {"frame": 51}, {"wait": 1}, {"frame": 52}, {"wait": 1}, {"frame": 53}, {"wait": 1}, {"frame": 54}, {"wait": 1}, {"frame": 55}, {"wait": 1}, {"frame": 56}, {"wait": 1}, {"frame": 57}, {"wait": 1}, {"frame": 58}, {"wait": 1}, {"frame": 59}, {"wait": 1}, {"frame": 60}, {"wait": 1}, {"frame": 61}, {"wait": 1}, {"frame": 62}, {"wait": 1}, {"frame": 63}, {"wait": 1}, {"frame": 64}, {"wait": 1}, {"frame": 65}, {"wait": 1}, {"frame": 66}, {"wait": 1}, {"frame": 67}, {"wait": 1}, {"frame": 68}, {"wait": 1}, {"frame": 69}, {"wait": 1}, {"frame": 70}, {"wait": 1}, {"frame": 71}, {"wait": 1}, {"frame": 72}, {"wait": 1}, {"frame": 73}, {"wait": 1}, {"frame": 74}, {"wait": 1}, {"frame": 75}, {"wait": 1}, {"frame": 76}, {"wait": 1}, {"frame": 77}, {"wait": 2}, {"jump": "idle"}]
+ }
+}

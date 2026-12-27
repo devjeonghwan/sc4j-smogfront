@@ -1,0 +1,16 @@
+{
+ "asset": "seren-redoubt-hull",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-redoubt-hull-idle",
+   "frames": 33,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 152,
+   "frameHeight": 128
+  }
+ ]
+}

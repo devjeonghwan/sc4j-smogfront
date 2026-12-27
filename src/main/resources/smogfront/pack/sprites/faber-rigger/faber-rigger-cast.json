@@ -1,0 +1,19 @@
+{
+ "blocks": "faber-rigger-cast.blocks",
+ "frameWidth": 212,
+ "frameHeight": 180,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 96,
+  "y": 92
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Cast",
+ "seconds": 1.0,
+ "loop": false,
+ "animations": {
+  "cast": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"end": true}]
+ }
+}

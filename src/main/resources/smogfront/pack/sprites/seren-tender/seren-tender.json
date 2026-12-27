@@ -1,0 +1,52 @@
+{
+ "asset": "seren-tender",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-tender-idle",
+   "frames": 10,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 96,
+   "frameHeight": 88
+  },
+  {
+   "name": "Walk",
+   "sheet": "seren-tender-walk",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 104,
+   "frameHeight": 88
+  },
+  {
+   "name": "WalkCarry",
+   "sheet": "seren-tender-walk-carry",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 116,
+   "frameHeight": 92
+  },
+  {
+   "name": "Work",
+   "sheet": "seren-tender-work",
+   "frames": 15,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 140,
+   "frameHeight": 112
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-tender-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 124,
+   "frameHeight": 112
+  }
+ ]
+}

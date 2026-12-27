@@ -1,0 +1,16 @@
+{
+ "asset": "seren-airdock-construct",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Construct",
+   "sheet": "seren-airdock-construct-construct",
+   "frames": 40,
+   "seconds": 4.0,
+   "loop": false,
+   "frameWidth": 464,
+   "frameHeight": 320
+  }
+ ]
+}

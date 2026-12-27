@@ -1,0 +1,34 @@
+{
+ "asset": "faber-tap-packed",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-tap-packed-idle",
+   "frames": 4,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 316,
+   "frameHeight": 280
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-tap-packed-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 316,
+   "frameHeight": 280
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-tap-packed-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 332,
+   "frameHeight": 296
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "asset": "map-stack",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "map-stack-idle",
+   "frames": 80,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 436,
+   "frameHeight": 456
+  }
+ ]
+}

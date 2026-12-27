@@ -1,0 +1,19 @@
+{
+ "blocks": "map-vent-still.blocks",
+ "frameWidth": 140,
+ "frameHeight": 116,
+ "columns": 1,
+ "rows": 1,
+ "anchor": {
+  "x": 68,
+  "y": 60
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Still",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 30}, {"jump": "idle"}]
+ }
+}

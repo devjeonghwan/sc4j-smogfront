@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-zenith-hull-idle.blocks",
+ "frameWidth": 232,
+ "frameHeight": 200,
+ "columns": 1,
+ "rows": 16,
+ "anchor": {
+  "x": 104,
+  "y": 90
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Idle",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 30}, {"jump": "idle"}]
+ }
+}

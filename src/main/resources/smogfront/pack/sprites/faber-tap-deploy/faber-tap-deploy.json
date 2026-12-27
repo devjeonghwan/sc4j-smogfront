@@ -1,0 +1,25 @@
+{
+ "asset": "faber-tap-deploy",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "DeployIn",
+   "sheet": "faber-tap-deploy-deploy-in",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 280,
+   "frameHeight": 276
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "faber-tap-deploy-deploy-out",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 280,
+   "frameHeight": 276
+  }
+ ]
+}

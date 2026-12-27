@@ -1,0 +1,25 @@
+{
+ "asset": "faber-workshop-deploy",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "DeployIn",
+   "sheet": "faber-workshop-deploy-deploy-in",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 304,
+   "frameHeight": 288
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "faber-workshop-deploy-deploy-out",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 304,
+   "frameHeight": 288
+  }
+ ]
+}

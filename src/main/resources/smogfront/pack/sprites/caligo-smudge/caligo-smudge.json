@@ -1,0 +1,34 @@
+{
+ "asset": "caligo-smudge",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Work",
+   "sheet": "caligo-smudge-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 92,
+   "frameHeight": 88
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-smudge-death",
+   "frames": 16,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 128,
+   "frameHeight": 92
+  },
+  {
+   "name": "SetUp",
+   "sheet": "caligo-smudge-set-up",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 160,
+   "frameHeight": 136
+  }
+ ]
+}

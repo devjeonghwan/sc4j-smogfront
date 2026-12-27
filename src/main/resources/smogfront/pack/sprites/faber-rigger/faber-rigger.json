@@ -1,0 +1,43 @@
+{
+ "asset": "faber-rigger",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-rigger-idle",
+   "frames": 8,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 184,
+   "frameHeight": 160
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-rigger-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 184,
+   "frameHeight": 160
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-rigger-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 224,
+   "frameHeight": 196
+  },
+  {
+   "name": "Cast",
+   "sheet": "faber-rigger-cast",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 212,
+   "frameHeight": 180
+  }
+ ]
+}

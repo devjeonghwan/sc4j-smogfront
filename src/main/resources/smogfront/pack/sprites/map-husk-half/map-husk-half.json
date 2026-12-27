@@ -1,0 +1,16 @@
+{
+ "asset": "map-husk-half",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Still",
+   "sheet": "map-husk-half-still",
+   "frames": 1,
+   "seconds": 0,
+   "loop": false,
+   "frameWidth": 268,
+   "frameHeight": 228
+  }
+ ]
+}

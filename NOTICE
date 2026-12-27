@@ -1,0 +1,47 @@
+Smogfront
+Copyright 2026 Fog of War Labs (https://fogofwarlabs.org)
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE), except for the third-party material below.
+
+Third-party material
+====================
+
+The mod jar carries LICENSE, NOTICE, CC0-1.0.txt and Pretendard-OFL-1.1.txt (licenses/) in META-INF/.
+
+Fonts
+-----
+
+Pretendard by Kil Hyung-jin (https://github.com/orioncactus/pretendard), Medium and Bold
+  SIL Open Font License 1.1. Text: licenses/Pretendard-OFL-1.1.txt.
+  The font files are in assets/fonts/. The Hangul letters of the font sheets (smogfront/pack/fonts/) are drawn from them; the sheets are a
+  Modified Version of Pretendard and are distributed under this licence.
+
+Aileron by dotcolon (https://dotcolon.net/fonts/aileron), Regular
+  CC0 1.0 Universal. Text: licenses/CC0-1.0.txt.
+  The Latin letters of the font sheets are drawn from it.
+
+Recordings
+----------
+
+Recordings from OpenGameArt.org
+  CC0 1.0 Universal. Text: licenses/CC0-1.0.txt. Files under smogfront/pack/sounds/:
+
+  interface/click.wav
+    100 CC0 SFX by rubberduck (https://opengameart.org/content/100-cc0-sfx)
+  weapons/warden-rifle-1.wav, warden-rifle-2.wav, warden-rifle-3.wav
+    25 CC0 bang / firework SFX by rubberduck (https://opengameart.org/content/25-cc0-bang-firework-sfx)
+    The Free Firearm Sound Library by Ben Jaszczak et al. (https://opengameart.org/content/the-free-firearm-sound-library)
+  combat/vehicle-death-large-1.wav, vehicle-death-large-2.wav
+    100 CC0 SFX #2 by rubberduck (https://opengameart.org/content/100-cc0-sfx-2)
+    100 CC0 metal and wood SFX by rubberduck (https://opengameart.org/content/100-cc0-metal-and-wood-sfx)
+    68 Workshop Sounds by bart (https://opengameart.org/content/68-workshop-sounds)
+    Cannon fire by Thimras (https://opengameart.org/content/cannon-fire)
+    Explosions by EZduzziteh (https://opengameart.org/content/explosions-4)
+    Chunky Explosion by Joth (https://opengameart.org/content/chunky-explosion)
+    Mechanical Explosion by Spring Spring (https://opengameart.org/content/mechanical-explosion)
+
+Build tools (not in the mod jar)
+--------------------------------
+
+Gradle Wrapper (gradle/wrapper/gradle-wrapper.jar)
+  Apache License 2.0 (LICENSE of this repository holds the text).

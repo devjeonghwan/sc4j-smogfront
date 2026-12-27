@@ -1,0 +1,19 @@
+{
+ "blocks": "faber-skyhook-work.blocks",
+ "frameWidth": 408,
+ "frameHeight": 340,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 204,
+  "y": 172
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Work",
+ "seconds": 2.0,
+ "loop": false,
+ "animations": {
+  "work": [{"frame": 0}, {"wait": 5}, {"frame": 1}, {"wait": 5}, {"frame": 2}, {"wait": 5}, {"frame": 3}, {"wait": 5}, {"frame": 4}, {"wait": 5}, {"frame": 5}, {"wait": 5}, {"frame": 6}, {"wait": 5}, {"frame": 7}, {"wait": 5}, {"end": true}]
+ }
+}

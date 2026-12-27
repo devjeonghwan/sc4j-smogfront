@@ -1,0 +1,19 @@
+{
+ "blocks": "caligo-drover-idle.blocks",
+ "frameWidth": 180,
+ "frameHeight": 172,
+ "columns": 16,
+ "rows": 16,
+ "anchor": {
+  "x": 68,
+  "y": 94
+ },
+ "pixelsPerMetre": 42.67,
+ "texelsPerUnit": 2,
+ "clip": "Idle",
+ "seconds": 2.0,
+ "loop": true,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 3}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 3}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 3}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 3}, {"frame": 8}, {"wait": 2}, {"frame": 9}, {"wait": 3}, {"frame": 10}, {"wait": 2}, {"frame": 11}, {"wait": 3}, {"frame": 12}, {"wait": 2}, {"frame": 13}, {"wait": 3}, {"frame": 14}, {"wait": 2}, {"frame": 15}, {"wait": 3}, {"jump": "idle"}]
+ }
+}

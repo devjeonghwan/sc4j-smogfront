@@ -1,0 +1,16 @@
+{
+ "asset": "faber-jack-autocannon",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Fire",
+   "sheet": "faber-jack-autocannon-fire",
+   "frames": 8,
+   "seconds": 0.4,
+   "loop": false,
+   "frameWidth": 168,
+   "frameHeight": 144
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-pallbearer",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-pallbearer-idle",
+   "frames": 20,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 180,
+   "frameHeight": 156
+  },
+  {
+   "name": "Walk",
+   "sheet": "caligo-pallbearer-walk",
+   "frames": 8,
+   "seconds": 1.2,
+   "loop": true,
+   "frameWidth": 180,
+   "frameHeight": 152
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-pallbearer-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 288,
+   "frameHeight": 240
+  },
+  {
+   "name": "Cast",
+   "sheet": "caligo-pallbearer-cast",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 204,
+   "frameHeight": 168
+  }
+ ]
+}

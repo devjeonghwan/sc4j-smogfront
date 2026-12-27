@@ -1,0 +1,13 @@
+{
+ "blocks": "fx-weld-sparks.blocks",
+ "frameWidth": 36,
+ "frameHeight": 48,
+ "columns": 8,
+ "rows": 1,
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "anchor": {
+  "x": 18,
+  "y": 24
+ }
+}

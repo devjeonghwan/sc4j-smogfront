@@ -1,0 +1,13 @@
+{
+ "blocks": "fx-explosion-large.blocks",
+ "frameWidth": 168,
+ "frameHeight": 224,
+ "columns": 8,
+ "rows": 1,
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "anchor": {
+  "x": 84,
+  "y": 112
+ }
+}

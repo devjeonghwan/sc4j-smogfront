@@ -1,0 +1,19 @@
+{
+ "blocks": "faber-hauler-repair-work.blocks",
+ "frameWidth": 124,
+ "frameHeight": 108,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 56,
+  "y": 58
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Work",
+ "seconds": 1.0,
+ "loop": true,
+ "animations": {
+  "work": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"jump": "work"}]
+ }
+}

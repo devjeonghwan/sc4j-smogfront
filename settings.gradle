@@ -1,0 +1,53 @@
+pluginManagement {
+    // The engine checkout that the Gradle property sc4j.engine.dir names gives the mod plugin; without the property the published one.
+    def engineFolder = providers.gradleProperty('sc4j.engine.dir').getOrNull()
+    if (engineFolder != null) {
+        includeBuild(new File(file(engineFolder), 'build-logic'))
+    }
+    repositories {
+        mavenCentral()
+        // The snapshots of SC4J.
+        maven {
+            name = 'mavenCentralSnapshots'
+            url = 'https://central.sonatype.com/repository/maven-snapshots/'
+            mavenContent {
+                snapshotsOnly()
+            }
+            content {
+                includeGroupAndSubgroups('org.fogofwarlabs')
+            }
+        }
+    }
+    plugins {
+        // The published SC4J version: sc4jVersion in gradle.properties.
+        id 'org.fogofwarlabs.sc4j.mod' version "${sc4jVersion}"
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        // The snapshots of SC4J.
+        maven {
+            name = 'mavenCentralSnapshots'
+            url = 'https://central.sonatype.com/repository/maven-snapshots/'
+            mavenContent {
+                snapshotsOnly()
+            }
+            content {
+                includeGroupAndSubgroups('org.fogofwarlabs')
+            }
+        }
+    }
+}
+
+rootProject.name = 'smogfront'
+
+// The engine checkout that sc4j.engine.dir names gives the engine modules (org.fogofwarlabs.sc4j:*); without the property the published
+// ones of sc4jVersion.
+def engineFolder = providers.gradleProperty('sc4j.engine.dir').getOrNull()
+if (engineFolder != null) {
+    includeBuild(file(engineFolder)) {
+        name = 'sc4j'
+    }
+}

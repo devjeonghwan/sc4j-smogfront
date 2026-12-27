@@ -1,0 +1,34 @@
+{
+ "asset": "faber-workshop-deployed",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-workshop-deployed-idle",
+   "frames": 78,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 308,
+   "frameHeight": 288
+  },
+  {
+   "name": "Work",
+   "sheet": "faber-workshop-deployed-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 308,
+   "frameHeight": 288
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-workshop-deployed-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 316,
+   "frameHeight": 308
+  }
+ ]
+}

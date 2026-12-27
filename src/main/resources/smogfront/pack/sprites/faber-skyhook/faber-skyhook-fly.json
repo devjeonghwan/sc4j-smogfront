@@ -1,0 +1,20 @@
+{
+ "blocks": "faber-skyhook-fly.blocks",
+ "frameWidth": 408,
+ "frameHeight": 340,
+ "columns": 20,
+ "rows": 16,
+ "anchor": {
+  "x": 204,
+  "y": 172
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Fly",
+ "seconds": 2.0,
+ "loop": true,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"frame": 8}, {"wait": 2}, {"frame": 9}, {"wait": 2}, {"frame": 10}, {"wait": 2}, {"frame": 11}, {"wait": 2}, {"frame": 12}, {"wait": 2}, {"frame": 13}, {"wait": 2}, {"frame": 14}, {"wait": 2}, {"frame": 15}, {"wait": 2}, {"frame": 16}, {"wait": 2}, {"frame": 17}, {"wait": 2}, {"frame": 18}, {"wait": 2}, {"frame": 19}, {"wait": 2}, {"jump": "idle"}],
+  "walk": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"frame": 8}, {"wait": 2}, {"frame": 9}, {"wait": 2}, {"frame": 10}, {"wait": 2}, {"frame": 11}, {"wait": 2}, {"frame": 12}, {"wait": 2}, {"frame": 13}, {"wait": 2}, {"frame": 14}, {"wait": 2}, {"frame": 15}, {"wait": 2}, {"frame": 16}, {"wait": 2}, {"frame": 17}, {"wait": 2}, {"frame": 18}, {"wait": 2}, {"frame": 19}, {"wait": 2}, {"jump": "walk"}]
+ }
+}

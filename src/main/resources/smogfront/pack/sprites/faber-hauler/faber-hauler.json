@@ -1,0 +1,25 @@
+{
+ "asset": "faber-hauler",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Drive",
+   "sheet": "faber-hauler-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 256,
+   "frameHeight": 224
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-hauler-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 296,
+   "frameHeight": 260
+  }
+ ]
+}

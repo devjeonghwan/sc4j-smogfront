@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-nightjar",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Attack",
+   "sheet": "caligo-nightjar-attack",
+   "frames": 8,
+   "seconds": 0.8,
+   "loop": false,
+   "frameWidth": 392,
+   "frameHeight": 364
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-nightjar-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 392,
+   "frameHeight": 400
+  },
+  {
+   "name": "Dive",
+   "sheet": "caligo-nightjar-dive",
+   "frames": 8,
+   "seconds": 1.2,
+   "loop": false,
+   "frameWidth": 392,
+   "frameHeight": 336
+  },
+  {
+   "name": "Fly",
+   "sheet": "caligo-nightjar-fly",
+   "frames": 20,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 392,
+   "frameHeight": 368
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "asset": "faber-caravan-deploy",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "DeployIn",
+   "sheet": "faber-caravan-deploy-deploy-in",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 292,
+   "frameHeight": 272
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "faber-caravan-deploy-deploy-out",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 292,
+   "frameHeight": 272
+  }
+ ]
+}

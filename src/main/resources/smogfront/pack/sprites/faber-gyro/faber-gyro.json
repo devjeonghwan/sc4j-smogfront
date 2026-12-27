@@ -1,0 +1,34 @@
+{
+ "asset": "faber-gyro",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Attack",
+   "sheet": "faber-gyro-attack",
+   "frames": 14,
+   "seconds": 0.3,
+   "loop": false,
+   "frameWidth": 168,
+   "frameHeight": 140
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-gyro-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 276,
+   "frameHeight": 248
+  },
+  {
+   "name": "Fly",
+   "sheet": "faber-gyro-fly",
+   "frames": 20,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 160,
+   "frameHeight": 136
+  }
+ ]
+}

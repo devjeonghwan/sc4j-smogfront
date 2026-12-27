@@ -1,0 +1,16 @@
+{
+ "asset": "faber-jack-sensor",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-jack-sensor-idle",
+   "frames": 12,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 76,
+   "frameHeight": 68
+  }
+ ]
+}

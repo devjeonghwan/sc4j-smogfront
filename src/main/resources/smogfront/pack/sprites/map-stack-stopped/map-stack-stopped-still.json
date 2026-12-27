@@ -1,0 +1,19 @@
+{
+ "blocks": "map-stack-stopped-still.blocks",
+ "frameWidth": 436,
+ "frameHeight": 456,
+ "columns": 1,
+ "rows": 1,
+ "anchor": {
+  "x": 76,
+  "y": 392
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Still",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 30}, {"jump": "idle"}]
+ }
+}

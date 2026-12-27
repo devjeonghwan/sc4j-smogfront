@@ -1,0 +1,34 @@
+{
+ "asset": "faber-caravan-packed",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-caravan-packed-idle",
+   "frames": 4,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 320,
+   "frameHeight": 276
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-caravan-packed-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 320,
+   "frameHeight": 276
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-caravan-packed-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 336,
+   "frameHeight": 288
+  }
+ ]
+}

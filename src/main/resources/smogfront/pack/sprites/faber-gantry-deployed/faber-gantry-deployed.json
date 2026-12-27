@@ -1,0 +1,34 @@
+{
+ "asset": "faber-gantry-deployed",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-gantry-deployed-idle",
+   "frames": 66,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 328,
+   "frameHeight": 392
+  },
+  {
+   "name": "Work",
+   "sheet": "faber-gantry-deployed-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 328,
+   "frameHeight": 392
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-gantry-deployed-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 368,
+   "frameHeight": 392
+  }
+ ]
+}

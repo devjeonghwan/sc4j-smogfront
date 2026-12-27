@@ -1,0 +1,25 @@
+{
+ "asset": "faber-smelter-deploy",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "DeployIn",
+   "sheet": "faber-smelter-deploy-deploy-in",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 172,
+   "frameHeight": 368
+  },
+  {
+   "name": "DeployOut",
+   "sheet": "faber-smelter-deploy-deploy-out",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 172,
+   "frameHeight": 368
+  }
+ ]
+}

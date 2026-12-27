@@ -1,0 +1,34 @@
+{
+ "asset": "faber-yard-deployed",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-yard-deployed-idle",
+   "frames": 80,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 396,
+   "frameHeight": 312
+  },
+  {
+   "name": "Work",
+   "sheet": "faber-yard-deployed-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 396,
+   "frameHeight": 312
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-yard-deployed-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 396,
+   "frameHeight": 312
+  }
+ ]
+}

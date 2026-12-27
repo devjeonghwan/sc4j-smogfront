@@ -1,0 +1,21 @@
+{
+ "blocks": "seren-zenith-fire.blocks",
+ "frameWidth": 308,
+ "frameHeight": 308,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 104,
+  "y": 198
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Fire",
+ "seconds": 1.0,
+ "loop": false,
+ "animations": {
+  "attack": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"label": "attack-hold"}, {"frame": 7}, {"wait": 40}, {"jump": "attack-hold"}],
+  "refire": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"label": "refire-hold"}, {"frame": 7}, {"wait": 40}, {"jump": "refire-hold"}],
+  "refire-again": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"label": "refire-again-hold"}, {"frame": 7}, {"wait": 40}, {"jump": "refire-again-hold"}]
+ }
+}

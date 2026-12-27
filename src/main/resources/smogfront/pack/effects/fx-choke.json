@@ -1,0 +1,13 @@
+{
+ "blocks": "fx-choke.blocks",
+ "frameWidth": 96,
+ "frameHeight": 128,
+ "columns": 8,
+ "rows": 1,
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "anchor": {
+  "x": 48,
+  "y": 64
+ }
+}

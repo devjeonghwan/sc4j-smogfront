@@ -1,0 +1,16 @@
+{
+ "asset": "seren-foundry-construct",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Construct",
+   "sheet": "seren-foundry-construct-construct",
+   "frames": 40,
+   "seconds": 4.0,
+   "loop": false,
+   "frameWidth": 376,
+   "frameHeight": 456
+  }
+ ]
+}

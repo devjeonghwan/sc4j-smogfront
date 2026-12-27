@@ -1,0 +1,16 @@
+{
+ "asset": "seren-redoubt-turret",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Fire",
+   "sheet": "seren-redoubt-turret-fire",
+   "frames": 8,
+   "seconds": 0.5,
+   "loop": false,
+   "frameWidth": 208,
+   "frameHeight": 184
+  }
+ ]
+}

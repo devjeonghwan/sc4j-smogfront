@@ -1,0 +1,43 @@
+{
+ "asset": "faber-gleaner",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-gleaner-idle",
+   "frames": 8,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 164,
+   "frameHeight": 136
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-gleaner-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 160,
+   "frameHeight": 136
+  },
+  {
+   "name": "Work",
+   "sheet": "faber-gleaner-work",
+   "frames": 15,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 168,
+   "frameHeight": 144
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-gleaner-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 188,
+   "frameHeight": 164
+  }
+ ]
+}

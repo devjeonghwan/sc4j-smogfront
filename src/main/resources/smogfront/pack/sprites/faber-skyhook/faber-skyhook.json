@@ -1,0 +1,34 @@
+{
+ "asset": "faber-skyhook",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Work",
+   "sheet": "faber-skyhook-work",
+   "frames": 8,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 408,
+   "frameHeight": 340
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-skyhook-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 504,
+   "frameHeight": 492
+  },
+  {
+   "name": "Fly",
+   "sheet": "faber-skyhook-fly",
+   "frames": 20,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 408,
+   "frameHeight": 340
+  }
+ ]
+}

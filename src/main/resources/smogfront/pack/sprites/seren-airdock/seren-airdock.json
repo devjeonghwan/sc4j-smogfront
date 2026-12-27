@@ -1,0 +1,52 @@
+{
+ "asset": "seren-airdock",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-airdock-idle",
+   "frames": 80,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 348,
+   "frameHeight": 324
+  },
+  {
+   "name": "Work",
+   "sheet": "seren-airdock-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 348,
+   "frameHeight": 324
+  },
+  {
+   "name": "LockdownIn",
+   "sheet": "seren-airdock-lockdown-in",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 348,
+   "frameHeight": 300
+  },
+  {
+   "name": "LockdownOut",
+   "sheet": "seren-airdock-lockdown-out",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 348,
+   "frameHeight": 300
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-airdock-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 352,
+   "frameHeight": 304
+  }
+ ]
+}

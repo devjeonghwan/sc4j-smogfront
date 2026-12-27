@@ -1,0 +1,43 @@
+{
+ "asset": "seren-extractor",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Work",
+   "sheet": "seren-extractor-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 140,
+   "frameHeight": 124
+  },
+  {
+   "name": "LockdownIn",
+   "sheet": "seren-extractor-lockdown-in",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 140,
+   "frameHeight": 124
+  },
+  {
+   "name": "LockdownOut",
+   "sheet": "seren-extractor-lockdown-out",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 140,
+   "frameHeight": 124
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-extractor-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 156,
+   "frameHeight": 132
+  }
+ ]
+}

@@ -1,0 +1,993 @@
+{
+  "format": "sc4j-map",
+  "version": 1,
+  "name": "Bitterfen",
+  "tileset": "mire",
+  "grid": {
+    "shape": "square",
+    "cellWidth": 32,
+    "cellHeight": 32,
+    "columns": 128,
+    "rows": 128,
+    "walkDivisions": 4
+  },
+  "terrain": {
+    "legend": {
+      ".": {
+        "passable": [
+          "sc4j:ground"
+        ],
+        "buildable": true,
+        "elevation": 0
+      },
+      "p": {
+        "passable": [
+          "sc4j:ground"
+        ],
+        "buildable": true,
+        "elevation": 0
+      },
+      "r": {
+        "passable": [
+          "sc4j:ground"
+        ],
+        "buildable": true,
+        "elevation": 0
+      },
+      "m": {
+        "passable": [
+          "sc4j:ground"
+        ],
+        "buildable": true,
+        "elevation": 0
+      },
+      "h": {
+        "passable": [
+          "sc4j:ground"
+        ],
+        "buildable": false,
+        "elevation": 0
+      },
+      "~": {
+        "buildable": false,
+        "elevation": 0
+      }
+    },
+    "rows": [
+      "hhhhrrrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrrrhhhh",
+      "hhhrrrrrrrrrrrrrrrrrrrr......rrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrr......rrrrrrrrrrrrrrrrrrrrhhh",
+      "rrrrrrrrrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrr..rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr......rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr..rrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrr............rrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrr............rrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrr..............rrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrr..................rrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "..rrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrr......................rrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrr..",
+      "...rrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrr........................rrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrr...",
+      "....rrrrrrrrrrrrrrrrrrrrrrrrrr...rr..rrppppprrrrrrrppppp................ppppprrrrrrrppppprr..rr...rrrrrrrrrrrrrrrrrrrrrrrrrr....",
+      "rr...rrrrrrrrrrrppppprrrrrrrrr.......pppppppppprrr.ppppp................ppppp.rrrpppppppppp.......rrrrrrrrrppppprrrrrrrrrrr...rr",
+      "rrr..rrrrrrrrrppppppprrrrrrrrrrr.....pppppppppppp....ppp................ppp....pppppppppppp.....rrrrrrrrrrrppppppprrrrrrrrr..rrr",
+      "rrr...rrrrrrrrpppppppppppppprrrrppppppppppppppppp..............................ppppppppppppppppprrrrpppppppppppppprrrrrrrr...rrr",
+      "rrr.....rrrrrrpppppppppppppppp..pppppppppppp........................................pppppppppppp..pppppppppppppppprrrrrr.....rrr",
+      "rrrr....rrrrrrpppppppppppppppp....pppppppp..............rrr..........rrr..............pppppppp....pppppppppppppppprrrrrr....rrrr",
+      "rrrr....rrrrrrppppppppp..............ppppp............rrrrrr........rrrrrr............ppppp..............ppppppppprrrrrr....rrrr",
+      "rrrr....rrrrrrppppppppp.............................rrrrrrr..........rrrrrrr.............................ppppppppprrrrrr....rrrr",
+      "rrrr....rrrrrrrrrpppppp............................rrrrrrr............rrrrrrr............................pppppprrrrrrrrr....rrrr",
+      "rrrr.....rrrrrrrrpppppp..........................rrrrrrr................rrrrrrr..........................pppppprrrrrrrr.....rrrr",
+      "rrrrr....rrrrrrrrppp.................rr..........rrrrr....................rrrrr..........rr.................ppprrrrrrrr....rrrrr",
+      "rrrrr....rrrrrrrrppp.......rr....rrrrrrrrrr.......rrr......................rrr.......rrrrrrrrrr....rr.......ppprrrrrrrr....rrrrr",
+      "rrrrr....rrrrrrr.ppp.......rrr...rrrrrrrrrrrr......................................rrrrrrrrrrrr...rrr.......ppp.rrrrrrr....rrrrr",
+      "rrrrrr...rrrrrr..ppp........rr...rrrrrrrrrrrrr....................................rrrrrrrrrrrrr...rr........ppp..rrrrrr...rrrrrr",
+      "rrrrrrr..rrrrrr...pp...............rrrrrrrrrrrrr................................rrrrrrrrrrrrr...............pp...rrrrrr..rrrrrrr",
+      "rrrrrrrrrrrrrr....pp................rrrrrrrrrrrrrrrrrr....................rrrrrrrrrrrrrrrrrr................pp....rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr.........rr.............rrrrrrrrrrrrrrrrrrrr............rrrrrrrrrrrrrrrrrrrr.............rr.........rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr.........rrrrr...........rrrrrrrrrrrrrrrrrrrrr........rrrrrrrrrrrrrrrrrrrrr...........rrrrr.........rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr...ppmm..rrrrr........ppppprrrrrrrrrrrrrrrrrrr........rrrrrrrrrrrrrrrrrrrppppp........rrrrr..mmpp...rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr...ppmmm.rrrrrr.......ppppppprrrrrrrrrrrrrrrr..........rrrrrrrrrrrrrrrrppppppp.......rrrrrr.mmmpp...rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrpppmmmmrrrrrrrr...ppppppppprrrrrrrrrrrrrrrr..........rrrrrrrrrrrrrrrrppppppppp...rrrrrrrrmmmmppprrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrpppmmmmrrrrrrrrrrrppppppppp.rrrrrrrrrrrrr..............rrrrrrrrrrrrr.ppppppppprrrrrrrrrrrmmmmppprrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrpppmmmmrrrrrrrrrrrppppppppp..rrrrrrrrrr..................rrrrrrrrrr..ppppppppprrrrrrrrrrrmmmmppprrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrppppmmm.rrrrrrrrrrrppppppppp..rrrrrrrrrr..................rrrrrrrrrr..ppppppppprrrrrrrrrrr.mmmpppprrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrppppp....rrrrrrrrrrpppppp.....rrrrrrrrrrr................rrrrrrrrrrr.....pppppprrrrrrrrrr....ppppprrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrrrrpppppp........rrrrrrrr................rrrrrrrr........pppppprrrrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrrrrrppppp...........rrrrr................rrrrr...........ppppprrrrrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrrrr..pppp.............rrr................rrr.............pppp..rrrrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrr....pppp................................................pppp....rrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppp....rrrrrrrrrr....pp....................................................pp....rrrrrrrrrr....ppppprrrrrrrrrrrrr",
+      ".rrrrrrrrrrrrppppp....rrrrrrrrrr....pp.rr..............................................rr.pp....rrrrrrrrrr....ppppprrrrrrrrrrrr.",
+      ".....rrrrrrrrrrrrpp....rrrrrrrr.......rrr..............................................rrr.......rrrrrrrr....pprrrrrrrrrrrr.....",
+      ".....rrrrrrrrrrrrpppp..rrrrrrrr.......rrr.....................mmmm.....................rrr.......rrrrrrrr..pppprrrrrrrrrrrr.....",
+      ".......rrrrrrrrrrpppp...rrrrrr.......pprrr..........rrr....mmmmmmmmmm....rrr..........rrrpp.......rrrrrr...pppprrrrrrrrrr.......",
+      "........rrrrrrrrrpppp...rr..rr.......pprrrr.........rrrr..mmmmmmmmmmmm..rrrr.........rrrrpp.......rr..rr...pppprrrrrrrrr........",
+      "rr........rrrrrrrr......rr.........pppprrrrr.....ppppprrmmmmmmmmmmmmmmmmrrppppp.....rrrrrpppp.........rr......rrrrrrrr........rr",
+      "rrr.......rrrrrrrr.................pppprrrrr.....pppppppmmmmmmmmmmmmmmmmppppppp.....rrrrrpppp.................rrrrrrrr.......rrr",
+      "rrmmmm....rrrrrrrrrpppp............pppprrrrr..ppppppppppmmmmmmmmmmmmmmmmpppppppppp..rrrrrpppp............pppprrrrrrrrr....mmmmrr",
+      "mmmmmmm.....mmmmmmmpppp............pppppppppppppppppppppmmmmmmmmmmmmmmmmppppppppppppppppppppp............ppppmmmmmmm.....mmmmmmm",
+      "mmmmmmmm...mmmmmmmmmmpp............pppppppppppppppppppppmmmmmh~~~~hmmmmmppppppppppppppppppppp............ppmmmmmmmmmm...mmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmm............ppppppppppppppppppppprrhhh~~~~~~hhhrrppppppppppppppppppppp............mmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmm.....pp.....pppppppppmmpppppppppprh~~~~~~~~~~~~hrppppppppppmmppppppppp.....pp.....mmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm..pppp...ppppppppmmmmmmmmppppprrh~~~~~~~~~~~~~~hrrpppppmmmmmmmmpppppppp...pppp..mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmmmmpppp...ppppppppmmmmmmmmppprrrr~~~~~~~~~~~~~~~~rrrrpppmmmmmmmmpppppppp...ppppmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "hhmmmmmmmmmmmmmmmmmmmmmmmmpppp...pppppppmmmmmmmmmmmmrrr~~~~~~~~~~~~~~~~~~rrrmmmmmmmmmmmmppppppp...ppppmmmmmmmmmmmmmmmmmmmmmmmmhh",
+      "~hhhmmhhhh~~~~mmm~~~~mmmmmpppp...pppppppmmmmmmmmmmrrr~~~~~~~~~~~~~~~~~~~~~~rrrmmmmmmmmmmppppppp...ppppmmmmm~~~~mmm~~~~hhhhmmhhh~",
+      "~~~hhhh~~~~~~~~~~~~~~~~mmmmmppm...ppppppmmmmmmmmmrrr~~~~~~~~~~~~~~~~~~~~~~~~rrrmmmmmmmmmpppppp...mppmmmmm~~~~~~~~~~~~~~~~hhhh~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmmpppppmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmmpppppmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmmpppppmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmpppppmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmppppppppppmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmppppppppppmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmppppppppppppmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmppppppppppppmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmppppppppppppmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmppppppppppppmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmppppppppppmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmppppppppppmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmmpppppmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmpppppmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmmpppppmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmmpppppmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~",
+      "~~~hhhh~~~~~~~~~~~~~~~~mmmmmppm...ppppppmmmmmmmmmrrr~~~~~~~~~~~~~~~~~~~~~~~~rrrmmmmmmmmmpppppp...mppmmmmm~~~~~~~~~~~~~~~~hhhh~~~",
+      "~hhhmmhhhh~~~~mmm~~~~mmmmmpppp...pppppppmmmmmmmmmmrrr~~~~~~~~~~~~~~~~~~~~~~rrrmmmmmmmmmmppppppp...ppppmmmmm~~~~mmm~~~~hhhhmmhhh~",
+      "hhmmmmmmmmmmmmmmmmmmmmmmmmpppp...pppppppmmmmmmmmmmmmrrr~~~~~~~~~~~~~~~~~~rrrmmmmmmmmmmmmppppppp...ppppmmmmmmmmmmmmmmmmmmmmmmmmhh",
+      "mmmmmmmmmmmmmmmmmmmmmmmmmmpppp...ppppppppmmmmmmmmppprrrr~~~~~~~~~~~~~~~~rrrrpppmmmmmmmmpppppppp...ppppmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmmm..pppp...ppppppppmmmmmmmmppppprrh~~~~~~~~~~~~~~hrrpppppmmmmmmmmpppppppp...pppp..mmmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmm.....pp.....pppppppppmmpppppppppprh~~~~~~~~~~~~hrppppppppppmmppppppppp.....pp.....mmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmmmmmmmmmmmmmmmmm............ppppppppppppppppppppprrhhh~~~~~~hhhrrppppppppppppppppppppp............mmmmmmmmmmmmmmmmmmmmmmm",
+      "mmmmmmmm...mmmmmmmmmmpp............pppppppppppppppppppppmmmmmh~~~~hmmmmmppppppppppppppppppppp............ppmmmmmmmmmm...mmmmmmmm",
+      "mmmmmmm.....mmmmmmmpppp............pppppppppppppppppppppmmmmmmmmmmmmmmmmppppppppppppppppppppp............ppppmmmmmmm.....mmmmmmm",
+      "rrmmmm....rrrrrrrrrpppp............pppprrrrr..ppppppppppmmmmmmmmmmmmmmmmpppppppppp..rrrrrpppp............pppprrrrrrrrr....mmmmrr",
+      "rrr.......rrrrrrrr.................pppprrrrr.....pppppppmmmmmmmmmmmmmmmmppppppp.....rrrrrpppp.................rrrrrrrr.......rrr",
+      "rr........rrrrrrrr......rr.........pppprrrrr.....ppppprrmmmmmmmmmmmmmmmmrrppppp.....rrrrrpppp.........rr......rrrrrrrr........rr",
+      "........rrrrrrrrrpppp...rr..rr.......pprrrr.........rrrr..mmmmmmmmmmmm..rrrr.........rrrrpp.......rr..rr...pppprrrrrrrrr........",
+      ".......rrrrrrrrrrpppp...rrrrrr.......pprrr..........rrr....mmmmmmmmmm....rrr..........rrrpp.......rrrrrr...pppprrrrrrrrrr.......",
+      ".....rrrrrrrrrrrrpppp..rrrrrrrr.......rrr.....................mmmm.....................rrr.......rrrrrrrr..pppprrrrrrrrrrrr.....",
+      ".....rrrrrrrrrrrrpp....rrrrrrrr.......rrr..............................................rrr.......rrrrrrrr....pprrrrrrrrrrrr.....",
+      ".rrrrrrrrrrrrppppp....rrrrrrrrrr....pp.rr..............................................rr.pp....rrrrrrrrrr....ppppprrrrrrrrrrrr.",
+      "rrrrrrrrrrrrrppppp....rrrrrrrrrr....pp....................................................pp....rrrrrrrrrr....ppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrr....pppp................................................pppp....rrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrrrr..pppp.............rrr................rrr.............pppp..rrrrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrrrrrppppp...........rrrrr................rrrrr...........ppppprrrrrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrppppppp....rrrrrrrrrrpppppp........rrrrrrrr................rrrrrrrr........pppppprrrrrrrrrr....ppppppprrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrppppp....rrrrrrrrrrpppppp.....rrrrrrrrrrr................rrrrrrrrrrr.....pppppprrrrrrrrrr....ppppprrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrppppmmm.rrrrrrrrrrrppppppppp..rrrrrrrrrr..................rrrrrrrrrr..ppppppppprrrrrrrrrrr.mmmpppprrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrpppmmmmrrrrrrrrrrrppppppppp..rrrrrrrrrr..................rrrrrrrrrr..ppppppppprrrrrrrrrrrmmmmppprrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrpppmmmmrrrrrrrrrrrppppppppp.rrrrrrrrrrrrr..............rrrrrrrrrrrrr.ppppppppprrrrrrrrrrrmmmmppprrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrpppmmmmrrrrrrrr...ppppppppprrrrrrrrrrrrrrrr..........rrrrrrrrrrrrrrrrppppppppp...rrrrrrrrmmmmppprrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr...ppmmm.rrrrrr.......ppppppprrrrrrrrrrrrrrrr..........rrrrrrrrrrrrrrrrppppppp.......rrrrrr.mmmpp...rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr...ppmm..rrrrr........ppppprrrrrrrrrrrrrrrrrrr........rrrrrrrrrrrrrrrrrrrppppp........rrrrr..mmpp...rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr.........rrrrr...........rrrrrrrrrrrrrrrrrrrrr........rrrrrrrrrrrrrrrrrrrrr...........rrrrr.........rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr.........rr.............rrrrrrrrrrrrrrrrrrrr............rrrrrrrrrrrrrrrrrrrr.............rr.........rrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrr....pp................rrrrrrrrrrrrrrrrrr....................rrrrrrrrrrrrrrrrrr................pp....rrrrrrrrrrrrrr",
+      "rrrrrrr..rrrrrr...pp...............rrrrrrrrrrrrr................................rrrrrrrrrrrrr...............pp...rrrrrr..rrrrrrr",
+      "rrrrrr...rrrrrr..ppp........rr...rrrrrrrrrrrrr....................................rrrrrrrrrrrrr...rr........ppp..rrrrrr...rrrrrr",
+      "rrrrr....rrrrrrr.ppp.......rrr...rrrrrrrrrrrr......................................rrrrrrrrrrrr...rrr.......ppp.rrrrrrr....rrrrr",
+      "rrrrr....rrrrrrrrppp.......rr....rrrrrrrrrr.......rrr......................rrr.......rrrrrrrrrr....rr.......ppprrrrrrrr....rrrrr",
+      "rrrrr....rrrrrrrrppp.................rr..........rrrrr....................rrrrr..........rr.................ppprrrrrrrr....rrrrr",
+      "rrrr.....rrrrrrrrpppppp..........................rrrrrrr................rrrrrrr..........................pppppprrrrrrrr.....rrrr",
+      "rrrr....rrrrrrrrrpppppp............................rrrrrrr............rrrrrrr............................pppppprrrrrrrrr....rrrr",
+      "rrrr....rrrrrrppppppppp.............................rrrrrrr..........rrrrrrr.............................ppppppppprrrrrr....rrrr",
+      "rrrr....rrrrrrppppppppp..............ppppp............rrrrrr........rrrrrr............ppppp..............ppppppppprrrrrr....rrrr",
+      "rrrr....rrrrrrpppppppppppppppp....pppppppp..............rrr..........rrr..............pppppppp....pppppppppppppppprrrrrr....rrrr",
+      "rrr.....rrrrrrpppppppppppppppp..pppppppppppp........................................pppppppppppp..pppppppppppppppprrrrrr.....rrr",
+      "rrr...rrrrrrrrpppppppppppppprrrrppppppppppppppppp..............................ppppppppppppppppprrrrpppppppppppppprrrrrrrr...rrr",
+      "rrr..rrrrrrrrrppppppprrrrrrrrrrr.....pppppppppppp....ppp................ppp....pppppppppppp.....rrrrrrrrrrrppppppprrrrrrrrr..rrr",
+      "rr...rrrrrrrrrrrppppprrrrrrrrr.......pppppppppprrr.ppppp................ppppp.rrrpppppppppp.......rrrrrrrrrppppprrrrrrrrrrr...rr",
+      "....rrrrrrrrrrrrrrrrrrrrrrrrrr...rr..rrppppprrrrrrrppppp................ppppprrrrrrrppppprr..rr...rrrrrrrrrrrrrrrrrrrrrrrrrr....",
+      "...rrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrr........................rrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrr...",
+      "..rrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrr......................rrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrr..",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrr..................rrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrr..............rrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrr............rrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrr............rrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrr..rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr......rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr..rrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr...rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr....rrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrrrrrrrrr",
+      "hhhrrrrrrrrrrrrrrrrrrrr......rrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrr......rrrrrrrrrrrrrrrrrrrrhhh",
+      "hhhhrrrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhhrrrrrrrrrrrrrrrr.....rrrrrrrrrrrrrrrrrrhhhh"
+    ],
+    "tiles": [
+      " 135  135  221  260  250   77  106   77   48  106   77  106   48  106   48   77  106   48   77   48  106  106   86    0    0    1  108   84   77  106   48   77  106   48   77  106   48  106   77  106   48  106  212  135  135  178  135  135  221  178  215  106   77   48   48  106   48   77   77  106   48   77   48  106   48   77   77   48  106   48  106   48   77   48   77  106   77  169  135  135  221  135  178  221  135  258  106   77   48  106   77   48   77  106   77   48   77  106   48   48   59  107    2    0    2   54  106   48  106  106   48  106   48   48  106   48   77  106   77   48  106   77   48  208  256  221  135  178",
+      " 178  178  174  164  106   77   48  106   77   48   77   48   77   48  106   48  106   77   48  106   77   77  119  114    1    0    2   79   84  106   48   77  106   48   48  106   77   77   48   77  106   48  165  213  221  135  178  221  178  174  207   48  106  106   77   48   77  106   48   77  106  106   77   77  106   48  106  106   77   48  106   77   48   77   48   48   77  208  170  178  135  221  221  178  260  250   77   48  106   48  106   77   48  106   48   77  106   48   77   59  107    0    2    0   81   62   48  106   48   77   77   48  106  106   77   48  106   48   77  106   48   77  106   48  251  170  221  221",
+      " 166  252  207   77   48   48   77   48   77  106   48   77  106  106   77  106   48  106   48   77  106   48   77   61  114    0    2    0  108  113   77   48  106   77  106   48  106   48  106  106   48   77  106  208  256  221  221  178  135  172   77  106   77   77  106   77   48   77   48  106   48   48  106   48   48   77   48   48  106   77   48   77  106   77  106   77  106   48  255  135  178  178  135  217  164   48  106  106   77   77  106   48  106   48  106  106   48  106   59  107    1    0    1   52  120   77  106   77   77   48  106   77  106   77   48  106   48   48  106   77   77  106   77  106   77  208  209  252",
+      "  48   77   77   48  106   77  106   77   48   77  106   77  106   48   77  106   48  106   77   48   77  106   77   48  119   85    0    1    2   54   77  106   77   48  106   77   48  106   48   77  106   48   48   77  165  170  178  135  174  250  106   48   77   48  106   77  106   48  106   77  106   77   48   77   77  106   77  106   48   77   48  106   48  106   48  106   77   77  251  170  221  221  260  207   48  106   48   77   48   77  106   48   77   77   48   77   77   48   57    0    1    2   81  120   48  106   77  106   48  106   77  106   48   48  106   77   77  106   48  106   48  106   77   48  106   48   77  106",
+      "  77   48  106  106   48  106   48  106   77  106   48  106   48  106   77   48   77   77   48  106   77   77  106  106   48   61   85    2    0  112  106   48   48   77   48   48  106   77   48  106   77   77  106  106   48  165  166  209  250   48   77   48   48   77   77   48   48   77   48   77  106   48   77  106  106   48  106   77   48  106  106   48   77   77   48   77   48  106   48  251  166  252  164  106   48   77   48   77  106   48   77   77   48  106   77  106  106   77  115    2    2  110   91  106   77   48  106   48   77  106   77   48   77  106   48   48  106   48   77   77  106   77   48  106   48   77  106   77",
+      "  48  106   77   48   77   48   77   48  106   48   77  106   77   77   48   77  106  106  106   77   48  106   48   77   48  106  115    1  110  120   48   77  106  106   77  106   77   48  106   77   48   48  106   77  106   48  106   77  106   77   48   77  106  106   48  106   77  106   77  106   77   48  106   48   77   77   48   48   77   48   48   77   48   48  106  106   77   77  106   77  106  106   48   77  106   48   77  106   77  106  106  106   48   77   48   77   48   48  119   56    0   83   77  106   48  106   77   77   48   77   48  106   77   48   77   48   48  106   48  106   48   48  106   77   48  106   48   48",
+      "  77   48   77  106   48  106   48  106   77  106   48   77   48   48  106   77   48   77   77  106  106   77   77   48  106   77   90   85  108  113  106  106   48   77   48   77   48  106   77  106   77  106   77   48   77  106   77   77   48  106   77   48  106   77  106   48   48   77   48   77   88   80  109   80   51   51  109   55  106   77  106   77  106   77   48   77  106   48   77   48   77   48  106  106   77   77   48   77  106   77   77   48   77  106  106   48   77  106   59  107  110  120  106   48  106   77  106   48  106   77   48   77  106   77  106  106   77   48  106   48   77  106   48  106  106   77   77  106",
+      "  77  106   77  106   77  106   77  106   48   77   48  106  106   77   77   48   77   48  106   48   77   48  106   48  106   77   48   57    2   79   55   77   48  106   77   48  106   77   48  106   77   48   48   77   48   77   48  106   77   77  106   77   48  106   77   77  106   48   59   80   78    0    1    2    0    2    0   50  109   84  106   48   48   77   48   77   48   77   48   77  106   48   77   48  106   48   77  106   48  106   48  106   77   48   77  106   48   88   49    2  112  106   77  106   48  106   48   77  106   48  106   48   48   77   48   77  106  106   77   48  106   77  106   77   48   48  106   48",
+      "  48  106   48   77  106   48  106   77   77  106   77   48   77   48  106   48   77  106   48   77  106   48   77  106   77   48  106   90  114    2  108   51   55  106   48  106   77   48  106   77   48  106   77  106   77   48  106   77  106   48   48  106   48   77   48   48  106  117   49    0    2    1    0    2    1    0    1    2    1   79  113   77  106  106   48  106  106   77   48  106   48   77  106   48   77   48  106   77   48   77  106   77   48  106   77   88  109   78    2   81   62   77   48   77   48   77   77  106   48   77   77  106   77  106   77   48   77   48   48   77  106   48   48   77  106  106   48  106",
+      " 106   48  106  106   48   77  106   48   48  106   48   77  106   48   77   77   48   48   77  106   48   77   48   48  106  106   77  106   90   85    2    0  112   77  106   77   48  106   77  106   77   48  106   48  106   48   77  106   48   77   77   48   77   48   77  106   59  107    1    0    1    0    1    0    2    0    2    1    0    2  108  113   48   48   77   77   48   48   77  106   77  106   48   77   48   77  106   48  106   77   48  106  106   48   48   86    2    1   52  120  106   48  106   48   77   48  106   48   77  106  106   48  106   48   77  106   48   77  106  106   48   77  106  106   48  106   48   77",
+      "  77   48   77   48   77  106   48   77  106   77  106   77   48   77   48   48   77  106   48   77   77   48  106   77   77   48  106   77  106   61  114    2   54  106   77   48  106   48  106   48  106   77  106   48   77   77   48   77   48   48   77  106   48  106  117   80  107    2    0    1    2    2    2    0    1    2    1    0    1    0    2  108   51   55  106   48   77  106   48   77  106   77   48  106   48   77   48  106   77   48  106   48   77   48  106  115    1  110   91   77   48  106   77   48  106   77  106   77  106   48   48   77   48   77  106   48  106   48   48   77  106   77   77  106   48   77  106   77",
+      "  80   51  113   77  106   48  106   77   48   77   48   77  106  106   77  106  106   77  106   48   48   77   48   77  106   77   48   48  106   77   57    0   83   48  106   77   48   77   77   48   77  106   48   77   48  106   77   48  106  106   48   77  117  109   78    1    1    0    1    2    1    0    1    1    2    0    0    2    1    0    1    0    1  108  109   84  106   48  106   48  106   48  106   77  106   48  106   77   48  106   77   48  106  106   77   86    0   54   48  106   48   77  106   48   77  106   48  106   77   48   77  106   48   77   48   77   48   77  106   48   77  106  106   48   77   59  109   51",
+      "   2    2  108   84   77   77  106   48   77   48  106   48   77   48  106   77   77  106   48   77  106  106   48  106   77   48   77  106   77   48   86    2   54   77  106   48  106   48  106  106   48  106   77  106   48  106   77  106   48   77  106  131 1013   15   15   26    2    1    2    0    1    1    2    0    0    2    1    0    2    2    0    2   22   45   45  705   69  106   77   77   48  106   77   48  106   77   48  106   48  106   77  106   48   77   48   86    0   54  106   77  106   48   77  106   77  106   77   77   48  106   77  106   77  106   48  106  106   48   77  106   48   48   48   77  117   78    1    2",
+      " 118   85    0   79   55  106   77  106   48  106   77   48   77  106   48   77   48   48  106   48   77   48   77  106   48  106   77   48   77  106   57    2   79  113   59  109   80   55   73   94   65  123   94   94   98   77   48  106   77   48  131  121   18   33    3   31   11    1    0    1    2    1    0    1    2    0    2    1    0    0    2    7   17   33   18    3   93   98  106   48   77   48   77   73   94   65   94   65   94   98   88  109  109   55   59   49    2  112   48  106   77  106   48  106   48   77   48  106   77  106   48   77   48  106   77   77   48   77   48   77  106   77  106   88  107    2   81   60",
+      " 106   61   85    2  112  106   48  106   77   48   48  106   48   77  106  102   94   65   65   94   69  106  106   77   48   77  106  106   48   48   90   85    0   50  107    0   22  705   63   18   33   18   33   33   93   65  123   98   48   88 1040   25   33   18   33   18   27    2    1    0    2    0    2    0    1    1    0    1    2    0    1   24   18    3   33   33   44  880   55   77  102   94   94   92    3    3   33   33   18  122 1013   41    0   50  107    2   52  120  106   77   48  106   77   48  106   77  106  102   94   94   65  123   98   77   48   48  106  106   48   77  106   48   77   86    2  110  120   77",
+      " 106   77  119  114   79  113   77   77   48   77  106   77  106   48  131  121   18    3   33   18   93   69   48   48  106   77   48   48  106  106   77   61  648   15   15   45   17   18   33   18   33    3    3   18    3   33   18   93   94 1008    2   35   36   10    3   14    4    0    2    2    0    2    1    0    0    2    0    0    2    1    2   35   40    3   44   36   19    2  704   65   92   33    3   18   33    3   18    3   33   18   33   31   30   30   45  652   91   77   48   48  106   77   48   77  106   48  102   92   18    3   18    3   64   98  106   77   77   48   77  106   48   77   59   49  110   62   77   48",
+      "  48  106   48  115    0   79   84  106  106   48   77   48  106  106   71   18   33   18   33   18    3  122   65   94  123   94  123  123  127   77   48  131   63   33    3   18    3   18    3    3   18   33   18   33   18    3   18    3   44    4    1    2    1   35   21    4    0    1    1    0    2    1    0    2    2    0    1    2    0    2    0    2    5   36   19    1    0    2   20   10   18   18    3   33   18   33    3   33   18    3   33   18    3   33    3  122  127  106  106  131   94   65   65  123   94   94   92    3   33   33    3   18   33   68   48   77   48  106   77  106   48  117   49    2   54  106   48  106",
+      "  77   48   77  115    1    0   50   55   77   48   77   48   77   48  100   33    3   18    3   33    3   18   33    3   33   18    3   33   93   94 1072 1040   40   33   18    3   33   33   18   33   18    3   18   44   21   36    6    6   34    2    0    1    0    1    0    2   52   89   56    2    1    0    2    1    2    0    1    1    2   81   89   85    2    0    2    0    1    1    2   20    6   21   36   21   40   33   18   33    3   18    3    3   33   18   18   14  880 1076  123   63   18   18   33   33   18   33   18   33   18    3   18   33    3  126   77  106  106   77   48   77  117   78    2    0   54   77   77   48",
+      " 106   48  106   61  114    1    2  112   77  106  106  106   48  106   71    3   33    3   18   18   33   18   33    3   18   33    3   18   33   14   19    2   20   36   40   18    3   18   33    3   33    3   29   34    0    2    0    2    1    2    1    0    2    2   52   60  120  106  119   85    2    1    1    0    1    0    0    2   81   91   48   61   60   85    0    1    0    2    1    1    0    2    0    1    5   10    3   18    3   33   18   33   18   14    6   34    2   35   40   18   33    3    3   18    3   18   33    3   18    3   18    3   33  126   77   48   77   48  106   48  115    0    1   52   91  106   48  106",
+      " 106   77   48  106   86    2    0   54  106   77   48   77   48   77  129   18   18   33    3    3   33    3   18   44   21    6    6   36    6   19    0    1    1    0   20   21   21   10   18    3   33   14   19    1    2    1    0    2    0    2    2    1   81  118   91   48   77   48  106  115    1    0    2    1    0    1    2    1  112   77   48   77   48   90  118   85    2    0    2    0    2    1    0    2    2   20   10   18   33    3   14    6    6   19    2    0    1    0   20   21    6   36   21   21   40   33    3   18    3   18   33    3   18   68  106  106   48   77   77  106  115    1    2   54   77  106   77   77",
+      "  77   48   77  106  115    1    0   54   48   77   77   48   77  106  133  103   70   18   33   18    3   33   33   12    2    1    2    2    1    0    2    0    0    2    2    1    0   20   21    6   21   34    1    2    1    0    2    1    0    1    0   52  120   77   48  106   77   48   88  107    0    1    1    2    1    0    0    2   79   84  106  106   48  106   77  119  114    2    1    2    0    0    2    1    0    2   35    6   21    6    4    0    2    1    0    2    1    0    2    0    2    1    0    1    9    3   18   33    3   18   33  124   74  134   77   48  106  106   77   48   57    0    1  112  106   48  106   48",
+      "  48  106   77   48   86    0    2   79   55  106   48   77  106   77   48  106  133   99   18    3   33   18   18   42    0    2    1    1    0    1    1    2    1    1    0    0    2    2    0    1    0    2    0    2    0    2    1    0    2   81  118   91   48   77  106   77   48   88   49    1    2    1    0    2    0    2    1    1    0   50   84   77  106   77   48  106  119   89   85    0    1    2    1    0    1    2    1    0    1    2    1    2    0    2    1    2    0    2    1    0    1    0    1    2   24   18   33    3   18   33  124  105   77   48  106   77   77   48  106   88   78    2    0   83  106   77   48   77",
+      "  77   77  106   77   57    0    1    0   54   48   77  106   77   48   77   77   48  100    3   33   18    3   14   19    1    0    2    0    2    2    0    1    0    2    2    1    1  110   85    2    1    0    2    0    1    0    2    1  110   62   48  106   77   48  106  117   80   78    2    1    0    0    2    0    2    1    0    2    2    1   79   80   55   48  106   77   48   77   90   85    1    0    0    2    1    0    0    1    0   52   85    0    1    2    0    1    0    2    1    2    0    1    2    0   20   10   18   33   33    3   97  106   48  106   77  106   48   77   48  115    0    1    0  112   48   77   48  106",
+      " 106   48  106   48   90  114    2    1  112   77  106   77   48   77  106   48  106  100   33   18   29   36   34    0    2    1    0  110   56    0    1    2    1   52   89   60   60   91   90  118   60   60  114    1    2    0    1    2   79   55   77   48  106   59   80  107    0    0    1    2    1    2    1    2    1    0    1    0    1    0    0    2   79  109   55   77  106   48   88  107    2    1    2    1    0   52   60   60   89   62  119  118   60  118   85    2    1    0    0  110  114    2    0    1    2   20    6   40    3   33   68   48  106   77  106   48   77  106   48   86    1    2  110  120   77   48  106   77",
+      "  77  106   77   48   77   86    1    0  112  106   48   77  106   48  106   77   73  121   18    3   42    2    1    0    2    0   52  120   61   85    2    0  110   62   48   77   48  106   48   77  106   48   90  118  114    1    2    0    2   79   84   77   59   78    2    0    1    2    0    0    2    0    1    0    1    2    2    1    0    2    1    0    2    1  108  113  106  117   49    0    0    1    2   52  118   62   48  106   77   48  106   48   77  106   90  114    0    2   52   62  119  114    0    2    1    2    2   24   18   33   64   98   77  106   48   77  106   48   77   86    0    1   83  106  106   77   77   48",
+      " 106   48  106   77   48   57    0    1   83   48  106   48  106   77   48   88 1046   33   33    3   27    0    1    2    0    1   79   55   77   90   85    2   54   77  106   48   77   48   77  106   48   77  106  106  119   85    0    1    0    1   79   51  107    0    1    2    1    0    2    2    0    2    2    1    0    0    1    2    1    0    1    2    0    0    1   79   51   78    0    1    2    0   52   62   48  106   77   77   48  106   77   77  106   48   77   86    1  110  120   48  117   49    1    0    1    0    0    9    3   18    3  881  113  106   77   48  106   77  106  115    1    2  112   77  106   48  106  106",
+      "  77  106   48  106   77  119  114    0   83   77   48  106   77  106   48   57    5   25   18   33   27    2    0    1    2    0    2  108   55   59   49    1  108   84   48  106   48  106   48   48   77  106   48   77   48  119  118   56    2    0    1    2    1    2    1    2    0    1    0    1    2    1    0    2    1    2    0    0    2    1    0    2    0    2    0    2    0    1    1    2   81   89   91   48   77   77   48  106   48   77   48   48  106   77   59   49    2   79   84   88  107    0    2    0    2    1    1    9    3   18   44   19   54   48  106   77   48   77   48   86    2  110   91   48   48   77   77   48",
+      "  48   77   77   48   48   77  119   60  120  106   48   77  106   48  117  107    0   39   18   33   12    2    2    0    1    1    2    1  108   78    0    1    0   50   80   84   77   48   77  106   77   48  106   77  106   48   77   61  118   89   60   60  118  114    0    1    1    2    1    2    0    0    1    0    2    0    1    1    0    2    1    0    1    1   52  118  118   60   60  118  120   77  106   77   48  106   77  106   77  106  106   77   59  109   49    0    1    0   50  107    0    1    2    1    1    0    2   24   18   33   42    0   79   55  106   48   77  106  106   61   89   91   48  106   77   48  106   48",
+      "  48  106   48  106   77  106   48   77   48   48  106   77   48  106   57    2    0   35   40   44   19    1    1   52   85    0    1    0    2    1    2    2    2    1    0   50  113  106   77   48  106   77   77   48   48   77  106   48   48   77   48  106   48   90   60   89  118   56    0    1    2    2    0    2    0    1    2    0    1    0   52   89   89  118   62   77  106   77  106   77   77   48  106   48  106   48  106   48   48   77   48  117   78    2    2    1    0    2    1    2    2    1    0   52   85    2    0   35   40   29   34    1    0  112   77   48  106   48   77   48   77  106   77  106   48  106   77   77",
+      "  77   48  106   77  106   77   77  106  106   48   77   48  106   48   57    1    2    1   35   34    2    0  110   62  119   89   60   56    2    0    2    0    1    2    0    1   79   51   55   77   77  106   48  106   77  106   48   77  106   48   77  106   48   77  106  106   48   61   60  114    0    1    0    1    1    2    0    2   81  118  120   77   48   77  106  106   77   48  106  106  106  106   77  106   77  106   48   77  106  117   51  107    2    1    0    2    1    0    2    0  110   89  118   91   90  114    1    2   20    4    0    2    2  112   48  106   77   77  106   48  106   77  106   77   77   48   48   48",
+      "  48  106   77   48   77   48  106   48   48   77   77  106   77  106  115    0    2    7   11  382  329    1   83   48   77  106   77   90  114    1    1    0    1    2    1    0   37   30  705   98  106   48   77  106   48  106   48  106   77  106   48   77   77  106   48   48   77  106   48   90   85    2    1    2    0    0    1   52   91   48   48  106  106   77   48   77   48  106   77   48   77   77   48   77   48  106   77  106  131 1013   15   26    2    0    2    0    1    1    0   52  120   48   77  106   48  115    0  268  386   37   26    1    1   83  106   48  106   48   77   77   48   77  106   48  106   77   77  106",
+      "  77   48  106  106   77   77  106   48   77  106   48   77  106   77   86    1   37   32  849  392  391  386   83   77  106   48  106   77  115    2    0    2    0    0    2    7   17   33    3   64   65   69  106   77   48   77  106   48   77   48  106   77   48   48   77  106  106   77   48  117   49    2    1    0    2    1    2   79   55  106  106   77   77   48  106   77  106   48   48  106   77   48  106  106   48   77  131   94   63   33    3   46   11    1    0    1    0    2    2   54   77  106   77   77  106   86  382  335  391  674   46   11    0  112   48   77   77  106   48   48   77  106   77   77   48  106   77   48",
+      " 106   48   77   48  106   48   77  106   48   77  106   48   48   77   61  114   24    3  284  321  378  334  712  106   48   77  106   48   90  118  114    1    2    1    7   32    3   18    3   18   33  122  127   48  106   48   77   48  106   77   48   48   77   77  106   77   48   77  106   86    0    1    2    0    0    0    0    1  112   77   48   48   48  106   48   48  106   48  106   77  106   77   48   77  106  131   92    3   33   18    3   33   46   11    2    1    2   81   89  120   77   48  106   48   48 1030  335  321  378  344   18   42   81  120   77   48  106   48   77  106   48   77   48  106  106   48   48   77",
+      "  77   77   48  106  106   77  106   48  106   48   77  106   77   48  106  119  672   33  341  378  264  264  305  357   48   77   48  106   77   77   61  118   89  648   47   18   33    3   33    3   18   33   64   98   77  106   48  106   77   48   77  106   48  106   77   48  106   48   88  107    1    0    0    1    1    2    1    2   50  113  106  106   77   48  106  106   48   77   48   77   48  106   48   77  102  121   18   33   18    3   33    3   33   31  652  118   60   62   77   48  106   48   77   77  410  420  321  264  264  287   18  837   62   48  106   48   77   77  106   48   77  106   77   48   77   77   48  106",
+      "  48   77  106   77   48  106   48  106   77  106  106   77   48   77  106   48  100   18  284  264  321  321  378  301   77   48  106   77   48  106   77   48   77  133  128    3   18   18   18    3   18   33    3  881   84   77  106   48   77   48  106   48  106   77  106   77   59   51  107    0    2    1    1    2    0    0    2    0    1  108   80  113   48  106   77   48  106   48  106  106   48  106   77   59 1046   33   33   18    3   33   18   33   18   95  105   77   48   77   48  106   77  106  106   48  412  378  321  378  321  344   33  126   48  106   48  106  106   48   48   77  106   77   48  106  106   48  106   48",
+      "  48   77  106   48  106   48  106   48  106   48   77   48  106   48   77  131   92   18  341  378  264  378  360  293   48  106   77   48   77   48  106  106   48  106  100   18   33   33    3   33   33    3   18   27  112   48   48  106   48  106   48   77   77   48   48   59   78    2    0    1    2    0    2    1    2    1    0    1    0    2    0   79   55   77   48  106   77  106   77   48  106   48   77   86   24   18    3   33   33   18    3    3   33   68  106  106   77   48  106   77   48   48   77   48  351  356  264  378  264  344   33  122  127   48   77   77   48   77  106  106   77   48  106   77   77  106   48   77",
+      " 106  106   77  106   77   48   77   48   77   77   48  106   48   77  106  100   18    3  394  285  321  332 1432  113   77   48  106  106   77  106   77   48  106   48   71   33    3    3   18   33   18   33   44   19   54  106   77   48  106   48   77   48  106   48   77   86    0    1    1    2    0    1    2    0    1    2    1    2    0    1    2    0   83   48  106   77  106   48   48  106   77  106   48   57   35   10   33    3   18   18    3   18   18   97   48   77   48   77  106   48  106   77   48  106  117 1124  385  321  346  393    3   18   68   77  106   77   77  106   48   77  106   77   48   77  106   48   77   48",
+      "  48   77   48   77  106  106   48   77   48  106   77   48   77   48   73  121   18    3   18  280 1496  322    2  112  106  106   77   48   48   77   48   77   77   77  100   33   18   33   33    3   44   36   19    0   50   84  106   48   77   77   48   77  106   77  106   90   56    2    0    1    0    2    0    0    2    0    1    2    1    0    1   52   91   77   48  106   48   77   48   77  106   48   59   78    1   35   21   25   33   33   18   33   33  126   77   48  106  106   48   77   77   48  106   77  115    1  380 1500  279   18    3   18   64   98   77   48  106   48   77  106   77   48  106  106   48   77  106   77",
+      "  77  106   48   77  106   48   77  106   77   48   77   48  106   73   92    3    3   33    3   33   27    1    0   54   48   77   48   77   48   77  106   48  106   48  129   18    3   33   18    3   12    0    1    1    2  108   80   51  113  106   48  106   77   48  106   77   86    1    2    0    2    0    1    1    2    1    2    0    2    1    2   54  106  106   77   48   77  106  106   88   80  109   49    0    2    1    2   39   18    3   33   18    3   97  106   77   48   77   48   77  106   48   77   48  115    0    2   39   18   33   33    3   33   93  127  106   48  106   77   48  106   77   48   77   77  106   48  106",
+      " 106   48   77  106   48  106   77   48  106   77  106  106   48  100    3   33   33    3   18   33   12    0    2   83  106   48   77   48   77   48   77  106   48  106 1042   25   33   18    3   33   42    2    0    2    0    2    2    1   50  109   51  113   48  106   48   77  115    0    2    1    2    1    2    0    1    0    0    1    2    0    1   83   48   48  106   77   59  109   51   78    0    1    0    1    2    1    0   39    3   33   18   33   44  890   77   48  106   77  106  106   48   77  106  106   86    1    0    9   33   18    3   18    3   18   68   77  106   48  106   48   48  106   77   48  106   77  106   48",
+      "  48  106   77  106   77   77   48   77   48   77  106   48   77   71   33   18   18   33   33   18   42    1    2   54   77   77   48  106  106   48  106   77   77   88   78   24   18    3   33   18   42    1    0    2    1    1    0    0    2    2    0   79   51   84  106   59   78    1    0    1    0    2    1    1    2    1    2    2    0    2    2   50   84   77  117   80   49    2    1    2    2    1    2    2    1    0    2   24   18   18   33    3   42   50  113  106   77   48   77   77  106  106   77   77  115    2    1   39    3    3   33   18   33    3  126   48  106   77   48   77  106   48  106  106   77   48   77   77",
+      "  77  106   48   77   48  106   77  106   48  106   48   77  106   71   33    3    3   18    3   29   19    1   52   62   48  106  106   48  106   77   77   48   59   78    0    9   33   18   18   44   19    0    2    1    0    2    2    0    0    1    2    1    1   79   51   49    0    2    0    2    1    0    0    2    0    2    1    0    1    2    0    1   79   51  107    2    1    0    2    1    0    2    1    1    0    2    1    5   25    3    3   33   27    1   79   55   48   77  106   48   48   77   48   48   90   85    2   20   40   33   18   33   18   33   97   77   48  106   77  106   77   77   48  106   48  106  106   48",
+      " 106   77  106  106   48   77  106   48   77   77  106   77   48  129   18   33   18    3   44   34    0  110   91   77  106   77   48   77   48   48  106   48   86    1    1   24    3    3   29  836   56    2    0    2    0    1    1    2    1    0    2    0    2    0    1    1    0    2    1    2    0    2    1    1    0    0    1    2    2    0    1    0    2    1    1    0    2    1    0    1    2    0    2    0    0    2    0  110  668   25   18   18   42    0    1   83  106   48  106   77   77  106   77  106   77   90  114    2   35   10   18    3    3   18   68   77   48   77  106   48   48  106   77   48   77   77   48   77",
+      "  80  113   48   48   77  106   77   48  106   48   77  106   48  104   74  103   99   33   27    2    0   79   55   48   77   48   48   77   77  106   48  117  107    0    2   20   25   29  836   91   90   85    2    0    2    0    0    2    2    1    0    1    2    0    2    2    1    1    2    0    1    1    2    0    2    1    0    0    1    1    0    2    2    0    1    2    0    1    2    0    1    1    2    0    2    1  110   91   90  668   10   29   19    1    0  108  113   77   77   48  106   48   77  106   77   88  107    0    0   39    3  124  103  103   76  106  106   77   48  106   77   48  106   77  106   48   59   80",
+      "   2  108   80   80   84   48   77  106   77  106   48   77   77  106  106   77  104  128   46   30   26    0   54  106  106   77  106   48  106   48   77  115    0    2    0    1    5  836   91   48   77  115    0    2    1    1    2    1    1    0    2    1    0    1    1    0    2    0    1    1    2    0  268  390  333  386    2    2    0    1    2    0    0    1    0    2    1    2    1    2    0    0    1    2    1    0   83  106   48   61  668   19    2    0    2    1   83  106   48  106   77  106  106   48   48   57    1   22   30   17   66  105  106   48   48   77   48  106   48   77   48  106   48   59   80  109   78    2",
+      "   2    0    2    1   50   55  106   77   48   77  106  106   48   48   77   48  106  129   18    3   16   41   50   84   48  106   77   48  106   77  117   49    2    1    0    0    2  704  127   77   48   86    1    0    2    2    0    2    1    1    2    0   52   60   56    2    1    0    2  382  333  276  335  321  378  391  276  333  329    2    0    1    1  110   60   85    2    0    1    0    1    2    2    0    1    2   54   77   48  102 1008    1    0    2    1    0   79   84  106   77   48   77  106   77  117   49   22   47   33    3   68  106   48   77  106   48  106   77  106   48  106   77  117   49    2    0    1    0",
+      "   0    1    0    1    0  108   80  113  106   77   48   48   77  106   77  106   77  129    3   18   33   27    0   54   77   48  106   77   77  106   57    1    0    1    2    1    7   17   97  106   77   90   56    1    1    0    1    2    0    2    0   52   91   77   61  114    0    1  382  335  378  264  264  378  264  264  378  264  277  329    0    2  110   91   48   90   85    1    2    2    1    0    0    1    0  110   91   48   77   71   31   26    2    1    2    1    2   83   77   48  106   77   77  106  115    0   39   18    3   33  126   48   77   48  106   48   77  106   48   77  117   80   49    1    1    2    0    2",
+      "  60  114    1    0    2    1    2   50   84  106  106   77  106   48  106   77   48   71   33   18   29   34    1  112   77   48   88  109  113   59   78    0    2    0    1   37   17   33   68   48  106   48  119   56    0    2    1    0    2   22   45  705   69   77  106   61  661  390  392  378  321  378  264  321  378  321  264  321  378  391  276  654   91   77  106   73 1013   45   26    0    2    1    1    2   81   91   48  106  106  129   18   16   26    0    2    1    2  108  113   88   51   84   48   48   57    1   20   40   18   33  126   48  106   48   77   77  106   77  106   59  107    2    0    2    1    0  110   60",
+      "  48   61   56    2    1    0    1    0   50   55   48  106   77   77   48  106   48  133  860   36    4    1    2  108   84   88  107    1   79   49    2    1    1    2   37   32   18    3   97   77   77   48  106   61   56    2    0    2   22   47   33   18   93   65   98  296  306  264  321  264  264  378  321  264  264  321  264  378  264  321  321  305  414  102   65   63    3   33   31   41    1    0    2  110   62   77   48   77   48  129   18   33   46   41    1    2    0    1   50   78    2   79  113   59   78    0    1    5   36  864  134   77   48   77  106   48   77  106   59  107    0    2    0    1    0   52   91   77",
+      " 106   77 1030  333  333  329    0    2    1   54   77   48   48  106   48   77  106   77   86    7   30   15   41    1  108   78    1    2    0    0    1    0    2    0    9   33    3   18  126   48  106   77   48  106  115    1    7   30   47   18    3   33   18    3   64 1147  321  378  264  378  321  264  321  378  321  378  264  378  321  378  264  321 1442   63   18   18   18   33   18   16   45   41    2   54   77   48  106   48   77   71    3   18   33   12    1    0    2    0    1    1    2    1   79   49    1   22   30   45   41   83  106   48   77  106   48  106   48   77   86    0    2    1  325  390  276  712   48   48",
+      " 418  418  420  264  321  334  329    2    0   79   84   77  296  304  418  361  361  304 1016   32    3   18   46   11    0    2    0    1    2    1    2    2    1    1   39    3   18   33   93   98   77  106   48  131 1013   15   17   33   18   33    3   18   33   18   33  398  264  321  378  321  264  378  264  378  321  378  321  264  321  378  321  264  401    3    3   33    3    3   33    3   18   46   30  705  127   48   77  106  131   63   18    3   18   12    0    2    1    2    0    1    0    2    0    1   37   47    3    3   46  721  418  418  304  418  418  414   48   88   49    2    1  268  392  321  378  362  418  418",
+      " 264  378  321  378  264  378  391  329    1    0  108 1084  420  264  378  378  321  378  348  347  286   18    3   27    2    1    1    0    0    1    0    1    0    2    9   33    3    3   18   64  123   65   94  121   18    3   33   18    3   18   33    3   18    3    3  398  321  378  321  378  264  321  378  264  378  264  378  264  378  264  264  321  344   18   18   33   18   33    3   18   33    3   33   18  122   65  123  123   92   33   18   33    3   42    2    0    0    1    2    0    2    1    2    1    9   18   33  339  404  292  378  264  378  264  321  362 1074   49    2    0  382  392  264  378  264  321  321  378",
+      " 378  321  378  264  321  321  378  277  390  333  390  335  378  321  321  264  321  264  264  321  405  347  862    4    1    0    2    2    1    2    2    0    2    0   24   18   33   33    3   33   18   33   18    3   33    3   33   18   33    3   33   18   33   18   33  337  399  264  321  264  317  309 1515  574  645 1511  423  313  321  321  378  346  336   33    3   18   33   18    3   33    3   18   33    3    3   33    3   18   33    3   33    3   18   12    1    1    2    0    0    1    2    1    0    0    5  872  347  292  378  264  264  321  378  321  321  264  334  390  276  390  278  264  378  264  321  264  378  264",
+      " 321  264  264  321  264  378  321  378  264  321  264  321  321  264  264  321  264  378  378  321  264  378  334  329    2    1    0    2    7   26    1    2    1    1    9    3   18   33    3   18   33    3   18   33  339  400   18    3   33   18    3   18    3   33    3  124  956 1510  309  366  307  623  562  435  506  561  485  308  366  309 1506 1412   70    3   33    3    3   33    3   18   33   18  339  343   18   33   18   33    3   18   18   33   33   12    2    2    1    1    7   26    0    2    2    1  325  335  264  264  321  321  264  378  264  264  321  378  321  264  321  378  264  321  378  378  321  264  378  264",
+      " 264  321  378  378  264  321  378  321  321  264  378  378  264  378  321  378  378  264  321  264  321  264  378  330    1    2   22   30   32   31   26    0    0    7   17   33   18    3   18   33   18  282  290  347  406  291  290  404  343    3   18   33   33   18  124  105  167  177  623  489  560  491  506  506  577  435  632  489  631  627  176  171  133   99   18   18   33   18   33  396  404  404  292  348  347  290  286   18    3   33   33    3   18   16   11    0    0   22   47   16   15   11    1    0  270  264  378  321  264  378  321  264  378  321  378  264  321  264  321  378  321  378  321  264  378  378  321  378",
+      " 321  378  264  264  378  264  321  378  264  378  321  264  321  264  378  264  321  321  378  264  321  378  321  277  333  650   17   18   33   18   12    2   22   47    3    3   33   18   33    3  282  292  321  264  321  264  321  378  405  400   18    3  124  103  105   77  169  481  633  506  577  435  577  435  435  506  577  435  435  632  627  215   48  104  103   70    3    3  282  292  321  378  264  321  264  378  291  286   18    3    3   33   18    3   16   11    2    9    3   33    3   16  660  390  335  321  264  378  321  321  264  321  321  378  264  321  378  321  264  264  321  264  378  321  321  321  264  321",
+      " 264  264  378  321  264  321  264  264  321  321  378  321  378  321  264  321  264  378  321  378  378  321  264  264  321  348  343   33    3   18   27    2    9   18   18   33   18    3   33   18  284  264  264  378  264  378  321  264  264  291  290  866  105   48   48   77 1120  562  435  506  435  577  506  435  506  435  506  577  506  435  632 1267   77   48   77   75  873  404  292  321  378  264  321  378  264  321  264  287   18   33   18    3   33   33   18   42    1   24   33    3   18  339  292  264  264  378  321  321  264  378  321  378  264  264  321  378  264  321  378  321  378  264  321  264  264  264  378  321",
+      " 423  423  370  378  321  378  378  321  264  378  321  264  264  378  321  378  378  264  264  321  321  264  378  378  264  378  287   18   33   33   12    1   39    3   33   18   33   33   18  282  292  321  378  321  321  378  264  321  378  264  378  301   48  106  106  609  548  577  506  435  577  506  577  435  506  435  506  435  506  577  506  476  542   48   77   48  355  321  378  264  264  321  378  264  321  378  378  348  400   33    3   18    3   18    3   27    0   39    3   18   33  341  321  378  321  264  378  264  321  264  378  264  321  378  321  264  321  264  321  378  264  378  321  378  378  317  309  423",
+      " 556  135  365  423  370  431  423  423  309  309 1515  645  645  570  264  264  321  566  503  503  570  378  264  321  321  264  405  343    3    3   12    1   35   10   33    3   18   18    3  341  264  378  264  264  378  264  378  321  321  303  409  407   77  467  475  477  435  506  577  577  506  577  435  506  577  435  435  577  435  577  506  435  476  475  471   48  294  409  299  321  321  378  264  321  378  321  264  378  401    3   33   18    3   33   29   19    2    9   18    3  396  292  321  378  321  264  378  637  574  574  570  378  321  378  495  645  645 1511  309  309  423  366  370  317  309  307  221  623",
+      " 632  560  556  178  308  421  135  552  631  560  633  506  435  504  503  574  503  576  506  435  504  574  641  264  378  321  264  348  404  347  852  333  276  692  286   33   33    3   33  341  321  378  321  264  378  321  264  378  264  358   48   77  538  619  577  506  577  435  435  506  435  506  577  577  435  506  577  506  577  435  577  435  506  506  618  471   77   77  355  264  378  264  378  264  378  264  321  321  287   33   18    3   33  396  852  333  276  692  347  347  349  378  378  321  264  637  574  505  435  577  575  645  574  645  647  577  435  490  489  489  627  178  308  364  178  481  489  633",
+      " 506  577  490  560  489  560  560  633  506  435  577  506  435  577  506  435  506  577  577  506  435  506  646  570  264  378  321  321  378  264  321  264  378  378  291  343   18    3   18  284  378  264  321  378  264  566  574  503  574 1463  546  617  477  506  435  577  435  577  435  577  506  577  506  435  577  506  577  435  506  506  577  577  435  435  506  547  475  475 1155  645  503  645  570  321  378  264  264  378  287   18    3   18  282  349  321  378  264  321  264  378  264  321  264  378  566  505  435  577  506  577  435  506  435  506  577  506  435  506  435  577  490  489  560  489  560  491  506  506",
+      " 577  506  435  577  435  506  577  506  577  435  577  435  506  506  577  577  435  506  577  506  577  435  577  500  378  321  264  378  264  264  378  378  321  321  346  279    3   18    3  337  342  264  378  264  495  576  577  506  435  577  506  577  506  435  577  435  506  577  435  506  435  506  435  577  506  577  435  577  435  435  435  506  506  435  577  435  506  506  577  435  577  435  575  499  264  321  378  403  279    3   33    3  280  342  321  378  321  378  378  321  321  378  321  264  568  435  577  435  435  506  435  577  435  506  577  435  506  577  506  435  577  506  506  577  435  577  435  435",
+      " 506  435  577  506  506  435  577  506  435  577  506  435  577  506  435  506  577  506  506  435  577  506  577  571  264  378  378  321  378  321  289  395  281  281  336   18   33   18   33   33  398  321  264  321  639  506  435  435  577  435  435  577  435  435  577  506  577  506  577  506  435  577  577  506  435  435  577  506  577  506  577  506  577  506  435  577  435  577  506  435  506  577  506  500  264  321  264  287   18   33   18   33    3  337  338  395  395  342  264  321  264  378  321  378  497  435  577  506  577  577  506  506  577  506  435  577  506  435  577  435  506  577  435  577  506  506  577  506",
+      " 435  577  435  435  577  577  506  435  577  435  577  506  577  435  506  577  435  577  506  577  435  506  435  500  378  321  264  378  264  346  336   18   33   18   33   33    3   33   18   18  341  321  378  264  568  435  577  506  577  506  577  506  577  506  506  577  435  506  506  435  577  506  435  506  577  506  435  577  435  577  435  577  435  506  506  435  506  506  435  577  506  435  506  571  378  264  321  401   33   18    3   18   33   18   18    3   33  337  285  378  321  321  378  321  497  506  435  577  506  435  577  435  577  435  577  506  577  435  506  577  435  435  506  577  435  435  577  435",
+      " 577  506  577  577  506  435  435  577  506  577  435  577  435  506  577  435  577  506  435  577  506  577  506  500  378  264  378  321  378  291  343   33    3   18    3    3   18   33    3   33  284  378  321  321  639  506  506  577  435  577  435  435  506  577  435  506  577  435  506  435  577  435  577  435  435  506  435  506  435  577  506  435  506  435  435  506  577  435  506  577  435  577  577  500  321  264  378  344    3   33   18    3    3   33    3   18   33  282  292  264  378  321  264  264  568  577  506  435  435  577  435  577  506  577  435  506  435  506  577  435  506  506  577  435  577  506  435  577",
+      " 506  435  577  506  435  506  506  435  435  577  506  435  577  506  577  435  506  435  577  506  577  506  577  642  264  321  321  264  378  321  348  347  404  347  286   33    3    3   33    3  284  264  378  264  568  577  577  435  506  435  506  577  435  506  435  577  435  577  577  577  506  577  435  506  506  577  506  435  506  435  577  435  577  506  435  435  506  577  435  435  506  577  435  571  378  264  321  287   33   18    3   33   18  396  290  347  404  349  378  321  321  264  378  321  639  506  435  577  506  577  435  506  435  435  577  435  577  577  506  435  577  435  435  506  435  577  435  506",
+      " 435  577  506  435  506  577  435  506  577  435  577  435  506  577  506  577  506  577  435  577  435  506  435  571  321  378  378  264  321  264  264  378  264  321  348  400   18   33    3  282  349  321  378  321  635  640  435  577  577  506  435  506  577  435  506  435  506  435  506  506  435  435  506  435  577  435  506  577  506  435  435  506  577  435  577  577  506  435  577  506  435  506  502  492  378  321  378  348  400   33    3   18  396  406  321  378  264  378  321  264  264  321  264  378  568  435  577  506  435  506  577  435  577  506  506  577  506  435  506  577  506  577  506  435  577  506  577  435",
+      " 506  435  630  551  622  480  480  626  435  506  435  577  506  435  506  435  577  435  506  435  506  577  644  492  321  264  321  378  321  378  321  321  378  321  346  279   33   18   18  398  264  321  264  378  264  564  494  494  565 1719  608  466  470  577  506  435  577  506  435  435  577  506  577  506  435  506  577  506  435  577  506  577  506  577  435  616  466  466 1726  494  494  636  563  321  264  378  264  321  287    3   18   33  337  342  264  321  321  264  264  321  378  264  378  321  564  498  506  435  577  577  435  506  435  577  435  506  577  506  435  435  488  551  480  622  622  484  506  577",
+      " 488  480  549  221  367  371  221  479  480  622  626  506  435  573  636  494  636  498  577  506  573  636  563  378  321  378  264  289  281  395 1496  324  267 1500  279    3   18    3    3  341  378  378  264  321  378  321  321  264  378  358   77   48  607  541  435  506  577  506  577  506  577  506  435  577  506  577  435  577  577  506  435  577  435  506  545  535  106  106  298  321  264  321  378  378  321  264  321  378  287   18   33    3   33  280 1496  267  267 1500  395  338  285  378  321  264  321  635  565  569  506  506  573  636  494  636  640  577  506  559  622  622  549  178  310  314  135  550  551  626",
+      " 478  135  310  432  320  433  432  318  375  432 1362  636  636  563  264  378  264  493  565  636  563  378  321  321  264  321  289  393   33   33   42    1    7   32   18   33   33   18   33  341  264  264  321  264  321  264  378  321  264  362  304  300   77  536  466  470  435  435  577  435  506  577  506  435  506  577  435  506  506  577  506  435  545  466  606   77  410  418  306  378  264  378  321  264  321  378  321  264  401    3   33    3   18    3   31   41    0   24    3   18  280  399  264  321  378  321  264  635  494  565  492  321  264  378  635  636  565 1670  432  318  432  432  320  376  375  371  221  550",
+      " 432  318  377  321  264  264  378  321  378  264  378  321  264  264  321  264  321  264  264  321  378  264  321  264  378  264  401   33    3   18   12    0   24   18    3   18   33    3   18  394  342  321  264  378  264  378  264  378  321  264  378  301  106   77   48  465  541  506  435  577  506  435  577  577  435  577  506  435  577  506  435  474  606   77   48  106  412  321  264  321  378  264  378  264  378  264  378  403  393   18   18   33    3   18   33   27    1   39   18    3   33  341  321  264  264  321  378  264  321  264  378  264  321  378  321  264  378  378  321  378  321  378  264  321  264  319  432  432",
+      " 378  264  378  321  378  264  321  264  264  321  378  264  321  378  264  378  321  321  264  378  264  321  378  321  264  403  393   18   18   33   42    1    9   33   33    3   18   33    3    3  284  378  321  264  321  321  378  264  378  403  281 1439   98   48  106  106 1174  626  577  435  577  506  435  506  577  435  435  506  577  435  559 1626   48  106  106  102 1131  281  342  378  321  264  321  378  321  264  321  287    3   18   33   18   33   33   18   42    0   24   18    3   18  394  285  378  321  378  321  264  378  264  321  378  321  321  378  378  321  321  264  321  264  378  264  378  264  378  264  378",
+      " 321  378  321  264  378  321  264  378  264  378  321  378  264  321  321  378  264  321  378  321  378  378  321  389  324 1400   10   33    3   33   27    0   35   10   18   18   33   33   18   33  394  342  264  378  378  264  378  321  403  393   18    3  122  123   98   77  169  479  484  506  577  435  577  506  435  577  506  577  435  559  620  258  106  131   94  121    3   18  394  399  321  264  378  321  264  321  403  336   33   33    3   18   18    3   44   34    0    9    3   33   33   44  944  324  328  264  321  378  321  321  264  321  378  264  321  264  378  321  264  378  321  264  378  321  321  264  321  264",
+      " 378  264  378  321  264  264  378  321  321  264  264  321  264  378  264  321  378  264  321  264  321  321  264  330    2    0   20    6   40   44    4    0    2    5   40    3   18    3   33   18   18  337  395  338  342  346  338  281  336   33   18   33   33    3  122  127  165  170  479  551  551  484  577  435  577  506  488  622  480  549  217  207  102   63    3   33   33    3    3  394  338  395  399  346  395  395  393   18    3   18   18   33    3   44    4    0    2   20   40   14   36   19    2    1  384  264  378  321  378  264  378  264  321  378  321  321  378  264  321  264  378  321  264  264  378  321  378  264",
+      " 264  321  264  264  321  378  321  264  378  321  378  378  321  264  321  378  321  378  264  321  378  264  275  322    0    1    2    1    5    4    0    2    1    0   39    3   33    3   18    3   33   18   33   18  337  393    3   18   18    3    3   18    3   33   18   93 1085 1116  318  375  428  621  626  506  435  488  478  367  375  318 1276 1078   92    3   18    3   18   33   18   33   18    3  280  279   33   18    3   33   18    3   18    3   18   12    2    1    0    2    5    4    2    1    1    2  380  328  378  264  264  321  321  378  321  264  264  378  321  264  378  321  264  264  321  378  321  264  378  321",
+      " 378  321  321  264  378  321  378  275  381  267  381  385  264  378  378  264  264  378  321  378  346  395 1373   26    1    2    0    0    2    1    2    0    1    0   24   18   33   18    3   33   18   33   18    3    3   33   18    3   33   33    3   18   33    3   33  396  406  321  378  264  376  375 1362  494  565 1670  432  434  264  321  378  348  400   33    3   33   18   33    3   18   33   18    3   18    3   33   18    3   33   18   33    3   33   42    0    0    1    1    2    0    1    2    0    0    7  769  338  285  378  264  264  321  378  321  378  264  389  381  324  324  271  378  264  264  378  321  264  378",
+      " 264  264  378  321  321  264  275  265    2    1   81  776  356  264  321  321  378  321  346  338  336   33    3   27    2    0    1    2    1    0    2    0    2    1   39   18   18   33   18  124   74  132  132   70   33   18   33    3   18   33   18   33    3   18    3  341  378  264  321  321  264  321  264  378  321  378  264  378  378  378  264  378  344   18   33   18    3   18   33    3    3   18   33   33   66  103   74  132  128    3   33   18    3   12    1    2    0    1    0    1    2    0    1    1   39    3   33  280  338  285  378  264  264  321  264  360 1380  114    1    0  323  328  321  321  378  264  321  264",
+      " 295  295  413  378  378  389  379    0    0   81   62  106  351  409  409  352  295  295 1402   40   18   33   44    4    1    0    2    0    2    1    0    2    1    0   39   33    3    3   66  134   77   48  106  104  860    6   10   18   33    3    3   18   33    3   33  398  321  378  264  378  321  264  378  321  378  264  321  264  321  264  321  378  344    3   18    3   33   18    3   33   18   29   36  864  134   48   77   48  104  128    3   33   33   27    0    1    2    0    2    0    2    0    2    2    5   10    3    3   14  954  409  295  409  352  295  350   77   61   56    1    1  323  385  264  321  360  295  409",
+      "  77   48 1126  381  324  265    1    2    1  112   77   48   77  106   77  106   48   48   57    5    6    6   19    0   52   85    1    2    1    0    2    1    2    1    9   33    3   18   68  106   48   77  106   48  115    2    5    6   10   33   18    3   18   18   95  967  264  378  321  264  321  378  264  321  264  264  378  378  264  321  321  264 1414   99   18   33   18    3   18   44   21    4    2   54   48   77  106   77   48  129    3    3   18   27    0    1    2    1    0    2    1    1   81  114    0   20   36   21    4   54   77  106   48   77   48  106   48   77  115    0    2    1  380  381  267 1444  106   77",
+      "  77   59   78    0    2    0    0    1   81   62  106   77  106   48  106   48   77  102 1013   45   26    2    0   52   91   90   85    0   52  114    0    2    0    0   20   10   18   33   97   77  106   48   77   59  107    0    1    0   35   40   18   33   66  132  134  408  299  321  378  264  378  264  321  264  378  378  321  321  264  378  378  417  293  104  103   99    3   18   29   34    2    0    1   50  113  106   77  106  106  100   33   18   29    4    2    0    1    2  110   85    2   81   91   61   85    2    1    7   30  705   98   77  106   77   48   77  106   48  119   56    1    2    0    2    0   79   55   77",
+      "  80   49    2    2    1    2    1   52  120   77  106   48   48   77   48   77  106   71   18    3   46   26    1   83   48   48   61   60   91  119  114    0    1    2    0   35   40   18   68  106   48   77  117  107    1    2    0    2    1   35   21  864  134  106   77   88 1124  381  385  378  264  321  378  378  264  321  264  378  321  389  381 1432  113   48  106  104  860   36    4    0    2    1    0    2   79   55   48   77   48   71    3   29   19    2    0    2    0  110   62   90   60   91   48  106   57    2   37   47    3   33   68   48   77   48  106   48  106  106   77   61  114    0    1    0    1    2  108  109",
+      "   0    1    0    1    0   52  118   91   48  106   48   77  106  106   77  106   48   71    3   18   33   12    1  112  106   77   48  106  106   48  115    2    1    2    1    2    5   25  126   48   77   88   49    2    0    0    1    1    0    0    2   50  113   77   88   49    1    2  266  271  321  378  264  321  264  378  321  378  275  265    1    0  108   55   77  117   49    1    0    2    1    0    2    0    2  108  113   48   77  100   44   19    0    1    1    0    2  112   48  106   77  106   77  106   57    1   24   18   33    3   68  106   77  106   77  106   48   77   48  106   90   89  114    2    2    0    1    2",
+      "   0    2    2    0   52  120   48   77   48   77  106   77   77  106   48  106   77  129   18   33   44   19  110   91   48   77  106   77   77   48  119   56    0    0    1    0    2  676  105  106   48   57    1    0    2    1    2    0    2    1    0    2   79   51   49    0    0    1    0  323  381  381  271  264  321  275  324  324  379    0    2    1    2   50   51   49    0    0    1    1    0    2    0    1    1    0  112   48  106  104  828    1    2    0    2    1   52   91  106   48   77   48  106   48   90  114   35   10   18   18  126   77   48  106   48   48   77  106   48   77  106   48   61   56    1    2    0    1",
+      "   1   81   89  118   91   48   77  106   48  106   77   48  106   77   48   77  131  121   14   36   19    0   83   48   77  106   48   77   48   77  106  115    2    1    0    2   22  700   84   77   77   86    0    1    0    2    0    1    0    2    1    1    2    1    0    2    2    1    0    2    0    1  266  381  267  265    1    0    2    1    2    0    2    0    2    1    2    1    2    0    1    0    1    2    2    1   54  106   77   88 1012   26    1    2    1    0   54  106   48  106   48  106   77   77  106   57    2   20   36   10   93   69  106   77   77   48   77   48  106   48  106   77   48   61  118  118   85    2",
+      "  89  120   77   48  106   77  106   48  106   48  106   77   77   73   94  123  121   18   27    2    0  110  120  106  106   48   77   48  106   48  106   90   85    1    2    7   47   31  700  113  117   78    2    0    1    2    1    2    1    2    0    0    1    2    1    0    1    2    1    2    1    0    0    2    2    0    1    2    0    2    0    2    1    1    2    0    2    0    1    0    2    1    2    0    1    0   79   55   88 1012   32   16   41    0    2  110   62   48   77   77   77   48  106  106   77  119   56    1    1   39   18   93   65  123   69   77   48  106   48  106   77   48   77   48  106   48   90  118",
+      "  77  106   48   77  106   48   77   48  106   77   48  106   48  100   33    3   33    3   31   26    2   50  113   48   48   77  106   77   48   77   77   48   57    2    1   39   18    3   46  700   78    0    2    1    0    2    0    1    2    1    1    2    1    0    2    1    2    0    2    0    0    2    2    1    0    1    2    1    0    1    2    1    0    2    0    2    0    1    2    1    2    0    0    1    0    2    2  108 1012   32   33   18   27    1    0   83   48   77  106   48  106   77   48   48   77   59   78    2   37   47   33   18    3   33  126  106  106   77   48   77  106   77   48  106   77  106   48  106",
+      " 106   77   48  106   48   77  106   77   48   48  106   77  106   71   18    3   18   33   33   16   26    1  108   84  106   48   48  106   77   48   48  106   61   85    1    9    3   33   33   16   26    1    1    2    2    1    2    0    0    2    0    0    2   52   89   85    2    0    1    1    2    1    0    0    1    2    0    1    2    1    0    2   81  118   85    1    1    2    0    2    1    2    1    2    0    1    0    7   32   33    3   18   12    2  110  120   77  106   48   77   77  106   48   77  117   78    1   37   47   18    3   33   18    3  126   48   77   48   77  106   48   48  106   77   48  106   77   48",
+      "  48   48  106   77   48  106   48   48  106  106   77  106   77  129    3   33   18    3    3   33   42    0    2   83   77   77  106   48  106   77  106   48   77   90   85   24   33   18    3   18   42    0    0    0    1    0    0    1    2    1    2   52   60  120  106   90   56    1    0    2    0    2    1    2    1    0    2    0    2    0    1   81  120   48   90   89  114    0    1    1    0    2    1    0    2    2    1   24    3   33   18   33   42  110  120   77  106   77  106   48  106   48   77  106   86    2    2   24   33    3   33   18    3   33   97  106   48  106  106   77   77  106   77   48  106   77  106   77",
+      " 106   77   77   48   77   48  106   48   77  106   48  106   48   71   33   18   33   33   18    3   12    1    1   54  106   48  106   77   48  106   48   77  106   48 1014   32   18    3   18   33   27    1    2    1    1    2    1    2   52  118   89   62   48   48  106   48   86    0    2    1    1    2    0    1    2    2    0    1    0    1    2   54  106   48  106  106   61  118   60   56    2    0    0    2    1    0    2   39   18   18    3   33   46  710   77   48   48   48   77  106   48   77   48   77  115    1    0    9    3   33    3    3   33    3  126  106   48   77  106   48  106   48  106   77   77   48   48  106",
+      " 106   48  106   77   48  106   77   48  106   77   48  106   77  133  128    3    3   18    3   18   42    2    0  112   77   48   48  106   77  106   77  106   48   77  100    3    3   33   18    3   12    0    2    0    0   81  118  118  120   48  106   77   77  106   77   48  115    1    2    0    1    0    2    2    0    1    1    0    1    0    2   54   77  106   77   48   77   48   77   90   60  118  114    0    2    2    1   39    3   33    3   18    3   97  106  106   77  106   48  106   48  106  106   48   86    0    2    9   18   33   18   18   33   66  105   48  106   48   77   77  106   77   48   48   77  106   77   48",
+      "  77  106   77  106  106   77   48   77   48  106  106   77   48  106   75  128   18    3   33  396  852  329    0   83   48  106   77   48   77   48   77   48   77  106   71   33   33   18   33   18   46   45   11    2   52  120   48   77   77  106   48  106   48   77  106   59   49    0    0    1    0    2    1    1    2    1    2    1    0    2    0   79   55   48   48   77  106  106  106   48   77   77   90  114    1   22   45   17   18   18    3   33   18   97   48   48   48   77   48   48   77   77   48   77   57    0  325  692  343    3   33   33   66  105   77   48  106   48  106   48   77  106   77  106   48   77   48  106",
+      " 106   77   48  106   48  106   48   77  106   48   77   48  106   77   48  100   33   18  282  406  264  334  654   62   48   77   48  106  106   77   48  106   48  106  100   18    3   33   18   33    3   18   16   26  112   48  106  106   48   77   48   77  106   77   48  115    1    0    1    2    2    0    2    0    1    0    0    2    2    0    2    1  112  106   77  106   48   77   48   77  106   48  106  115   37   17   18    3   33    3   18    3   33  126   77   77   48  106  106   77  106   48   77   48   61  661  335  264  348  400    3   18   68   77  106  106   48   77   48  106   48   48  106   77   77  106  106   77",
+      "  48  106  106   77   77   48  106   77   77  106   48   77   48   77  106  133   70    3  398  264  378  321  362  414   77   48  106   77   48  106   77  106   77   48  100   33   18    3   18    3   33   18    3   42  112   77   77   48   48  106  106   48   77   48   77   61   56    2    2    0    1    2    1    1    0    2    1    0    1    0    1  110   62   77  106   48   77  106   48   77   48  106   77  115   24    3   18    3   18   33    3   18    3   68  106   48  106   77   48   77   48  106   77  106  410  363  378  321  378  344   18   66  134   77   48   48   77  106   77   77  106   77   48  106   48   77   48   77",
+      "  77   77   48  106   48   77   77  106   48   77   48  106   77   48   48   77   71    3  284  321  321  264  264  358  106   77   77  106   48   77   48   77  106  102  121    3   18   33    3   18    3   33   18  837   62   48   77  106   77   48   48   77   48  106  106   48  119   60  114    0    1    2    0    2    2    0    2    1    2  110   60  120   77  106   48   77   48   48   77  106   48   77   48  119  672   33    3   33    3   18   33    3   18  122   98  106   77   48  106  106   48   48  106   77  298  378  264  378  321  401   33   68  106  106   77  106  106   48  106   48   77   48  106   48  106   48  106   48",
+      "  48   48   77   48   77  106   48   77  106   48  106   48   77  106   77   88 1046   33  284  264  378  378  303  350   77  106   48   77  106  106   88  109  109 1040   25   18    3   33   18   33   18    3   66  134  106   77  106   48  106   77   48  106   77   77   48  106   48   77  119   56    0    0    1    1    0    1    0    2   81   91  106   48  106   48   77   48  106   77   48   77   77  106  106   77   75  128   18   33   18    3   18   33    3   14  880   80   80  113   77   48  106   77  106   48  294  356  321  264  378  287   33  881   55   48  106   48   77  106   77  106   48  106   77   48  106   77  106   77",
+      "  77  106   77  106  106   48  106   77   48  106   77  106   48   77   88   49   24   18  341  264  321  332 1444  106   48  106   48  106   88  109   78    0    2    2    5   40    3   18   33    3   33  124  105  106   48  106   48   77   48  106  106   77   48  106   77   48  106   77   48  115    1    2    2    0    1    2    1    2   54  106   48   77  106   77  106  106   77  106   48  106   48  106   48   77  106   75   70    3   33   18    3   33   29    4    1    2    1  108   80   55  106   48   77   48  106 1126  385  264  321  344   18   27   79   84   48   77   48   77   48   77  106   77  106   77   48  106   48   77",
+      "  48   77  106   77   48  106   77   48  106   48   48   77  106   48   86    0    5   25  945  385  332  379  112  106   48   77   77   48  115    0    2    1    0    1    0    5   25   33   18  124  132   76   77   48  106   48   77  106   77   77   48   48  106   77  106  106   77   48  106   61   56    0    1    2    0    2    0   81  120   77  106  106   48   77   48   77   48   77   48   77  106   77   77  106   48  106   75   74   99   33   33   44   34    1    0    0    0    1    2   54   77  106   48  106   77   57  266  271  389 1406   29   19    2  112   77  106   77  106   48  106   48   77   48   48  106   48   77  106",
+      " 106   77  106   48  106   77   48  106   48   77  106  106   77   48  115    1    1   35   19  266  265    2   83   77  106   48  106   59  107    1    2    0    2    1    0    2   20   36  864  134   48  106   48  106   77  106  106   77   48  106   77   48   77   48   48   77  106   48   77  117   78    1    0    2    1    1    2   50  113   48   77  106   77  106   48   77   48  106   77  106   48   48   48   77   48   48   77  106   75  860    6   19    0    2    1    2    1    0    0   50  113   48  106   77   48   57    0  323  265    5    4    0    1  112  106   77  106   48  106   77  106   48  106   77   48  106  106   48",
+      "  77   48   77   48   77  106  106   77  106  106   48   48   77  106  115    2    0    2   22   11    0    1   79  113   59   80  109  107    0    2    0    1    1    0    2    0   52   89   91  106   77   48   77   48  106   77   48  106   77   48  106  106   48  106   77  106   77   88   51   78    2    0    2    1    2    0    2    0   50  109   84   48   48  106   77   48  106   48   48   77   77  106   77  106   77   77  106   77  106   90   60  114    2    0    2    1    0    2    1    2   79   51   80   84  117   78    1    2   22   41    1    2    0   54   48   77   77   48   77   48   77  106   48  106   48   77   77   48",
+      "  48  106   77   48   77   77   48   77   48   48   77  106   48   77   86    0    1   22   47   46   41    2    2   50   78    2    0    1    2    1    2    0    0    2    1   81   62   48   77   77   48  106   77  106   48  106   77   77   48  106   77   48   77  117   51  109   80   49    1    0    1    2    1    0    2    1    1    1    2    0  108  109   80   80   84   48  106   77  106   48   48   77  106   77  106  106   48   77   48   77  106   61   56    1    0    2    2    1    0    1    2    0    2  108  107    0    0   37   17   31   11    2    1  112   77  106   48  106   77   48  106   48   77   48   77  106   48   77",
+      " 106   48  106   77  106   48   88   51   55   77  106   48   77  106  119  114    1   39   33   18   27    0    2    0    2    1    0    2   52   56    0    1    2   52  118   91  106   77  106   48  106   77   48  106   77   48   48   59  109   51  109   80   51   78    1    0    1    2    0    1    0    2    1    2    1    2    0    2    0    2    0    1    2    0   50   51  109  109   51   80  113  106   48   77   48   48  106   48   77   48   77   48  119   89   56    0    0    1   81   56    2    1    0    2    0    2    1   39   18   33   42    1  110  120  106   48   77   48   77  117   51  113  106   77  106   77   48  106",
+      " 106   48   77  106   48   59   78    2   83  106   48  106   48   77  106   86   37   32   18    3   27    2    1    2    0    0    2  110   62  119   85    2   81  120   77   77   48   48   48  106   77   48  106   77   48  117   51   49    1    2    0    1    2    1    2    1    0    0    1    2    2    1    0    0    2    0    2    1    2    0    2    1    0    2    1    0    0    1    1    2  108   80   55   48   77  106   77   48  106   77   48  106  106   77   61  114    1   81  120   90   85    2    0    1    2    1    0   24   33    3   46   41   54   77   48  106   77  106   48   57    0   50   55  106   48   48  106   77",
+      "  77  106   48   77   77   86    1    0   54   48   77   77  106   77   48  119  672    3   33    3   12    1    0    1    2    1  110  120   48   59   49    1   54  106   48  106   77  106   77   48  106  106   77  106   59  107    1    0    2    1   81   89   56    0    1    0    1    2    2    1    1    2    0    2    0    2    1    0    1    2    0    0    1    0    2   52  118   85    2    0    1    2   50  113   48   77  106   48   48  106   77   77   48   77   48   86    2   79   84   77   90   56    2    1    0    1    0   39    3   33   18  837   91  106   48   77   48   77  106   57    2    1  112  106   77  106   48   77",
+      "  48  106   77   48  106  115    0    1  112   77   48   48   77  106   48   77   75   70   18   18   27    0    2    1    2    0   79  113   59   49    0    2  108  113   48   77  106   48   77  106   48   48   59   80   78    0    2    1    0   52  120   77  119   56    2    1    2    0    0    2    0    0    1    0    2    1    0    1    0    0    1    2    2    1   81  120   48  119   56    1    2    0    1   79   80   55   48  106   77   77   48   48  106   48   59  107    2    0  108   84  117  107    2    0    0    2    2   24   18   18  124  134   77   48  106   77   48  106   48  115    1    0   54   48   48  106   77  106",
+      " 106   77  106   48  117   78    2    2   54   48  106   77  106   48   77   48  106   71   33    3   16   30   26    2    1    0    2   79   49    1    0    1    0   50   51   80   51   84  117   80   80  109   78    0    1    1    0    2  110   91  106   48  106  119   89   85    0    1    2    0    1    2    0    2    1    0    2    2    1    2    0    1   81  118   62  106   77   77   90  114    0    1    2    0    1   50   51   80   51  113  117   51   80   51   49    1    0    1    0   50   49    2    0    2    1    7   45   17    3    3   68   48  106   77  106   48  106   48   77   86    2    2  108   55  106   77   48   48",
+      "  77   48   48   77   86    0    1    1   54  106   77   48  106   77   77  106   77   71    3   18    3   33   46   41    0    2    1    0    2    0    1    2    1    2    1    0    2   79   78    0    2    1    2    1    0    2    1    0  108  113   77  106   77   48  106  119   89   56    1    1    0    1    2    1    0    2    0    1    0    1   52   89   91   48  106   77   48   48   59   78    2    2    1    0    0    2    1    2    0  108   49    1    2    2    1    0    2    0    1    2    1    0    2    0   22   47   18   33    3   33   68  106   48   77   48  106   77   48  106  115    1    1    0  112   48   48  106   77",
+      "  48   77  106   77   57    2    0  110   62   48  106  106   48  106   48  106  131   92   18   33   18    3   33   12    0    1    2    0    2    2    1    2    0    1    0    1    1    2    0    1    2    0    0    1    2    2    0    1    2  108   51   55   48  106   77   48  106  119   56    2    0    1    2    0    2    0    2    0    2   52  120  106   48   77   48   77   88  109   49    1    1    0    0    2    2    1    2    1    2    0    1    2    0    1    2    0    1    2    2    0    2    0    1    1   24    3   33    3   18    3  122   98   77  106   48   77   48  106   77  119   85    0    2   83   77   77  106  106",
+      "  77   48   77  106   86    1    2   83  106   48   77   77  106   48   73   65  121    3   33    3   18   33   18   12    1    0    0    1    0    1    0    0    1    0    2    1    0    7   15   30   30   11    2    0    0    0    2    0    0    1    0  108  113   77  106   48   77  106   90   85    2    0    0    1    0    1    2    1   81  120   48   77   77  106  106   88   49    1    1    0    2    1    2    1    0    2    7   15   45   30   41    0    1    2    0    2    2    0    0    1    0    2    1    2   24   18   33    3   18   18   33  122  123   98  106   48  106   77   48  106   57    2    1  112  106   48   77   48",
+      "  48  106   48   77   57    0    2   54   77   77   48  106   48   77  129   18   33   18    3   18   33   18    3   16   30   45   15   45   30   41    1    0    2    2    7   30   15   17   33   18    3   31   11    2    1    2    0    2    1    0    1    2   50   51  113   77   48   48   77  115    1    1    2    1    0    2    1    0   54   77  106   48  106   59   51   78    2    2    0    2    1    0    2    2    0   37   32    3   18    3   16   30   45   41    1    0    1    1    7   30   30   15   45   15   17   33   18   18    3    3   33   18   18   68   48  106   77   48  106   77  115    2    0   83   48  106  106   48",
+      "  48   77  106  117   49    2    0   54   48  106   77   48  106  106  129   33    3   33   18   33    3    3   18    3   33   18   18    3   18   46   41    2   37   15   47    3    3   18    3    3   33   18   16   11    0    2    1    0    1    2    0    1    0    1   50   80   55   77  117  107    0    2    1    0    2    1    0    2  108  113   77   88   51   78    2    1    2    0    2    0    2    0    1    1   22   32   18   33    3   18   33    3   33   16   30   11    0   22   47    3   33    3   18    3   33   18    3   33   33    3   18   33    3   97   77   77  106  106   77   48  115    1    2   79  113  106   77  106",
+      " 106   48   77   57    2    0   52   91  106   77  106  106   77   48   71   18    3   33    3   33   18   33    3   33    3   33   33    3   95  132  838  648   17   18   33    3   33    3   33   18    3    3   33   31   15   45   15   15   11    0    2    0    2    0    1    0  108   51   49    2    1    0    2    0    1    2    1    0    2   50   80  107    0    0    1    0    0    1    1   37   45   30   30   45   17    3    3   33   33    3   33    3   18   33    3   31  652  678   74   70   18   33    3   18   33    3   33   18    3   18   33   18    3  126  106   77   48   77  106   77   90   56    0    1   54   77   48  106",
+      "  77  106   48   57    0   81   91   77  106   48   77  106   48  106   71    3   18    3   18   18   33   95   74  103   74   74  103  132  134   77   48  104  128    3   18   33   18   33    3   33   18   33   18    3   33   18    3   18   31   26    1    2    1   37   15   41    2    0    1    2    0    1    0    2    2    1    2    1    0    2    0    1    7   45   11    2    1    2    7   17   33   18    3   33   18   33   33   18    3   18   18   33    3   18   18   95  134   77   48   75   74  103  103   74  132  132   70    3   18    3    3   18   33   97   48   48   77   48  106   48  106   90  114    1   83   48  106   77",
+      " 106   77   59   49  110  120  106   48   77  106   77   48  106   77  104   99   33   18   33    3   95   76   77   77  106   77   77   48  106   48   77   88 1040   21    6   21   25    3   33    3    3   18    3   33   18    3   33   66   74  828    0    7   30   47   33   46   41    0    2    0    1    1    2    1    0    0    1    0    1    0    2   22   17    3   16   30   41    0  676  132   99    3   18    3   33    3   18    3   33   33    3   29    6   36    6  880   84  106  106   77  106   48   48  106  106   77   75  128   33   33   18   33   66  105   77   48  106   77   77   48   77   48   61   85   79   84   48   77",
+      "  48   59   78    0  112  106   77  106   48   77  106  106   77   48  106  104  103   74  103  132  105  106   48   48   48  106   48   77   48   77   59  107    0   52   56    1   35  864  128   18   33   18    3   18   95   74   74  134   77   61  648   47    3    3   33   18   12    1    2    1    2    0    0    2    1    0    2    0    2    2    1    9   33   33   18    3   16  652  120   77  133  103   74   70   18    3   18   33   18   95  860   34    0  110  114    0  108  113   48   77   48  106  106   77   48   48  106   75  103   74  103   74   76   77  106  106   48   48  106   77   48   77   48  115    0   79   84   48",
+      "  51   49    0  110   62   48   77   77  106   48   77   48  106  106   48   48   77   48  106   77  106   48  106  106   77   77   48  106   77   48  115    2  110  120   61   89   60   91  133  132   74  132  103  132  134  106   48   77  106   77   75  128   18   33   18   44   34    0    1    2    0    2    1    1    0    2    1    2    0    1    0    5   40    3   33   18   95  134   48  106  106   48   77  133   74  132  103   74  132  134   61   89   89   62   90   85    0   54   77  106   48   77   48  106   77  106   48   77  106   48   77  106   77   48   48   77   77  106   48   77  106  106  106   90   56    2   50   51",
+      "   0    2   81   62   77   48  106   48  106   77   48  106   48   77   77   48   48   77  106   48   48   77   77   48  106   48  106   77  106  106   57    0   54   77   48   48  106   77  106   48  106   48  106  106   77   77  106   77   48  106   48   75  860   36   36   34    0    2    0    2    1    1    0    2    0    1    0    1    1    2    2    0   20   21   36  864  134   77   77   48   77  106   48   77   48   77  106   77  106   77   48  106   48   48  106   86    1  112  106   77  106  106   77   48  106   48   77   48   77  106   77   48   48  106   77   48   77   48   77   48   77   48  106   77   61   56    2    0",
+      "  89   89   91   48  106   77   48   77  106   48   77   77  106   48  106   77  106   48   48  106   77  106  106   77   48  106   77  106   77   48  115    1   83   48  106   77   48   77   48  106   77   77   77   48  106   77   48  106   77   77  106   77   90   89   85    2    1    2    0    1    2    0    2    0    2    0    2    0    1    0    2    1    1   81   89   91   48   48  106   77   48   48  106   48   77  106   48   48   77   48   77  106   77  106   77  115    1   54   77  106   77   48  106   48   77   77   48  106   48  106   48   77   48   77  106   48  106   77   48   77  106   77   77  106   77  119   60  118",
+      " 106   48   77  106   77  106   77  106   77   48   48  106   48   77  106   48   77  106   77   48  106   77   48   48   77  106   77   48   48   88   49    0   54  106  106   77   48  106   48   77  106   48   77   77   48  106   48   77  106  106   48  106   77  106  119  118   85    0    2    1    0    2    0    1    1    2    1    0    2    1    1   52   89  120   77  106   77  106   77  106   48  106   77   48   77   48   77  106   48  106   48   77  106   77   48   57    2   50   55   77  106   77   77  106   48  106   77   48   77   77   48  106   77   48   77  106   48   77  106  106   48  106   77   48  106   48   77  106",
+      "  77  106   48   77  106   48   48   77   48  106   77   77   48  106   48   77   48   48  106   77   48   48   77   77  106   48  106   77   59   78    1    0   54   77   77   48  106   77  106   77  106   77  106  106   48   77   77  106   48   48  106   77  106   48   77   77   90   56    0    1    2    1    0    2    0    1    0    2    0    0   81   62  106   77   48   48   48  106   48  106   77   48   48   77   48   77   48   77  106   77  106   48   48  106  106  115    0    0   79  113   48   77  106   77  106   77   48   77  106   48  106   77  106   77  106   48   77   48   48   77  106   48   77  106   77  106   48  106",
+      "  77   48  106   48   48   77  106  106   77   77  106   48   77   48  106   77  106   77   48  106   77  106   48  106   48   77   48  117  107    0   81  118  120  106   48   77   48  106   77   48   77  106   77   48   77   48  106   48  106   48  106   77   48   77   48  106   77   90   85    2    0    0    1    1    0    2    1    2    1  110   91   77   48  106   48   77  106   77   77  106   77  106   48   77   48  106   77  106   48  106   77  106   77   48   77   61   60  114    1  108  113  106   48   48  106   48   77  106   48  106   77  106   48   77   48   77  106   77   77  106   48   77  106   77  106   48   77   77",
+      " 106   48   77  106   77  106   48   77  106   48   77  106   48  106   77   48   77  106   77   48  106   48  106   77   48   77  106  115    0  110  120   48   77  106   77   48  106   77   48  106   77   48   48   77  106   77   48   77  106   77  106   48  106   48   77  106  106   48   61   60  114    2    0    2    1    0    0   52   60  120   77   48   77   48  106   48   77  106   77   48  106   77   48  106  106   77   48  106   77  106   48  106   77  106   48  106   48  119  114    0   83   77   77  106   77   77  106   48   77   77   48   77  106  106   48   48  106   48  106   77   48   77  106   77  106   48   77  106",
+      "  48   77  106   77  106   48  106   48   48   77  106   77   48  106   48   48  106   77   48  106   48  106   77  106   77  106   88  107   52   91   77  106   48   77   48  106   77  106  106   77  106   77  106  106   48  106   77  106   77   48   77  106   77   77  106   77   48   77  106   48   90  118   89   89  118   89   60   91   48  106   48  106  106   77   48  106   77   48   48  106   48   48  106   48   77   77   48   77  106   48   77   77  106   48  106   48   77   48   61  114   50   84  106   48   48   48   48   77  106   48  106   48   77   48  106   77   77   48   48   77  106   48   77   48   48   77  106   48",
+      "  77  106   48   48  106   48  106  106   77  106   77   48  106   77   77  106   77   48  106   77   48   77  106   48  106   48   57    0  108  113  106   77   48  106  106   77  106   77   48   77   48  106   77   48  106   77   48   77   48   77  106   77   48  106   48   48  106   77   48  106   77  106   77  106   48  106   48   48   77   48   77   48   77  106   48   77  106   77   48   77  106   77   48   77  106   48  106   48   48  106   48   77   48  106   77   48  106  106  117   78    1   54  106   77  106   77   48  106   48  106   48  106  106   77   48  106   77  106   77  106   77  106   48   77  106   77   48   77",
+      "  48   48   77  106   48  106   77   77  106   48  106  106   48   48  106   48   48   77  106   48  106   77   48  106   77   88   78    1    2   54   77  106   77   77   48   77   48   77  106  106   48   77   48  106   77  210  175  175  257  106   48  106   77  106   77  106   77   48   77  106   48   77   48   48  106   77  106  106   77   48  106   77   48  106   77   48  106   77  106  167  261  218  171   48   77   77   48  106   77   77  106  106   48   48  106   77   48   77   57    2    1   50  113  106   48   77  106  106   77   48  106   48   77   48  106   77  106   48   77  106   48   77  106   77   48  106   48  106",
+      " 106   77  106   48   77   48  106   48   48   77   48  106   48  106   48  106  106   48   77  106   48  106   77   77   88   78    1    2    1  112  106   48   48   48   77  106  106   48   77   48  106  106   48   77  210  220  178  221  219  257   77   77  106   77   48   77  106   77   48   48  106   48   77  106   77   48   48   77   48   77  106   77   48   48  106   48   77   48  253  177  221  221  262  257  106   48  106   77   48  106   48   48   77   77  106  106   48  106  115    0    0    2   79   84   77  106   77   48  106   77  106   77  106  106   77   48   77  106   48   48  106   48   77   48   77  106   77   77",
+      " 218  175  214   77   48   77  106   48   77  106   48   48  106   77  106   77   77  106  106   48  106   77   48   88  107    0    1    2   52   62   48   77  106  106   77   48   77  106   48   77   48   77  106  167  220  221  135  178  221  258  106   48   77   48  106   77   48  106   77  106   77  106   48  106   48   77  106   77  106   48   77  106  106   77  106  106   48  106  212  135  178  178  135  219  257  106   48   77  106   77  106   77  106  106   77   48   77   77   61  114    2    1    2   50   55   48  106   77   77   48   77  106   48   77  106   48   77   77   48   77   77  106   77  106   48  210  218  261",
+      " 178  178  262  171  106  106   77   77   48  106  106   77  106   77   48  106   48   48   48   77   48  106   88   49    0    1    2   81   91   77  106  106   48   77  106   48   48   77  106   48  106   77  253  220  221  135  178  135  221  176  171  106   48  106   77   48  106   48  106   77   48   77  106   77   48  106   77   48  106  106   77  106   48   77   48   48  106  210  263  178  221  221  135  178  219  257  106   77   48  106   48   77   77  106   77  106  106   77   48   61   85    0    2    1   79   55   77   48   48  106   48  106   77   48   48  106   48   48  106  106   77   48  106   77  253  177  221  178",
+      " 135  221  221  219  257   48   48  106   77   77   48   77   48   48   77   48  106   77   77  106   48   77  115    2    0    1  110  120   77  106   48   77   77  106   48   77  106   48   77   77  106   48  169  178  135  178  221  221  135  135  258   48   77   77  106   77   48  106   77   48  106   48  106   48  106   48   77  106   48   48   77   48   77  106  106   77   77  169  221  135  178  135  178  221  221  172   48  106   77   48   77  106   48   77   48  106   77   48  106   77  119   85    0    1    0   83   48  106   77  106   48   77   48  106   77   48   77  106   77   48   48  106   48  210  220  178  178  135"
+    ]
+  },
+  "neutralSlot": 4,
+  "startLocations": [
+    {
+      "slot": 0,
+      "x": 592,
+      "y": 592
+    },
+    {
+      "slot": 1,
+      "x": 3504,
+      "y": 592
+    },
+    {
+      "slot": 2,
+      "x": 3504,
+      "y": 3504
+    },
+    {
+      "slot": 3,
+      "x": 592,
+      "y": 3504
+    }
+  ],
+  "units": [
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 288,
+      "y": 288
+    },
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 3808,
+      "y": 3808
+    },
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 3808,
+      "y": 288
+    },
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 288,
+      "y": 3808
+    },
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 832,
+      "y": 1600
+    },
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 3264,
+      "y": 2496
+    },
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 3264,
+      "y": 1600
+    },
+    {
+      "type": "smogfront:vent",
+      "slot": 4,
+      "x": 832,
+      "y": 2496
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 1232,
+      "y": 1104
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 2864,
+      "y": 2992
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 2864,
+      "y": 1104
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 1232,
+      "y": 2992
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 1616,
+      "y": 1680
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 2480,
+      "y": 2416
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 2480,
+      "y": 1680
+    },
+    {
+      "type": "smogfront:stack",
+      "slot": 4,
+      "x": 1616,
+      "y": 2416
+    }
+  ],
+  "resources": [
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 336,
+      "y": 400
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 336,
+      "y": 528
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 336,
+      "y": 656
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 464,
+      "y": 336
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 592,
+      "y": 336
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3504,
+      "y": 3760
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3632,
+      "y": 3760
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3760,
+      "y": 3440
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3760,
+      "y": 3568
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3760,
+      "y": 3696
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3504,
+      "y": 336
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3632,
+      "y": 336
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3760,
+      "y": 400
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3760,
+      "y": 528
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3760,
+      "y": 656
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 336,
+      "y": 3440
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 336,
+      "y": 3568
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 336,
+      "y": 3696
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 464,
+      "y": 3760
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 592,
+      "y": 3760
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1168,
+      "y": 272
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1296,
+      "y": 272
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1424,
+      "y": 272
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2672,
+      "y": 3824
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2800,
+      "y": 3824
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2928,
+      "y": 3824
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2672,
+      "y": 272
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2800,
+      "y": 272
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2928,
+      "y": 272
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1168,
+      "y": 3824
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1296,
+      "y": 3824
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1424,
+      "y": 3824
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 272,
+      "y": 1168
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 272,
+      "y": 1296
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 272,
+      "y": 1424
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3824,
+      "y": 2672
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3824,
+      "y": 2800
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3824,
+      "y": 2928
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3824,
+      "y": 1168
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3824,
+      "y": 1296
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 3824,
+      "y": 1424
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 272,
+      "y": 2672
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 272,
+      "y": 2800
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 272,
+      "y": 2928
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1904,
+      "y": 144
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2000,
+      "y": 112
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2096,
+      "y": 112
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2192,
+      "y": 144
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 1904,
+      "y": 3952
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2000,
+      "y": 3984
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2096,
+      "y": 3984
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 3000,
+      "x": 2192,
+      "y": 3952
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 1840,
+      "y": 1584
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 1968,
+      "y": 1552
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 2128,
+      "y": 1552
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 2256,
+      "y": 1584
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 1840,
+      "y": 2512
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 1968,
+      "y": 2544
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 2128,
+      "y": 2544
+    },
+    {
+      "type": "smogfront:husk",
+      "kind": "smogfront:alloy",
+      "amount": 5000,
+      "x": 2256,
+      "y": 2512
+    }
+  ],
+  "victory": "annihilation",
+  "smog": {
+    "rows": [
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000333300333300000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000033333333333333000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000333333333333333300000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000003333333333333333330000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000003333999999999933330000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033339999999999993333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033399999999999999333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033399999999999999333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333999999999999999933300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033399999999999999333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000033330000033339999999999993333000003333000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000333333333330003333999999999933330003333333333300000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000033333333333333300333339999993333300333333333333333000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000033339999999333330033333333333333003333399999993333000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000333399999999993330000333333333300003339999999999333300000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003333999999999999333000003333330000033399999999999933330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003333999999999999333000000000000000033399999999999933330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999333300330000003300333399999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999933303333333333330333999999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999933333333333333333333999999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999933333333333333333333999999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003339999999999999933333333333333333333999999999999993330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003339999999999999933333333333333333333999999999999993330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000333999999999999333333333333333333333399999999999933300000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000333399999999999333333333333333333333399999999999333300000000000000000000000000000000000000",
+      "00033300000000000000000000000033333333033339999999993333333333333333333333339999999993333033333333000000000000000000000000333000",
+      "33333333000003300003333000033333333333333333399993333333333999999999933333333339999333333333333333333000033330000330000033333333",
+      "33333333333333333333333333333333333333333333333333333333399999999999999333333333333333333333333333333333333333333333333333333333",
+      "33333333333333333333333333333333333333333333333333333339999999999999999993333333333333333333333333333333333333333333333333333333",
+      "33333333333333333333333333333333333333333333333333333399999999999999999999333333333333333333333333333333333333333333333333333333",
+      "33993333333333333333333333333333333333333333333333339999999999999999999999993333333333333333333333333333333333333333333333339933",
+      "99999999999999999999999999999999333333399999999999999999999999999999999999999999999999999333333399999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "99999999999999999999999999999999333333399999999999999999999999999999999999999999999999999333333399999999999999999999999999999999",
+      "33993333333333333333333333333333333333333333333333339999999999999999999999993333333333333333333333333333333333333333333333339933",
+      "33333333333333333333333333333333333333333333333333333399999999999999999999333333333333333333333333333333333333333333333333333333",
+      "33333333333333333333333333333333333333333333333333333339999999999999999993333333333333333333333333333333333333333333333333333333",
+      "33333333333333333333333333333333333333333333333333333333399999999999999333333333333333333333333333333333333333333333333333333333",
+      "33333333000003300003333000033333333333333333399993333333333999999999933333333339999333333333333333333000033330000330000033333333",
+      "00033300000000000000000000000033333333033339999999993333333333333333333333339999999993333033333333000000000000000000000000333000",
+      "00000000000000000000000000000000000000333399999999999333333333333333333333399999999999333300000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000333999999999999333333333333333333333399999999999933300000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003339999999999999933333333333333333333999999999999993330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003339999999999999933333333333333333333999999999999993330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999933333333333333333333999999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999933333333333333333333999999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999933303333333333330333999999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000033339999999999999333300330000003300333399999999999993333000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003333999999999999333000000000000000033399999999999933330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000003333999999999999333000003333330000033399999999999933330000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000333399999999993330000333333333300003339999999999333300000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000033339999999333330033333333333333003333399999993333000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000033333333333333300333339999993333300333333333333333000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000333333333330003333999999999933330003333333333300000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000033330000033339999999999993333000003333000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033399999999999999333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333999999999999999933300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000333399999999999999333300000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033399999999999999333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033399999999999999333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000033339999999999993333000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000003333999999999933330000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000003333333333333333330000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000333333333333333300000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000033333333333333000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000333300333300000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "asset": "seren-zenith-turret",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Fire",
+   "sheet": "seren-zenith-turret-fire",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 280,
+   "frameHeight": 292
+  }
+ ]
+}

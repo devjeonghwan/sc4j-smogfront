@@ -1,0 +1,52 @@
+{
+ "asset": "caligo-drover",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-drover-idle",
+   "frames": 16,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 180,
+   "frameHeight": 172
+  },
+  {
+   "name": "Walk",
+   "sheet": "caligo-drover-walk",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 180,
+   "frameHeight": 168
+  },
+  {
+   "name": "WalkCarry",
+   "sheet": "caligo-drover-walk-carry",
+   "frames": 8,
+   "seconds": 1.2,
+   "loop": true,
+   "frameWidth": 180,
+   "frameHeight": 168
+  },
+  {
+   "name": "Work",
+   "sheet": "caligo-drover-work",
+   "frames": 15,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 188,
+   "frameHeight": 164
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-drover-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 216,
+   "frameHeight": 196
+  }
+ ]
+}

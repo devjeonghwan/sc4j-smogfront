@@ -1,0 +1,34 @@
+{
+ "asset": "faber-gantry-packed",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-gantry-packed-idle",
+   "frames": 4,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 404,
+   "frameHeight": 340
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-gantry-packed-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 404,
+   "frameHeight": 344
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-gantry-packed-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 412,
+   "frameHeight": 344
+  }
+ ]
+}

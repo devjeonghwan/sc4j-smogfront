@@ -1,0 +1,16 @@
+{
+ "asset": "seren-observatory-construct",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Construct",
+   "sheet": "seren-observatory-construct-construct",
+   "frames": 40,
+   "seconds": 4.0,
+   "loop": false,
+   "frameWidth": 316,
+   "frameHeight": 284
+  }
+ ]
+}

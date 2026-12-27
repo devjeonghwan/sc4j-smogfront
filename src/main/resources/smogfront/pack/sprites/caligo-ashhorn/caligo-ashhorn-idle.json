@@ -1,0 +1,19 @@
+{
+ "blocks": "caligo-ashhorn-idle.blocks",
+ "frameWidth": 232,
+ "frameHeight": 196,
+ "columns": 17,
+ "rows": 16,
+ "anchor": {
+  "x": 100,
+  "y": 96
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Idle",
+ "seconds": 2.0,
+ "loop": true,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 3}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 3}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"frame": 8}, {"wait": 3}, {"frame": 9}, {"wait": 2}, {"frame": 10}, {"wait": 2}, {"frame": 11}, {"wait": 3}, {"frame": 12}, {"wait": 2}, {"frame": 13}, {"wait": 2}, {"frame": 14}, {"wait": 3}, {"frame": 15}, {"wait": 2}, {"frame": 16}, {"wait": 3}, {"jump": "idle"}]
+ }
+}

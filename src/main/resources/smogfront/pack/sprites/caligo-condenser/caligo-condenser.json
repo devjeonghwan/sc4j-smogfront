@@ -1,0 +1,34 @@
+{
+ "asset": "caligo-condenser",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Work",
+   "sheet": "caligo-condenser-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 224,
+   "frameHeight": 204
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-condenser-death",
+   "frames": 16,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 248,
+   "frameHeight": 228
+  },
+  {
+   "name": "SetUp",
+   "sheet": "caligo-condenser-set-up",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 400,
+   "frameHeight": 304
+  }
+ ]
+}

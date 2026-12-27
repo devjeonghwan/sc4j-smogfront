@@ -1,0 +1,43 @@
+{
+ "asset": "seren-habitat",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-habitat-idle",
+   "frames": 80,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 268,
+   "frameHeight": 268
+  },
+  {
+   "name": "LockdownIn",
+   "sheet": "seren-habitat-lockdown-in",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 268,
+   "frameHeight": 272
+  },
+  {
+   "name": "LockdownOut",
+   "sheet": "seren-habitat-lockdown-out",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 268,
+   "frameHeight": 272
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-habitat-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 292,
+   "frameHeight": 268
+  }
+ ]
+}

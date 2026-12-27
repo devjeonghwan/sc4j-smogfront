@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-proctor-idle.blocks",
+ "frameWidth": 100,
+ "frameHeight": 84,
+ "columns": 10,
+ "rows": 16,
+ "anchor": {
+  "x": 36,
+  "y": 46
+ },
+ "pixelsPerMetre": 42.67,
+ "texelsPerUnit": 2,
+ "clip": "Idle",
+ "seconds": 2.0,
+ "loop": true,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 4}, {"frame": 1}, {"wait": 4}, {"frame": 2}, {"wait": 4}, {"frame": 3}, {"wait": 4}, {"frame": 4}, {"wait": 4}, {"frame": 5}, {"wait": 4}, {"frame": 6}, {"wait": 4}, {"frame": 7}, {"wait": 4}, {"frame": 8}, {"wait": 4}, {"frame": 9}, {"wait": 4}, {"jump": "idle"}]
+ }
+}

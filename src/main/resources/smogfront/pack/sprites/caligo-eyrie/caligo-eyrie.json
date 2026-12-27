@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-eyrie",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-eyrie-idle",
+   "frames": 80,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 396,
+   "frameHeight": 388
+  },
+  {
+   "name": "Work",
+   "sheet": "caligo-eyrie-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 400,
+   "frameHeight": 372
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-eyrie-death",
+   "frames": 16,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 588,
+   "frameHeight": 420
+  },
+  {
+   "name": "SetUp",
+   "sheet": "caligo-eyrie-set-up",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 532,
+   "frameHeight": 440
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "asset": "seren-observatory",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-observatory-idle",
+   "frames": 41,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 240,
+   "frameHeight": 208
+  },
+  {
+   "name": "Work",
+   "sheet": "seren-observatory-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 240,
+   "frameHeight": 208
+  },
+  {
+   "name": "LockdownIn",
+   "sheet": "seren-observatory-lockdown-in",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 208
+  },
+  {
+   "name": "LockdownOut",
+   "sheet": "seren-observatory-lockdown-out",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 208
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-observatory-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 300,
+   "frameHeight": 232
+  }
+ ]
+}

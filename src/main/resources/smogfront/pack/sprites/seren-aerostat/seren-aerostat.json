@@ -1,0 +1,34 @@
+{
+ "asset": "seren-aerostat",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Attack",
+   "sheet": "seren-aerostat-attack",
+   "frames": 14,
+   "seconds": 0.8,
+   "loop": false,
+   "frameWidth": 488,
+   "frameHeight": 472
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-aerostat-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 672,
+   "frameHeight": 672
+  },
+  {
+   "name": "Fly",
+   "sheet": "seren-aerostat-fly",
+   "frames": 20,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 488,
+   "frameHeight": 476
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "asset": "faber-crawler-packed",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "faber-crawler-packed-idle",
+   "frames": 4,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 508,
+   "frameHeight": 436
+  },
+  {
+   "name": "Drive",
+   "sheet": "faber-crawler-packed-drive",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 508,
+   "frameHeight": 436
+  },
+  {
+   "name": "Death",
+   "sheet": "faber-crawler-packed-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 556,
+   "frameHeight": 476
+  }
+ ]
+}

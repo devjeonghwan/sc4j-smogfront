@@ -1,0 +1,19 @@
+{
+ "blocks": "caligo-drover-walk-carry.blocks",
+ "frameWidth": 180,
+ "frameHeight": 168,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 68,
+  "y": 90
+ },
+ "pixelsPerMetre": 42.67,
+ "texelsPerUnit": 2,
+ "clip": "WalkCarry",
+ "seconds": 1.2,
+ "loop": true,
+ "animations": {
+  "walk-carry": [{"frame": 0}, {"wait": 3}, {"frame": 1}, {"wait": 3}, {"frame": 2}, {"wait": 3}, {"frame": 3}, {"wait": 3}, {"frame": 4}, {"wait": 3}, {"frame": 5}, {"wait": 3}, {"frame": 6}, {"wait": 3}, {"frame": 7}, {"wait": 3}, {"jump": "walk-carry"}]
+ }
+}

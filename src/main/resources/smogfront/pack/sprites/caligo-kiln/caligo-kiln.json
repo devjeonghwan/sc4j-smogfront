@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-kiln",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-kiln-idle",
+   "frames": 40,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 216,
+   "frameHeight": 192
+  },
+  {
+   "name": "Work",
+   "sheet": "caligo-kiln-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 216,
+   "frameHeight": 204
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-kiln-death",
+   "frames": 16,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 244,
+   "frameHeight": 200
+  },
+  {
+   "name": "SetUp",
+   "sheet": "caligo-kiln-set-up",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": false,
+   "frameWidth": 280,
+   "frameHeight": 232
+  }
+ ]
+}

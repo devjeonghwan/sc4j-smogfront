@@ -1,0 +1,52 @@
+{
+ "asset": "seren-garrison",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-garrison-idle",
+   "frames": 59,
+   "seconds": 4.0,
+   "loop": true,
+   "frameWidth": 240,
+   "frameHeight": 216
+  },
+  {
+   "name": "Work",
+   "sheet": "seren-garrison-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 240,
+   "frameHeight": 216
+  },
+  {
+   "name": "LockdownIn",
+   "sheet": "seren-garrison-lockdown-in",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 216
+  },
+  {
+   "name": "LockdownOut",
+   "sheet": "seren-garrison-lockdown-out",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 240,
+   "frameHeight": 216
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-garrison-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 244,
+   "frameHeight": 216
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "blocks": "map-husk-half-still.blocks",
+ "frameWidth": 268,
+ "frameHeight": 228,
+ "columns": 1,
+ "rows": 1,
+ "anchor": {
+  "x": 132,
+  "y": 120
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Still",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "idle": [{"frame": 0}, {"wait": 30}, {"jump": "idle"}]
+ }
+}

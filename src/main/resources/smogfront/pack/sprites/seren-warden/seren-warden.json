@@ -1,0 +1,43 @@
+{
+ "asset": "seren-warden",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-warden-idle",
+   "frames": 11,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 128,
+   "frameHeight": 104
+  },
+  {
+   "name": "Walk",
+   "sheet": "seren-warden-walk",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 120,
+   "frameHeight": 104
+  },
+  {
+   "name": "Attack",
+   "sheet": "seren-warden-attack",
+   "frames": 8,
+   "seconds": 0.5,
+   "loop": false,
+   "frameWidth": 176,
+   "frameHeight": 148
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-warden-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 164,
+   "frameHeight": 136
+  }
+ ]
+}

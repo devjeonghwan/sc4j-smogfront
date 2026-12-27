@@ -1,0 +1,19 @@
+{
+ "blocks": "caligo-ashhorn-death.blocks",
+ "frameWidth": 232,
+ "frameHeight": 204,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 100,
+  "y": 104
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Death",
+ "seconds": 1.5,
+ "loop": false,
+ "animations": {
+  "death": [{"frame": 0}, {"wait": 4}, {"frame": 1}, {"wait": 4}, {"frame": 2}, {"wait": 4}, {"frame": 3}, {"wait": 4}, {"frame": 4}, {"wait": 4}, {"frame": 5}, {"wait": 4}, {"frame": 6}, {"wait": 4}, {"frame": 7}, {"wait": 4}, {"end": true}]
+ }
+}

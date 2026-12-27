@@ -1,0 +1,43 @@
+{
+ "asset": "caligo-harpooner",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "caligo-harpooner-idle",
+   "frames": 14,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 116,
+   "frameHeight": 120
+  },
+  {
+   "name": "Walk",
+   "sheet": "caligo-harpooner-walk",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 116,
+   "frameHeight": 120
+  },
+  {
+   "name": "Attack",
+   "sheet": "caligo-harpooner-attack",
+   "frames": 8,
+   "seconds": 0.8,
+   "loop": false,
+   "frameWidth": 204,
+   "frameHeight": 168
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-harpooner-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 184,
+   "frameHeight": 172
+  }
+ ]
+}

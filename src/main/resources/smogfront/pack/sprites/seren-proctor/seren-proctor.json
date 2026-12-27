@@ -1,0 +1,43 @@
+{
+ "asset": "seren-proctor",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Idle",
+   "sheet": "seren-proctor-idle",
+   "frames": 10,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 100,
+   "frameHeight": 84
+  },
+  {
+   "name": "Walk",
+   "sheet": "seren-proctor-walk",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": true,
+   "frameWidth": 104,
+   "frameHeight": 88
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-proctor-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 124,
+   "frameHeight": 116
+  },
+  {
+   "name": "Cast",
+   "sheet": "seren-proctor-cast",
+   "frames": 8,
+   "seconds": 1.0,
+   "loop": false,
+   "frameWidth": 132,
+   "frameHeight": 108
+  }
+ ]
+}

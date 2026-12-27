@@ -1,0 +1,43 @@
+{
+ "asset": "seren-purifier",
+ "pixelsPerMetre": 32,
+ "facings": 1,
+ "clips": [
+  {
+   "name": "Work",
+   "sheet": "seren-purifier-work",
+   "frames": 40,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 388,
+   "frameHeight": 372
+  },
+  {
+   "name": "LockdownIn",
+   "sheet": "seren-purifier-lockdown-in",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 388,
+   "frameHeight": 372
+  },
+  {
+   "name": "LockdownOut",
+   "sheet": "seren-purifier-lockdown-out",
+   "frames": 30,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 388,
+   "frameHeight": 372
+  },
+  {
+   "name": "Death",
+   "sheet": "seren-purifier-death",
+   "frames": 28,
+   "seconds": 1.8,
+   "loop": false,
+   "frameWidth": 396,
+   "frameHeight": 392
+  }
+ ]
+}

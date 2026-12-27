@@ -1,0 +1,13 @@
+{
+ "blocks": "fx-bone-hit.blocks",
+ "frameWidth": 72,
+ "frameHeight": 96,
+ "columns": 8,
+ "rows": 1,
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "anchor": {
+  "x": 36,
+  "y": 48
+ }
+}

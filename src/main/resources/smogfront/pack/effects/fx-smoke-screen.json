@@ -1,0 +1,13 @@
+{
+ "blocks": "fx-smoke-screen.blocks",
+ "frameWidth": 192,
+ "frameHeight": 256,
+ "columns": 8,
+ "rows": 1,
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "anchor": {
+  "x": 96,
+  "y": 158
+ }
+}

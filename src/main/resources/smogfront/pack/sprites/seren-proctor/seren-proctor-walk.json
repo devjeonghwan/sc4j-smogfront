@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-proctor-walk.blocks",
+ "frameWidth": 104,
+ "frameHeight": 88,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 36,
+  "y": 46
+ },
+ "pixelsPerMetre": 42.67,
+ "texelsPerUnit": 2,
+ "clip": "Walk",
+ "seconds": 1.0,
+ "loop": true,
+ "animations": {
+  "walk": [{"frame": 0}, {"wait": 2}, {"frame": 1}, {"wait": 2}, {"frame": 2}, {"wait": 2}, {"frame": 3}, {"wait": 2}, {"frame": 4}, {"wait": 2}, {"frame": 5}, {"wait": 2}, {"frame": 6}, {"wait": 2}, {"frame": 7}, {"wait": 2}, {"jump": "walk"}]
+ }
+}

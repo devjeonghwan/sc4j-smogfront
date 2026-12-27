@@ -1,0 +1,19 @@
+{
+ "blocks": "faber-picket-deployed-turret-shadow.blocks",
+ "frameWidth": 212,
+ "frameHeight": 172,
+ "columns": 1,
+ "rows": 16,
+ "anchor": {
+  "x": 84,
+  "y": 124
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Shadow",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "shadow": [{"frame": 0}, {"wait": 30}, {"jump": "shadow"}]
+ }
+}

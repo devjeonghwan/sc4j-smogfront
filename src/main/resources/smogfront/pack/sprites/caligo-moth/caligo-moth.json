@@ -1,0 +1,34 @@
+{
+ "asset": "caligo-moth",
+ "pixelsPerMetre": 32,
+ "facings": 16,
+ "clips": [
+  {
+   "name": "Attack",
+   "sheet": "caligo-moth-attack",
+   "frames": 8,
+   "seconds": 0.5,
+   "loop": false,
+   "frameWidth": 168,
+   "frameHeight": 156
+  },
+  {
+   "name": "Death",
+   "sheet": "caligo-moth-death",
+   "frames": 8,
+   "seconds": 1.5,
+   "loop": false,
+   "frameWidth": 168,
+   "frameHeight": 164
+  },
+  {
+   "name": "Fly",
+   "sheet": "caligo-moth-fly",
+   "frames": 20,
+   "seconds": 2.0,
+   "loop": true,
+   "frameWidth": 168,
+   "frameHeight": 156
+  }
+ ]
+}

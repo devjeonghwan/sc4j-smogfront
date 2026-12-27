@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-zenith-turret-shadow.blocks",
+ "frameWidth": 404,
+ "frameHeight": 328,
+ "columns": 1,
+ "rows": 16,
+ "anchor": {
+  "x": 140,
+  "y": 250
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "Shadow",
+ "seconds": 0,
+ "loop": false,
+ "animations": {
+  "shadow": [{"frame": 0}, {"wait": 30}, {"jump": "shadow"}]
+ }
+}

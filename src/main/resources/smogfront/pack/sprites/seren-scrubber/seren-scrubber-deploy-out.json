@@ -1,0 +1,19 @@
+{
+ "blocks": "seren-scrubber-deploy-out.blocks",
+ "frameWidth": 240,
+ "frameHeight": 228,
+ "columns": 8,
+ "rows": 16,
+ "anchor": {
+  "x": 80,
+  "y": 144
+ },
+ "pixelsPerMetre": 32,
+ "texelsPerUnit": 2,
+ "clip": "DeployOut",
+ "seconds": 1.5,
+ "loop": false,
+ "animations": {
+  "deploy-out": [{"frame": 0}, {"wait": 4}, {"frame": 1}, {"wait": 4}, {"frame": 2}, {"wait": 4}, {"frame": 3}, {"wait": 4}, {"frame": 4}, {"wait": 4}, {"frame": 5}, {"wait": 4}, {"frame": 6}, {"wait": 4}, {"frame": 7}, {"wait": 4}, {"end": true}]
+ }
+}
