@@ -96,8 +96,8 @@ public final class RelocatePart implements ComputerPart {
 
         for (int index = 0; index < world.getVehicles().size(); index++) {
             Unit vehicle = world.getVehicles().get(index);
-            UnitType type = vehicle.getType();
-            OrderType order = orders.getOrderType(vehicle);
+            UnitType type = vehicle.findType();
+            OrderType order = orders.findOrderType(vehicle);
             Blueprint blueprint = type != null ? world.getKit().findBlueprint(world.getCatalog().getMainType(type)) : null;
 
             if (blueprint == null || blueprint.getOrdered() != type || transformations.isTransforming(vehicle)) {
@@ -294,7 +294,7 @@ public final class RelocatePart implements ComputerPart {
 
         for (int index = 0; index < world.getDepots().size(); index++) {
             Unit depot = world.getDepots().get(index);
-            UnitType type = depot.getType();
+            UnitType type = depot.findType();
             OrderType pack = type != null ? world.getCatalog().findPackOrder(type) : null;
             int field = this.census.findField(depot.getPositionX(), depot.getPositionY(), FieldCensus.HOLD_REACH);
 

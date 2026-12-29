@@ -210,7 +210,7 @@ public final class ModulePart implements ComputerPart {
         for (int index = 0; index < world.getSoldiers().size(); index++) {
             Unit unit = world.getSoldiers().get(index);
             Transformation running = transformations.findRunningTransformation(unit);
-            UnitType type = running != null ? running.getTarget() : unit.getType();
+            UnitType type = running != null ? running.getTarget() : unit.findType();
 
             if (type != null) {
                 this.counts[world.getCatalog().indexOf(type)]++;
@@ -222,7 +222,7 @@ public final class ModulePart implements ComputerPart {
      * Counts a unit that was told to fit a module in this decision as the unit type of the module.
      */
     private void recount(@NotNull ComputerWorld world, @NotNull Unit unit, @NotNull Transformation wanted) {
-        UnitType type = unit.getType();
+        UnitType type = unit.findType();
 
         if (type != null) {
             this.counts[world.getCatalog().indexOf(type)]--;
@@ -236,7 +236,7 @@ public final class ModulePart implements ComputerPart {
      */
     private @Nullable Transformation findWanted(@NotNull ComputerWorld world, @NotNull Unit unit) {
         UnitCatalog catalog = world.getCatalog();
-        UnitType type = unit.getType();
+        UnitType type = unit.findType();
 
         if (type == null || catalog.findSource(type) == null && ModulePart.countWanted(world, type) > 0) {
             return null;
@@ -314,7 +314,7 @@ public final class ModulePart implements ComputerPart {
 
         for (int index = 0; index < candidates.size(); index++) {
             Unit candidate = candidates.get(index);
-            UnitType type = candidate.getType();
+            UnitType type = candidate.findType();
             long distance = IntegerMathUtils.getSquaredDistance(candidate.getPositionX(), candidate.getPositionY(),
                                                                 unit.getPositionX(), unit.getPositionY());
 

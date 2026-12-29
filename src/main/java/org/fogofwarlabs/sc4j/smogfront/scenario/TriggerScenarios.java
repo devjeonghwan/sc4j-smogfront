@@ -222,8 +222,8 @@ final class TriggerScenarios {
             EntityPool<Unit> pool = this.game.getPool(Unit.KIND);
             List<Unit> units = new ArrayList<>();
 
-            for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-                if (unit.getOwner() == owner && unit.isInGame()) {
+            for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+                if (unit.findOwner() == owner && unit.isInGame()) {
                     units.add(unit);
                 }
             }
@@ -498,8 +498,8 @@ final class TriggerScenarios {
             EntityPool<Unit> pool = game.getPool(Unit.KIND);
             List<Unit> leaving = new ArrayList<>();
 
-            for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-                if (unit.getOwner() == smog && unit.isInGame() && (unit.getPositionX() < SPAWN_EDGE || unit.getPositionY() < SPAWN_EDGE)) {
+            for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+                if (unit.findOwner() == smog && unit.isInGame() && (unit.getPositionX() < SPAWN_EDGE || unit.getPositionY() < SPAWN_EDGE)) {
                     leaving.add(unit);
                 }
             }
@@ -521,7 +521,7 @@ final class TriggerScenarios {
                       ", over " + game.getOutcome().isGameOver() + ", waves " + waves + ", lives " + test.get("lives") + " (lowest " +
                       lowestLives + "), kills " + counters.getKills(person, null) + ", enemy deaths " + counters.getDeaths(smog, null) +
                       ", next mission " + (next == null ? "none" : next.getMission()) + ", relay owner " +
-                      (relay == null ? "none" : relay.getOwner().getIndex()) + ", spawn basin " + test.getBasinDensity("spawn") +
+                      (relay == null ? "none" : relay.findOwner().getIndex()) + ", spawn basin " + test.getBasinDensity("spawn") +
                       ", spawn smog " + test.getSmogDensity("spawn") + ", events " + test.describeEvents() + ", hash " + Long.toHexString(hash);
 
         return new VentResult(ticks, hash, text);
@@ -796,8 +796,8 @@ final class TriggerScenarios {
 
             Unit relay = test.findNamedUnit("relay");
 
-            return createVerdict(test.get("a") == 1 && test.get("b") == 1 && relay != null && relay.getOwner() == test.getPlayer(0),
-                                 "a " + test.get("a") + ", b " + test.get("b") + ", owner " + (relay == null ? "none" : relay.getOwner().getIndex()));
+            return createVerdict(test.get("a") == 1 && test.get("b") == 1 && relay != null && relay.findOwner() == test.getPlayer(0),
+                                 "a " + test.get("a") + ", b " + test.get("b") + ", owner " + (relay == null ? "none" : relay.findOwner().getIndex()));
         }));
         cases.add(new TypeCase("unit-health, modify-units health", """
                                                                    [{"players": [0], "conditions": [{"type": "always"}],
@@ -844,7 +844,7 @@ final class TriggerScenarios {
             List<String> found = new ArrayList<>();
 
             for (Unit unit : test.findUnits(test.getPlayer(1))) {
-                OrderType order = orders.getOrderType(unit);
+                OrderType order = orders.findOrderType(unit);
 
                 found.add(order == null ? "none" : order.getId().getName());
             }
@@ -1042,7 +1042,7 @@ final class TriggerScenarios {
                                             {"players": [0], "conditions": [{"type": "elapsed-ticks", "amount": 10}], "actions": [{"type": "computer", "player": 1}]},
                                             {"players": [0], "conditions": [{"type": "elapsed-ticks", "amount": 20}],
                                              "actions": [{"type": "computer", "player": 1, "state": "off"}]}]""", test -> {
-            ComputerController controller = test.game.getSystem(ComputerPlayerSystem.KEY).getController(test.getPlayer(1));
+            ComputerController controller = test.game.getSystem(ComputerPlayerSystem.KEY).findController(test.getPlayer(1));
 
             if (!(controller instanceof MapComputerController mapController)) {
                 return "FAIL controller " + controller;

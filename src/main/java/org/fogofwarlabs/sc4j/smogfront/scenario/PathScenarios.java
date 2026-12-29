@@ -334,7 +334,7 @@ final class PathScenarios {
                 this.walked[index] += Math.sqrt((double) (stepX * stepX + stepY * stepY));
 
                 if (this.order != null && this.doneTicks[index] < 0) {
-                    if (orders.getOrderType(unit) == this.order) {
+                    if (orders.findOrderType(unit) == this.order) {
                         this.placeX[index] = orders.getOrderTargetX(unit);
                         this.placeY[index] = orders.getOrderTargetY(unit);
                     } else {
@@ -445,7 +445,7 @@ final class PathScenarios {
 
             this.type       = type;
             this.unit       = field.spawn(field.getFaber(), type + "-packed", x, y);
-            this.packedType = Objects.requireNonNull(this.unit.getType());
+            this.packedType = Objects.requireNonNull(this.unit.findType());
 
             if (sites.findFreeSite(this.unit, this.packedType, x, y, site).isAllowed()) {
                 sites.findUnitPosition(field.getType(type), site.getX(), site.getY(), position);
@@ -498,7 +498,7 @@ final class PathScenarios {
                 this.packTick     = tick;
                 field.order(this.unit, field.getOrder("pack"), OrderTarget.NONE);
             } else if (this.packTick != NOT_YET && this.packedTick == NOT_YET && tick > this.packTick && !transforming &&
-                       this.unit.getType() == this.packedType) {
+                       this.unit.findType() == this.packedType) {
                 this.packedTick    = tick;
                 this.packedHeading = motion.getHeading(this.unit).getStep();
             }
@@ -813,8 +813,8 @@ final class PathScenarios {
         UnitType stackType = field.getType("stack");
         EntityPool<Unit> pool = field.getGame().getPool(Unit.KIND);
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-            if (unit.isInWorld() && unit.getType() == stackType) {
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+            if (unit.isInWorld() && unit.findType() == stackType) {
                 return unit;
             }
         }
@@ -947,7 +947,7 @@ final class PathScenarios {
                   units.size() + ", still on the move " + (units.size() - watch.getDoneCount()) + ", stuck stretches " + watch.getStuckStretches() +
                   ", longest without progress " + watch.getLongest() + " ticks, walked " + watch.getWalkedPercent() +
                   "% of the straight line, wall contacts " + watch.getWallContacts() + ", overlapping pairs at the end " +
-                  field.countOverlaps(units, 0) + ", orders " + orderSystem.getOrderType(units.get(0)).getId().getName());
+                  field.countOverlaps(units, 0) + ", orders " + orderSystem.findOrderType(units.get(0)).getId().getName());
     }
 
     private int countBlocked(@NotNull ScenarioField field, int left, int top, int right, int bottom) {

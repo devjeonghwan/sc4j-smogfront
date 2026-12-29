@@ -227,7 +227,7 @@ public final class DeviceSmokeLayer implements WorldLayer, AutoCloseable {
         for (int index = 0; index < units.size(); index++) {
             Unit unit = units.get(index);
             UnitView unitView = this.view.getUnitView(unit);
-            UnitType type = unitView.getType();
+            UnitType type = unitView.findType();
 
             if (type == null || !unitView.isPlaced()) {
                 continue;

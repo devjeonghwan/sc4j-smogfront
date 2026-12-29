@@ -171,7 +171,7 @@ public final class ScoutPart implements ComputerPart {
         for (int index = 0; index < world.getSoldiers().size() && raider != null && scout == null; index++) {
             Unit unit = world.getSoldiers().get(index);
 
-            if (unit.getType() == raider && world.getMarks().get(unit) == UnitMarks.NONE) {
+            if (unit.findType() == raider && world.getMarks().get(unit) == UnitMarks.NONE) {
                 scout = unit;
             }
         }

@@ -106,7 +106,7 @@ public final class HarassPart implements ComputerPart {
 
         for (int index = 0; index < world.getSoldiers().size(); index++) {
             Unit unit = world.getSoldiers().get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (type != null && world.getMarks().get(unit) == UnitMarks.RAIDER) {
                 sumX += unit.getPositionX();
@@ -193,7 +193,7 @@ public final class HarassPart implements ComputerPart {
         for (int index = 0; index < world.getSoldiers().size(); index++) {
             Unit unit = world.getSoldiers().get(index);
 
-            free += unit.getType() == type && world.getMarks().get(unit) == UnitMarks.NONE ? 1 : 0;
+            free += unit.findType() == type && world.getMarks().get(unit) == UnitMarks.NONE ? 1 : 0;
         }
 
         if (free < SQUAD_SIZE) {
@@ -205,7 +205,7 @@ public final class HarassPart implements ComputerPart {
         for (int index = 0; index < world.getSoldiers().size() && free > 0; index++) {
             Unit unit = world.getSoldiers().get(index);
 
-            if (unit.getType() == type && world.getMarks().get(unit) == UnitMarks.NONE) {
+            if (unit.findType() == type && world.getMarks().get(unit) == UnitMarks.NONE) {
                 world.getMarks().set(unit, UnitMarks.RAIDER);
 
                 free--;

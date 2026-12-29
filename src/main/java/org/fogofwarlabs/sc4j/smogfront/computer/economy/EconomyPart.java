@@ -146,7 +146,7 @@ public final class EconomyPart implements ComputerPart {
 
         for (int index = 0; index < world.getWorkers().size(); index++) {
             Unit worker = world.getWorkers().get(index);
-            OrderType order = orders.getOrderType(worker);
+            OrderType order = orders.findOrderType(worker);
 
             if (order != null && order != idle || world.getMarks().get(worker) != UnitMarks.NONE) {
                 continue;
@@ -169,9 +169,9 @@ public final class EconomyPart implements ComputerPart {
 
         for (int index = 0; index < world.getWorkers().size() && moved < MOVE_LIMIT; index++) {
             Unit worker = world.getWorkers().get(index);
-            Unit target = harvest.getGatherTarget(worker);
+            Unit target = harvest.findGatherTarget(worker);
 
-            if (target == null || orders.getOrderType(worker) != gather || harvest.getCarriedAmount(worker) > 0 ||
+            if (target == null || orders.findOrderType(worker) != gather || harvest.getCarriedAmount(worker) > 0 ||
                 world.getMarks().get(worker) != UnitMarks.NONE) {
                 continue;
             }

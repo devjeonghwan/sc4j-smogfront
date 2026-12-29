@@ -200,7 +200,7 @@ final class WorkScenarios {
             return;
         }
 
-        Player owner = ramWreck.getOwner();
+        Player owner = ramWreck.findOwner();
         Unit warden = field.spawn(field.getSeren(), "warden", bulwarkWreck.getPositionX() - 200, bulwarkWreck.getPositionY());
         int nearest = Integer.MAX_VALUE;
 
@@ -258,7 +258,7 @@ final class WorkScenarios {
             return;
         }
 
-        Unit idleTarget = harvest.getGatherTarget(gleaner);
+        Unit idleTarget = harvest.findGatherTarget(gleaner);
 
         lines.add("two ram wrecks with " + harvest.getResourceAmount(firstWreck) + " and " + harvest.getResourceAmount(secondWreck) +
                   " alloy; a gleaner 127 from the first for 200 ticks: " + field.describe(gleaner) + ", gathers from " +
@@ -279,14 +279,14 @@ final class WorkScenarios {
                   " and " + harvest.getCarriedAmount(gleaner) + " carried");
         field.run(60);
 
-        Unit nextTarget = harvest.getGatherTarget(gleaner);
+        Unit nextTarget = harvest.findGatherTarget(gleaner);
 
         lines.add("the gleaner goes on with " +
                   (nextTarget == secondWreck ? "the second wreck" : nextTarget != null ? this.getName(nextTarget) : "nothing"));
         this.runUntil(field, () -> !secondWreck.isInGame(), SALVAGE_LIMIT);
         field.run(400);
 
-        Unit lastTarget = harvest.getGatherTarget(gleaner);
+        Unit lastTarget = harvest.findGatherTarget(gleaner);
 
         lines.add("second wreck gone in tick " + field.getTick() + " less 400; alloy " + alloy + " -> " + field.getAlloy(field.getFaber()) +
                   "; 400 ticks later the gleaner gathers from " + (lastTarget != null ? this.getName(lastTarget) : "nothing") +
@@ -312,7 +312,7 @@ final class WorkScenarios {
 
         field.run(200);
 
-        Unit tenderTarget = harvest.getGatherTarget(tender);
+        Unit tenderTarget = harvest.findGatherTarget(tender);
 
         lines.add("a tender with a gather order on a bulwark wreck: " + verdict + ", can salvage " + workers.canSalvage(tender) + ", gathers from " +
                   (tenderTarget != null ? this.getName(tenderTarget) : "nothing") + "; the wreck still holds " +
@@ -857,7 +857,7 @@ final class WorkScenarios {
                   transformations.cancelTransformation(bulwark));
         field.run(20);
         lines.add("20 ticks after the cancel: " + this.getName(bulwark) + ", switching " + transformations.isTransforming(bulwark) + ", moves " +
-                  (orderSystem.getOrderType(bulwark) == move));
+                  (orderSystem.findOrderType(bulwark) == move));
     }
 
     /**
@@ -934,10 +934,10 @@ final class WorkScenarios {
      */
     private @NotNull String runSwitch(@NotNull ScenarioField field, @NotNull Unit unit, @NotNull String order) {
         CombatSystem combat = field.getGame().getSystem(CombatSystem.KEY);
-        UnitType before = unit.getType();
+        UnitType before = unit.findType();
         String health = this.describeHealth(combat, unit);
         ActionVerdict verdict = field.order(unit, field.getOrder(order), OrderTarget.NONE);
-        int ticks = this.runUntil(field, () -> unit.getType() != before, SWITCH_LIMIT);
+        int ticks = this.runUntil(field, () -> unit.findType() != before, SWITCH_LIMIT);
 
         return health + ", order " + verdict + ", after " + ticks + " ticks " + field.describe(unit) + " " + this.describeHealth(combat, unit);
     }
@@ -1097,7 +1097,7 @@ final class WorkScenarios {
         EntityPool<Unit> pool = field.getGame().getPool(Unit.KIND);
         WreckSystem wrecks = field.getGame().getSystem(WreckSystem.KEY);
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
             if (unit.isInGame() && wrecks.isWreck(unit) && Math.abs(unit.getPositionX() - x) <= WRECK_REACH &&
                 Math.abs(unit.getPositionY() - y) <= WRECK_REACH) {
                 return unit;
@@ -1128,7 +1128,7 @@ final class WorkScenarios {
     }
 
     private @NotNull String getName(@NotNull Unit unit) {
-        UnitType type = unit.getType();
+        UnitType type = unit.findType();
 
         return type != null ? type.getId().getName() : "?";
     }

@@ -220,7 +220,7 @@ public final class NetworkRun implements GameRun {
      */
     private @Nullable String findSlotName(@NotNull RoomState started, int slotIndex) {
         RoomSlot slot = started.findSlot(slotIndex);
-        LockstepPeer peer = slot == null ? null : slot.getMember();
+        LockstepPeer peer = slot == null ? null : slot.findMember();
         RoomMember member = peer == null ? null : started.findMember(peer);
 
         return member == null ? null : member.getName();
@@ -239,10 +239,10 @@ public final class NetworkRun implements GameRun {
     @Override
     public void open(@NotNull SceneClient client, @NotNull SceneSession holder) throws IOException {
         NetworkGame<?> networkGame = this.room.getNetworkGame();
-        NetworkGameStart<?> start = networkGame.getStart();
-        Game started = networkGame.getGame();
-        GameSession startedSession = networkGame.getSession();
-        SimulationPacer startedPacer = networkGame.getPacer();
+        NetworkGameStart<?> start = networkGame.findStart();
+        Game started = networkGame.findGame();
+        GameSession startedSession = networkGame.findSession();
+        SimulationPacer startedPacer = networkGame.findPacer();
 
         if (start == null || started == null || startedSession == null || startedPacer == null) {
             throw Exceptions.newIOException("The room's game has not started.");
@@ -254,7 +254,7 @@ public final class NetworkRun implements GameRun {
         this.game    = started;
         this.session = startedSession;
         this.pacer   = startedPacer;
-        this.person  = networkGame.getLocalPlayer();
+        this.person  = networkGame.findLocalPlayer();
 
         this.seats.clear();
         this.seats.addAll(Seat.listOf(started, this.shared.getTexts(), slotIndex -> this.findSlotName(start.getRoom(), slotIndex)));
@@ -269,7 +269,7 @@ public final class NetworkRun implements GameRun {
      */
     @Override
     public void equip(@NotNull GameScreen screen) {
-        WaitingDialog dialog = screen.getWaitingDialog();
+        WaitingDialog dialog = screen.findWaitingDialog();
 
         if (dialog != null) {
             dialog.setPeerNames(this.chat::findName);
@@ -313,7 +313,7 @@ public final class NetworkRun implements GameRun {
      * Adds the notice of another member that is gone, by leaving or by a connection that ended.
      */
     private void noteDeparture(@NotNull PeerDeparture departure) {
-        NetworkGameStart<?> start = this.room.getNetworkGame().getStart();
+        NetworkGameStart<?> start = this.room.getNetworkGame().findStart();
         GameText notice = departure.getKind() == DepartureKind.LEFT ? GameText.NETWORK_LEFT : GameText.NETWORK_DROPPED;
 
         if (start == null || departure.getPeer() != start.getLocalPeer()) {
@@ -333,7 +333,7 @@ public final class NetworkRun implements GameRun {
     }
 
     private void takeChat(@NotNull Game current) {
-        NetworkGameStart<?> start = this.room.getNetworkGame().getStart();
+        NetworkGameStart<?> start = this.room.getNetworkGame().findStart();
 
         for (RoomChatLine line = this.chat.receive(); line != null; line = this.chat.receive()) {
             Player player = start == null ? null : start.findPlayer(current, line.getPeer());
@@ -381,7 +381,7 @@ public final class NetworkRun implements GameRun {
         Game current = this.game;
         GameSession running = this.session;
         Player local = this.person;
-        CommandSink sink = running == null ? null : running.getCommandSink();
+        CommandSink sink = running == null ? null : running.findCommandSink();
 
         if (current == null || local == null || sink == null || this.failure != null) {
             return;
@@ -399,7 +399,7 @@ public final class NetworkRun implements GameRun {
     @Override
     public void finish() {
         Game current = this.game;
-        GameRecording recorded = this.room.getRecording();
+        GameRecording recorded = this.room.findRecording();
 
         if (this.finished || current == null) {
             return;

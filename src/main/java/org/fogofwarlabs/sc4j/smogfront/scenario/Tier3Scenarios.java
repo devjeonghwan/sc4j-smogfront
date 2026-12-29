@@ -190,15 +190,15 @@ final class Tier3Scenarios {
 
             EntityPool<Unit> pool = game.getPool(Unit.KIND);
 
-            for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-                if (unit.getOwner() != faber && unit.getOwner() != seren) {
+            for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+                if (unit.findOwner() != faber && unit.findOwner() != seren) {
                     continue;
                 }
 
                 int altitude = flight.getAltitude(unit);
-                String name = unit.getType().getId().getName();
+                String name = unit.findType().getId().getName();
 
-                if (altitude > 0 && altitude < unitTable.get(AirProperties.FLIGHT_HEIGHT, unit.getType()) &&
+                if (altitude > 0 && altitude < unitTable.get(AirProperties.FLIGHT_HEIGHT, unit.findType()) &&
                     unit.getLifecycleState() != UnitLifecycleState.DYING && !takeOffs.containsKey(name)) {
                     takeOffs.put(name, "tick " + simulation.getTick() + " at " + unit.getPositionX() + "," + unit.getPositionY());
                 }
@@ -604,7 +604,7 @@ final class Tier3Scenarios {
 
         int held = 0;
 
-        while (held < MINUTE && bulwark.getOwner() == field.getFaber()) {
+        while (held < MINUTE && bulwark.findOwner() == field.getFaber()) {
             field.run(1);
             held++;
         }
@@ -928,7 +928,7 @@ final class Tier3Scenarios {
     }
 
     private @NotNull String describeOrder(@NotNull OrderSystem orders, @NotNull Unit unit) {
-        OrderType order = orders.getOrderType(unit);
+        OrderType order = orders.findOrderType(unit);
 
         return order != null ? order.getId().getName() : "none";
     }
@@ -1014,7 +1014,7 @@ final class Tier3Scenarios {
     }
 
     private @NotNull String describeType(@NotNull Unit unit) {
-        UnitType type = unit.getType();
+        UnitType type = unit.findType();
 
         return type != null ? type.getId().getName() : "none";
     }
@@ -1024,7 +1024,7 @@ final class Tier3Scenarios {
         int alive = 0;
 
         for (Unit unit : units) {
-            if (unit.isInGame() && unit.getType() == unitType && field.getGame().getSystem(CombatSystem.KEY).getHitPoints(unit) > 0) {
+            if (unit.isInGame() && unit.findType() == unitType && field.getGame().getSystem(CombatSystem.KEY).getHitPoints(unit) > 0) {
                 alive++;
             }
         }
@@ -1062,8 +1062,8 @@ final class Tier3Scenarios {
         DeviceSystem devices = field.getGame().getSystem(DeviceSystem.KEY);
         UnitType stack = field.getType("stack");
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-            if (unit.getType() == stack) {
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+            if (unit.findType() == stack) {
                 devices.stopFor(unit, 60 * MINUTE);
             }
         }
@@ -1089,7 +1089,7 @@ final class Tier3Scenarios {
     }
 
     private @NotNull ActionVerdict checkBuild(@NotNull ScenarioField field, @NotNull Unit worker, @NotNull String type) {
-        Player owner = worker.getOwner();
+        Player owner = worker.findOwner();
 
         if (owner == null) {
             return ActionVerdict.NOT_OWNED;
@@ -1101,7 +1101,7 @@ final class Tier3Scenarios {
     }
 
     private @NotNull ActionVerdict checkTrain(@NotNull ScenarioField field, @NotNull Unit producer, @NotNull String type) {
-        Player owner = producer.getOwner();
+        Player owner = producer.findOwner();
 
         if (owner == null) {
             return ActionVerdict.NOT_OWNED;
@@ -1113,7 +1113,7 @@ final class Tier3Scenarios {
     }
 
     private @NotNull ActionVerdict checkResearch(@NotNull ScenarioField field, @NotNull Unit producer, @NotNull TechType tech) {
-        Player owner = producer.getOwner();
+        Player owner = producer.findOwner();
 
         if (owner == null) {
             return ActionVerdict.NOT_OWNED;
@@ -1140,7 +1140,7 @@ final class Tier3Scenarios {
     }
 
     private @NotNull String describeOwner(@NotNull ScenarioField field, @NotNull Unit unit) {
-        return unit.getOwner() == field.getSeren() ? "Seren" : unit.getOwner() == field.getFaber() ? "Faber" : "none";
+        return unit.findOwner() == field.getSeren() ? "Seren" : unit.findOwner() == field.getFaber() ? "Faber" : "none";
     }
 
     private @NotNull String describeStack(@NotNull ScenarioField field, @NotNull Unit stack) {
@@ -1188,8 +1188,8 @@ final class Tier3Scenarios {
         UnitType unitType = field.getType(type);
         int count = 0;
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-            if (unit.getType() == unitType) {
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+            if (unit.findType() == unitType) {
                 count++;
             }
         }
@@ -1201,8 +1201,8 @@ final class Tier3Scenarios {
         EntityPool<Unit> pool = field.getGame().getPool(Unit.KIND);
         UnitType unitType = field.getType(type);
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-            if (unit.getType() == unitType) {
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+            if (unit.findType() == unitType) {
                 return unit;
             }
         }
@@ -1237,9 +1237,9 @@ final class Tier3Scenarios {
         EntityPool<Unit> pool = game.getPool(Unit.KIND);
         Map<String, Integer> counts = new TreeMap<>();
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-            if (unit.getOwner() == owner) {
-                counts.merge(unit.getType().getId().getName(), 1, Integer::sum);
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+            if (unit.findOwner() == owner) {
+                counts.merge(unit.findType().getId().getName(), 1, Integer::sum);
             }
         }
 
@@ -1250,8 +1250,8 @@ final class Tier3Scenarios {
         EntityPool<Unit> pool = game.getPool(Unit.KIND);
         int count = 0;
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-            if (unit.getOwner() == owner && unit.getType().getId().getName().equals(type)) {
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+            if (unit.findOwner() == owner && unit.findType().getId().getName().equals(type)) {
                 count++;
             }
         }

@@ -624,7 +624,7 @@ public final class ScenarioTask implements HeadlessTask {
 
         field.run(100);
 
-        Unit husk = harvest.getGatherTarget(workers.get(0));
+        Unit husk = harvest.findGatherTarget(workers.get(0));
         int idleSamples = 0;
         int onEmpty = 0;
 
@@ -642,7 +642,7 @@ public final class ScenarioTask implements HeadlessTask {
         }
 
         for (Unit worker : workers) {
-            if (harvest.getGatherTarget(worker) == husk) {
+            if (harvest.findGatherTarget(worker) == husk) {
                 onEmpty++;
             }
         }
@@ -696,7 +696,7 @@ public final class ScenarioTask implements HeadlessTask {
         boolean gathering = targetType.equals("husk");
         Player owner = targetType.equals("crawler") ? field.getFaber() : field.getSeren();
         Unit husk = harvest.findResourceContainer(this.content.getAlloy(), SIDE_X, SIDE_Y, SIDE_HUSK_RANGE, UnitFilter.ANY);
-        Player huskOwner = husk != null ? husk.getOwner() : null;
+        Player huskOwner = husk != null ? husk.findOwner() : null;
 
         if (husk == null || huskOwner == null) {
             throw Exceptions.newIllegalStateException("The map has no Husk with an owner.");
@@ -799,8 +799,8 @@ public final class ScenarioTask implements HeadlessTask {
         UnitType stackType = field.getType("stack");
         Unit stack = null;
 
-        for (Unit unit = pool.getFirstUsed(); unit != null && stack == null; unit = pool.getNextUsed(unit)) {
-            if (unit.getType() == stackType) {
+        for (Unit unit = pool.findFirstUsed(); unit != null && stack == null; unit = pool.findNextUsed(unit)) {
+            if (unit.findType() == stackType) {
                 stack = unit;
             }
         }
@@ -854,7 +854,7 @@ public final class ScenarioTask implements HeadlessTask {
         field.setAlloy(field.getSeren(), BUILD_ALLOY);
         field.run(100);
 
-        Unit husk = harvest.getGatherTarget(worker);
+        Unit husk = harvest.findGatherTarget(worker);
         String start = worker.getPositionX() + "," + worker.getPositionY();
 
         lines.add("build order " + field.build(worker, "habitat", HABITAT_X, HABITAT_Y) + ", wardens on the site " + wardens.size());
@@ -885,10 +885,10 @@ public final class ScenarioTask implements HeadlessTask {
 
         field.run(5);
 
-        OrderType order = orderSystem.getOrderType(worker);
+        OrderType order = orderSystem.findOrderType(worker);
 
         lines.add("habitat complete " + habitat.isComplete() + ": the worker's order is " + (order != null ? order.getId().getName() : "none") +
-                  ", on the husk it gathered before " + (husk != null && harvest.getGatherTarget(worker) == husk) + ", gap to the habitat " +
+                  ", on the husk it gathered before " + (husk != null && harvest.findGatherTarget(worker) == husk) + ", gap to the habitat " +
                   field.getGame().getUnitBounds().getGap(worker, habitat) + ", " + field.describe(worker));
     }
 
@@ -912,7 +912,7 @@ public final class ScenarioTask implements HeadlessTask {
             StringBuilder line = new StringBuilder("tick " + field.getTick() + ":");
 
             for (Unit warden : wardens) {
-                Unit target = warden.isInGame() ? orderSystem.getOrderTargetUnit(warden) : null;
+                Unit target = warden.isInGame() ? orderSystem.findOrderTargetUnit(warden) : null;
 
                 line.append(' ').append(field.describe(warden)).append(" target ").append(field.describe(target));
             }
@@ -949,8 +949,8 @@ public final class ScenarioTask implements HeadlessTask {
             StringBuilder line = new StringBuilder("tick " + field.getTick() + ": warden targets");
 
             for (Unit warden : wardens) {
-                Unit target = warden.isInGame() ? orderSystem.getOrderTargetUnit(warden) : null;
-                UnitType type = target != null ? target.getType() : null;
+                Unit target = warden.isInGame() ? orderSystem.findOrderTargetUnit(warden) : null;
+                UnitType type = target != null ? target.findType() : null;
 
                 line.append(' ').append(warden.isInGame() ? type != null ? type.getId().getName() : "none" : "dead");
             }
@@ -989,7 +989,7 @@ public final class ScenarioTask implements HeadlessTask {
         for (int tick = 0; tick < 130; tick++) {
             field.run(1);
 
-            AnimationKind kind = visuals.getAnimationKind(warden);
+            AnimationKind kind = visuals.findAnimationKind(warden);
             int count = records.getShotCount(warden);
 
             if (count != lastCount) {
@@ -1005,12 +1005,12 @@ public final class ScenarioTask implements HeadlessTask {
         game.getUnitLifecycle().remove(enemy, RemovalCause.REMOVED);
 
         int kept = 0;
-        AnimationKind shown = visuals.getAnimationKind(warden);
+        AnimationKind shown = visuals.findAnimationKind(warden);
 
         while (kept < 200 && isAttacking(shown)) {
             field.run(1);
             kept++;
-            shown = visuals.getAnimationKind(warden);
+            shown = visuals.findAnimationKind(warden);
         }
 
         lines.add("enemy gone: the warden keeps its attack animation for " + kept + " ticks, then plays " +
@@ -1180,8 +1180,8 @@ public final class ScenarioTask implements HeadlessTask {
 
         field.run(5);
 
-        OrderType gathererOrder = gatherer != null ? orderSystem.getOrderType(gatherer) : null;
-        Unit gathered = gatherer != null ? harvest.getGatherTarget(gatherer) : null;
+        OrderType gathererOrder = gatherer != null ? orderSystem.findOrderType(gatherer) : null;
+        Unit gathered = gatherer != null ? harvest.findGatherTarget(gatherer) : null;
 
         lines.add("rally point on a husk: the new tender's order is " + (gathererOrder != null ? gathererOrder.getId().getName() : "none") +
                   ", it gathers from a husk " + (gathered != null && harvest.getResourceAmount(gathered) > 0));
@@ -1194,7 +1194,7 @@ public final class ScenarioTask implements HeadlessTask {
         field.order(warden, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(1100, 900));
         field.run(400);
 
-        OrderType followerOrder = follower != null ? orderSystem.getOrderType(follower) : null;
+        OrderType followerOrder = follower != null ? orderSystem.findOrderType(follower) : null;
 
         lines.add("rally point on an own warden that then walks to 1100,900: the new tender's order is " +
                   (followerOrder != null ? followerOrder.getId().getName() : "none") + ", it is " +
@@ -1397,11 +1397,11 @@ public final class ScenarioTask implements HeadlessTask {
      * Orders a unit to start a mode switch and describes the verdict and the ticks until the unit has turned into another type.
      */
     private @NotNull String runSwitch(@NotNull ScenarioField field, @NotNull Unit unit, @NotNull String order) {
-        UnitType before = unit.getType();
+        UnitType before = unit.findType();
         ActionVerdict verdict = field.order(unit, field.getOrder(order), OrderTarget.NONE);
         int ticks = 0;
 
-        while (unit.getType() == before && ticks < SWITCH_LIMIT) {
+        while (unit.findType() == before && ticks < SWITCH_LIMIT) {
             field.run(1);
             ticks++;
         }

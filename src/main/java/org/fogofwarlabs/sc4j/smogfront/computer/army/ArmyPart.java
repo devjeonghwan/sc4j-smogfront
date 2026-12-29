@@ -181,7 +181,7 @@ public final class ArmyPart implements ComputerPart {
 
         for (int index = 0; index < world.getSoldiers().size() && seer != null; index++) {
             Unit unit = world.getSoldiers().get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
             boolean seeing = type == seer || type != null && world.getCatalog().getMainType(type) == seer;
 
             if (seeing && world.getMarks().get(unit) == UnitMarks.NONE &&
@@ -326,7 +326,7 @@ public final class ArmyPart implements ComputerPart {
 
         for (int index = 0; index < soldiers.size(); index++) {
             Unit unit = soldiers.get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (type == null || world.getMarks().get(unit) != UnitMarks.NONE) {
                 continue;
@@ -512,13 +512,13 @@ public final class ArmyPart implements ComputerPart {
 
         for (int index = 0; index < world.getStructures().size() && !producing; index++) {
             Unit structure = world.getStructures().get(index);
-            UnitType type = structure.getType();
+            UnitType type = structure.findType();
 
             producing = type != null && structure.isComplete() && world.getKit().isArmyProducer(type);
         }
 
         for (int index = 0; index < world.getWorkers().size() && !gathering; index++) {
-            gathering = harvest.getGatherTarget(world.getWorkers().get(index)) != null;
+            gathering = harvest.findGatherTarget(world.getWorkers().get(index)) != null;
         }
 
         return !producing || !gathering && (basic == null || world.getAlloy() < world.getCatalog().getAlloyCost(basic));
@@ -728,7 +728,7 @@ public final class ArmyPart implements ComputerPart {
 
         for (int index = 0; index < world.getSoldiers().size(); index++) {
             Unit unit = world.getSoldiers().get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (type != null && world.getMarks().get(unit) == UnitMarks.NONE &&
                 IntegerMathUtils.isWithinDistance(unit.getPositionX(), unit.getPositionY(), x, y, radius)) {
@@ -751,7 +751,7 @@ public final class ArmyPart implements ComputerPart {
 
         for (int index = 0; index < world.getSoldiers().size(); index++) {
             Unit unit = world.getSoldiers().get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (type == null || world.getMarks().get(unit) != UnitMarks.NONE || !world.getCatalog().isMobile(type) ||
                 transformations.isTransforming(unit) || fighting && FocusPart.isFocused(world, unit)) {

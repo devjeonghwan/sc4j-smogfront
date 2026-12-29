@@ -108,7 +108,7 @@ public final class SupplyPart implements ComputerPart {
 
         for (int index = 0; index < world.getUnits().size(); index++) {
             Unit unit = world.getUnits().get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (type != null && unit.isComplete() && catalog.getMainType(type) == structure &&
                 catalog.getTable().get(UnitProperties.CAPACITY_PROVIDED, type, supply) > 0) {
@@ -131,7 +131,7 @@ public final class SupplyPart implements ComputerPart {
         for (int index = 0; blueprint.isVehicle() && index < world.getVehicles().size(); index++) {
             Unit vehicle = world.getVehicles().get(index);
 
-            if (vehicle.getType() == blueprint.getOrdered() && orders.getOrderType(vehicle) == idle && !transformations.isTransforming(vehicle)) {
+            if (vehicle.findType() == blueprint.getOrdered() && orders.findOrderType(vehicle) == idle && !transformations.isTransforming(vehicle)) {
                 count++;
             }
         }
@@ -144,7 +144,7 @@ public final class SupplyPart implements ComputerPart {
 
         for (int index = 0; index < world.getStructures().size(); index++) {
             Unit structure = world.getStructures().get(index);
-            UnitType type = structure.getType();
+            UnitType type = structure.findType();
 
             count += type != null && structure.isComplete() && world.getKit().isArmyProducer(type) ? 1 : 0;
         }

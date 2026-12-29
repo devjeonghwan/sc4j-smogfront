@@ -68,7 +68,7 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
         this.factory = factory;
         this.rules   = rules;
         this.texts   = texts;
-        this.account = beaconLink == null ? null : beaconLink.getAccount();
+        this.account = beaconLink == null ? null : beaconLink.findAccount();
         this.network = beaconLink == null ? null : new LinkRoomNetwork(beaconLink);
     }
 
@@ -100,7 +100,7 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
             return this.texts.get(GameText.NETWORK_CONNECTED);
         }
 
-        return this.texts.get(current.getFailure() != null ? GameText.NETWORK_NO_PEERS : GameText.NETWORK_CONNECTING);
+        return this.texts.get(current.findFailure() != null ? GameText.NETWORK_NO_PEERS : GameText.NETWORK_CONNECTING);
     }
 
     /**

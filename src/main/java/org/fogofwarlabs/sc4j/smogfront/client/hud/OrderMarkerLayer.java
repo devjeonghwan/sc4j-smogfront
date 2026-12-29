@@ -202,7 +202,7 @@ public final class OrderMarkerLayer implements WorldLayer {
         }
 
         Unit unit = this.resolve(command.getUnit());
-        Unit target = this.resolve(command.getTargetUnit());
+        Unit target = this.resolve(command.findTargetUnit());
 
         this.add(command.getTargetX(), command.getTargetY(), target != unit ? target : null, this.findColor(types.get(index)));
     }

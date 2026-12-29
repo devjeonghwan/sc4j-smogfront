@@ -1043,7 +1043,7 @@ public final class EditorSession {
             for (PreplacedUnit placed : this.map.getUnits()) {
                 if (placed.getOwnerSlotIndex() == neutral) {
                     units.add(new PreplacedUnit(placed.getType(), count, placed.getX(), placed.getY(),
-                                                placed.getResourceKind(), placed.getResourceAmount()));
+                                                placed.findResourceKind(), placed.getResourceAmount()));
                 } else if (placed.getOwnerSlotIndex() < count) {
                     units.add(placed);
                 }

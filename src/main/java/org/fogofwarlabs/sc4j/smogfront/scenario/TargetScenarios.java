@@ -91,8 +91,8 @@ final class TargetScenarios {
             int hitPoints = 0;
 
             for (Unit warden : wardens) {
-                Unit target = warden.isInGame() ? orders.getOrderTargetUnit(warden) : null;
-                UnitType type = target != null ? target.getType() : null;
+                Unit target = warden.isInGame() ? orders.findOrderTargetUnit(warden) : null;
+                UnitType type = target != null ? target.findType() : null;
 
                 line.append(' ').append(warden.isInGame() ? type != null ? type.getId().getName() : "none" : "dead");
                 inRange += warden.isInGame() && picket.isInGame() && combat.isInRange(warden, picket) ? 1 : 0;

@@ -418,14 +418,14 @@ final class CaligoScenarios {
         for (String raise : List.of("raise-2", "raise-3")) {
             int alloy = field.getAlloy(player);
             int condensate = this.getCondensate(field, player);
-            UnitType before = den.getType();
+            UnitType before = den.findType();
 
             lines.add(raise + " ordered: " + field.order(den, this.findOrder(game, raise), OrderTarget.NONE) + ", paid alloy " +
                       (alloy - field.getAlloy(player)) + " condensate " + (condensate - this.getCondensate(field, player)));
 
             int raised = 0;
 
-            while (den.getType() == before && raised < RAISE_LIMIT) {
+            while (den.findType() == before && raised < RAISE_LIMIT) {
                 field.run(SECOND);
                 raised += SECOND;
             }
@@ -769,9 +769,9 @@ final class CaligoScenarios {
         energy.setEnergy(vesper, energy.getMaximumEnergy(vesper));
         lines.add("rouse machine on a hauler: " + field.order(vesper, this.findOrder(game, "rouse-machine"), OrderTarget.ofUnit(hauler)));
         field.run(2 * SECOND);
-        lines.add("hauler owner after 2 s: " + (hauler.getOwner() == caligo ? "caligo" : "faber"));
+        lines.add("hauler owner after 2 s: " + (hauler.findOwner() == caligo ? "caligo" : "faber"));
         field.run(20 * SECOND);
-        lines.add("hauler owner after 22 s: " + (hauler.getOwner() == caligo ? "caligo" : "faber"));
+        lines.add("hauler owner after 22 s: " + (hauler.findOwner() == caligo ? "caligo" : "faber"));
         game.getUnitLifecycle().remove(hauler, RemovalCause.REMOVED);
 
         energy.setEnergy(vesper, energy.getMaximumEnergy(vesper));
@@ -909,7 +909,7 @@ final class CaligoScenarios {
 
         for (int index = 0; index < units.size(); index++) {
             Unit unit = units.get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (type == null || !unit.isInGame() || type != types.get(index)) {
                 continue;
@@ -963,8 +963,8 @@ final class CaligoScenarios {
      * Returns the armor of a unit after the content's modifiers.
      */
     private int getArmor(@NotNull Game game, @NotNull Unit unit) {
-        UnitType type = unit.getType();
-        Player owner = unit.getOwner();
+        UnitType type = unit.findType();
+        Player owner = unit.findOwner();
 
         if (type == null || owner == null) {
             return 0;
@@ -979,8 +979,8 @@ final class CaligoScenarios {
      * Returns the damage of a hit of the first weapon of a unit after the content's modifiers.
      */
     private int getDamage(@NotNull Game game, @NotNull Unit unit) {
-        UnitType type = unit.getType();
-        Player owner = unit.getOwner();
+        UnitType type = unit.findType();
+        Player owner = unit.findOwner();
         List<WeaponMount> mounts = type != null ? game.getContent().getTable(UnitType.KIND).get(UnitProperties.WEAPONS, type) : List.of();
 
         if (type == null || owner == null || mounts.isEmpty()) {
@@ -1008,7 +1008,7 @@ final class CaligoScenarios {
     }
 
     private @NotNull String describeType(@NotNull Unit unit) {
-        UnitType type = unit.getType();
+        UnitType type = unit.findType();
 
         return type != null ? type.getId().getName() : "none";
     }
@@ -1072,7 +1072,7 @@ final class CaligoScenarios {
         List<UnitType> types = new ArrayList<>(units.size());
 
         for (Unit unit : units) {
-            types.add(unit.getType());
+            types.add(unit.findType());
         }
 
         return types;
@@ -1094,7 +1094,7 @@ final class CaligoScenarios {
         int count = 0;
 
         for (int index = 0; index < units.size(); index++) {
-            if (units.get(index).isInGame() && units.get(index).getType() == types.get(index)) {
+            if (units.get(index).isInGame() && units.get(index).findType() == types.get(index)) {
                 count++;
             }
         }
@@ -1181,7 +1181,7 @@ final class CaligoScenarios {
     private @NotNull List<@NotNull Unit> findField(@NotNull ScenarioField field, @NotNull Unit hall) {
         HarvestSystem harvest = field.getGame().getSystem(HarvestSystem.KEY);
         Unit any = harvest.findResourceContainer(this.content.getAlloy(), 0, 0, Integer.MAX_VALUE / HALF, UnitFilter.ANY);
-        Player neutral = any != null ? any.getOwner() : null;
+        Player neutral = any != null ? any.findOwner() : null;
         List<Unit> husks = new ArrayList<>();
 
         if (neutral == null) {

@@ -50,11 +50,11 @@ public final class FocusPart implements ComputerPart {
      */
     public static boolean isFocused(@NotNull ComputerWorld world, @NotNull Unit unit) {
         OrderSystem orders = world.getGame().getSystem(OrderSystem.KEY);
-        Unit target = orders.getOrderTargetUnit(unit);
-        UnitType type = unit.getType();
+        Unit target = orders.findOrderTargetUnit(unit);
+        UnitType type = unit.findType();
 
         if (!world.getLevel().isSkilled() || type == null || target == null || !target.isInGame() ||
-            orders.getOrderType(unit) != world.getContent().getOrders().getType(StandardOrder.ATTACK)) {
+            orders.findOrderType(unit) != world.getContent().getOrders().getType(StandardOrder.ATTACK)) {
             return false;
         }
 
@@ -87,7 +87,7 @@ public final class FocusPart implements ComputerPart {
 
         for (int index = 0; index < world.getSoldiers().size(); index++) {
             Unit unit = world.getSoldiers().get(index);
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (type == null || world.getMarks().get(unit) != UnitMarks.NONE || !world.getCatalog().isArmed(type) ||
                 !world.getCatalog().isMobile(type) || transformations.isTransforming(unit) || isFocused(world, unit)) {
@@ -96,7 +96,7 @@ public final class FocusPart implements ComputerPart {
 
             Unit target = this.findTarget(world, unit, type);
 
-            if (target != null && orders.getOrderTargetUnit(unit) != target) {
+            if (target != null && orders.findOrderTargetUnit(unit) != target) {
                 world.orderUnit(unit, attack, target);
             }
         }
@@ -134,7 +134,7 @@ public final class FocusPart implements ComputerPart {
 
         for (int entry = 0; entry < memory.getVisibleCount(); entry++) {
             Unit enemy = memory.getVisibleUnit(entry);
-            UnitType enemyType = enemy != null ? enemy.getType() : null;
+            UnitType enemyType = enemy != null ? enemy.findType() : null;
 
             if (enemy == null || enemyType == null || !enemy.isInGame() ||
                 !IntegerMathUtils.isWithinDistance(unit.getPositionX(), unit.getPositionY(), enemy.getPositionX(), enemy.getPositionY(), reach) ||

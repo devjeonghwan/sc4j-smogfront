@@ -150,7 +150,7 @@ public final class SmogfrontRequirements extends StandardRequirementSystem {
     }
 
     private @NotNull RequirementResult checkOrder(@NotNull Game attachedGame, @NotNull OrderType order, @Nullable Unit actor) {
-        UnitType actorType = actor != null ? actor.getType() : null;
+        UnitType actorType = actor != null ? actor.findType() : null;
 
         if (actorType == null) {
             return StandardRequirementResult.MET;
@@ -317,7 +317,7 @@ public final class SmogfrontRequirements extends StandardRequirementSystem {
             return StandardRequirementResult.UNAVAILABLE;
         }
 
-        UnitType actorType = actor.getType();
+        UnitType actorType = actor.findType();
 
         if (actorType == null || !isListed(definition, actorType, subject, first, second)) {
             return StandardRequirementResult.WRONG_ACTOR;

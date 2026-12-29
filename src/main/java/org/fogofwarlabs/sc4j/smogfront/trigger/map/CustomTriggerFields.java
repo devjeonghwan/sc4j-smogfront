@@ -65,7 +65,7 @@ public final class CustomTriggerFields {
     public @NotNull TriggerUnitFilter getUnitFilter(@NotNull PlayerSelector defaultPlayer) throws IOException {
         TriggerUnitFilter filter = this.fields.getUnitFilter();
 
-        return new TriggerUnitFilter(this.getPlayer("player", defaultPlayer), filter.getUnitType(), filter.getUnitTag(), filter.getRegion());
+        return new TriggerUnitFilter(this.getPlayer("player", defaultPlayer), filter.findUnitType(), filter.findUnitTag(), filter.findRegion());
     }
 
     /**

@@ -58,7 +58,7 @@ import java.util.function.Supplier;
  * <p>
  * The key of each button is the one of the content ({@link HudProperties#getHotkey}); rally has R, the page button B, cancel and back
  * Escape. A button whose slot is taken or missing takes the next free slot, one whose key is taken has none. The tooltip line of a button is its
- * description ({@link CommandButton#getDescription}).
+ * description ({@link CommandButton#findDescription}).
  */
 public final class SlotCardSource implements CommandCardSource {
     /**
@@ -136,7 +136,7 @@ public final class SlotCardSource implements CommandCardSource {
          */
         @Override
         public @Nullable ActionVerdict findRefusal(@NotNull CommandIssuer issuer) {
-            Player player = issuer.getPlayer();
+            Player player = issuer.findPlayer();
 
             for (Unit unit : issuer.getSelection().getUnits()) {
                 if (player != null && SlotCardSource.this.cancel.canCancel(player, unit)) {
@@ -342,13 +342,13 @@ public final class SlotCardSource implements CommandCardSource {
     }
 
     private boolean isStructure(@NotNull Unit unit) {
-        UnitType type = unit.getType();
+        UnitType type = unit.findType();
 
         return type != null && this.unitTypes.has(UnitProperties.TAGS, type, UnitTag.STRUCTURE);
     }
 
     private boolean isWorker(@NotNull Unit unit) {
-        UnitType type = unit.getType();
+        UnitType type = unit.findType();
 
         return type != null && this.unitTypes.has(UnitProperties.TAGS, type, UnitTag.WORKER);
     }
@@ -439,7 +439,7 @@ public final class SlotCardSource implements CommandCardSource {
      * Checks whether a unit counts for a card of a player: a unit of the player with a type, which is a structure or is none as asked.
      */
     private boolean counts(@NotNull Player player, @NotNull Unit unit, boolean structure) {
-        return unit.getOwner() == player && unit.getType() != null && this.isStructure(unit) == structure;
+        return unit.findOwner() == player && unit.findType() != null && this.isStructure(unit) == structure;
     }
 
     /**
@@ -459,7 +459,7 @@ public final class SlotCardSource implements CommandCardSource {
 
     private boolean isUniform(@NotNull Player player, @NotNull List<@NotNull Unit> selection, @NotNull Unit lead, boolean structure) {
         for (Unit unit : selection) {
-            if (this.counts(player, unit, structure) && unit.getType() != lead.getType()) {
+            if (this.counts(player, unit, structure) && unit.findType() != lead.findType()) {
                 return false;
             }
         }
@@ -564,7 +564,7 @@ public final class SlotCardSource implements CommandCardSource {
         UnitType structure = null;
 
         for (Unit unit : selection) {
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
             if (!this.counts(player, unit, false) || type == null) {
                 continue;
@@ -645,7 +645,7 @@ public final class SlotCardSource implements CommandCardSource {
      * Adds what a structure trains and researches, and the button of its page.
      */
     private void addProducts(@NotNull Card card, @NotNull Player player, @NotNull Unit maker) {
-        UnitType makerType = maker.getType();
+        UnitType makerType = maker.findType();
         Integer pageSlot = makerType != null ? this.content.findValue(makerType, HudProperties.PAGE_SLOT) : null;
 
         for (UnitType made : this.offers.getTrainingOffers(maker)) {

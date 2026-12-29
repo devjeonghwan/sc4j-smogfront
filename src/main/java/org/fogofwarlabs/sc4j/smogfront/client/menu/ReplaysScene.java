@@ -225,7 +225,7 @@ public final class ReplaysScene extends PageScene {
         for (PlayerSlot slot : GameFileSummary.findPlayingSlots(summary.getPlayers())) {
             String name = summary.findMemberName(slot.getSlotIndex());
 
-            entrants.add(new LoadingScene.Entrant(name != null ? name : this.getShared().getTexts().get(GameText.SEAT_COMPUTER), slot.getFaction(),
+            entrants.add(new LoadingScene.Entrant(name != null ? name : this.getShared().getTexts().get(GameText.SEAT_COMPUTER), slot.findFaction(),
                                                   SetupScene.getColor(slot.getColorIndex())));
         }
 

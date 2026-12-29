@@ -290,7 +290,7 @@ final class ForceAttackScenarios {
 
         Unit husk = game.getSystem(HarvestSystem.KEY).findResourceContainer(this.content.getAlloy(), ATTACKERS_X, ATTACKERS_Y, NEUTRAL_SEARCH,
                                                                             UnitFilter.ANY);
-        Player neutral = husk != null ? husk.getOwner() : null;
+        Player neutral = husk != null ? husk.findOwner() : null;
 
         if (husk == null || neutral == null) {
             throw Exceptions.newIllegalStateException("The map has no Husk with an owner.");
@@ -312,7 +312,7 @@ final class ForceAttackScenarios {
             field.run(REFUSAL_TICKS);
 
             String name = target == husk ? "husk" : "stack";
-            OrderType order = orders.getOrderType(warden);
+            OrderType order = orders.findOrderType(warden);
 
             lines.add("warden attacks a " + name + ": verdict " + verdict + ", can attack " + combat.canAttack(warden, target) + ", hit points " +
                       this.toWhole(combat.getHitPoints(target)) + ", order " + REFUSAL_TICKS + " ticks later " +

@@ -518,8 +518,8 @@ final class SmogScenarios {
         EntityPool<Unit> pool = game.getPool(Unit.KIND);
         List<Unit> units = new ArrayList<>();
 
-        for (Unit unit = pool.getFirstUsed(); unit != null; unit = pool.getNextUsed(unit)) {
-            if (unit.getType() == type) {
+        for (Unit unit = pool.findFirstUsed(); unit != null; unit = pool.findNextUsed(unit)) {
+            if (unit.findType() == type) {
                 units.add(unit);
             }
         }

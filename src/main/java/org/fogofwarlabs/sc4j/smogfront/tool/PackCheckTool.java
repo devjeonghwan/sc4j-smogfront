@@ -154,7 +154,7 @@ public final class PackCheckTool implements ModTool {
         boolean shot = this.hasMuzzles(standing, true);
 
         for (int index = 0; set != null && !shot && index < set.getAnimationCount(); index++) {
-            ResourceKey sheet = set.getClip(index).getSheet();
+            ResourceKey sheet = set.getClip(index).findSheet();
 
             shot = sheet != null && this.hasMuzzles(sheet, true);
         }

@@ -221,7 +221,7 @@ public final class GameLayers implements AutoCloseable {
      * @param hud the HUD of the game screen, laid out on the surface
      */
     public void drawMinimapSmog(@NotNull HudLayer hud) {
-        if (hud.getMinimapDisplay() instanceof Minimap minimap && minimap.getWidget().isVisible()) {
+        if (hud.findMinimapDisplay() instanceof Minimap minimap && minimap.getWidget().isVisible()) {
             this.smog.drawMinimap(minimap.getMapAreaLeft(), minimap.getMapAreaTop(), minimap.getMapAreaWidth(), minimap.getMapAreaHeight());
         }
     }

@@ -1069,7 +1069,7 @@ final class EditorActions {
             boolean person = player.getControllerKind() == ControllerKind.HUMAN;
             String name = person ? this.shared.getOptions().getPlayerName() : texts.format(EditorText.PLAYER_NUMBER, player.getSlotIndex() + 1);
 
-            entrants.add(new LoadingScene.Entrant(name, player.getFaction(), SetupScene.getColor(player.getColorIndex())));
+            entrants.add(new LoadingScene.Entrant(name, player.findFaction(), SetupScene.getColor(player.getColorIndex())));
         }
 
         for (StartLocation start : model.getStartLocations()) {

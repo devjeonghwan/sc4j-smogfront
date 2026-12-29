@@ -127,7 +127,7 @@ public final class WorkSoundListener implements TickListener {
 
         for (Unit unit : this.view.getUnits()) {
             UnitView unitView = this.view.getUnitView(unit);
-            UnitType type = unitView.getType();
+            UnitType type = unitView.findType();
 
             if (type == null) {
                 continue;
@@ -177,7 +177,7 @@ public final class WorkSoundListener implements TickListener {
     private boolean isGathering(@NotNull UnitView unit) {
         ResourceView resources = unit.find(UnitFacets.RESOURCES);
 
-        return unit.getOrderType() == this.content.getOrders().getType(StandardOrder.GATHER) && !unit.isMoving() &&
+        return unit.findOrderType() == this.content.getOrders().getType(StandardOrder.GATHER) && !unit.isMoving() &&
                (resources == null || resources.getCarriedAmount() == 0);
     }
 
@@ -194,9 +194,9 @@ public final class WorkSoundListener implements TickListener {
      * earns from the device it stands on.
      */
     private void addSite(@NotNull UnitView unit, @NotNull UnitType type) {
-        Player owner = unit.getOwner();
-        OrderType order = unit.getOrderType();
-        boolean faber = owner != null && this.view.getPlayerView(owner).getFaction() == this.content.getFaber();
+        Player owner = unit.findOwner();
+        OrderType order = unit.findOrderType();
+        boolean faber = owner != null && this.view.getPlayerView(owner).findFaction() == this.content.getFaber();
         String loop = null;
 
         if (unit.find(UnitFacets.CONSTRUCTION) != null) {

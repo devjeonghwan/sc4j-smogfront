@@ -341,7 +341,7 @@ public final class GameScene implements ClientScene {
     private static boolean refuseBlockedSite(@NotNull GameScreen screen, @NotNull InputEvent event) {
         PlacementLayer placement = screen.getPlacement();
 
-        if (event.getType() != InputEvent.Type.BUTTON_PRESSED || event.getButton() != PointerButton.LEFT || !placement.isShown()) {
+        if (event.getType() != InputEvent.Type.BUTTON_PRESSED || event.findButton() != PointerButton.LEFT || !placement.isShown()) {
             return false;
         }
 
@@ -372,7 +372,7 @@ public final class GameScene implements ClientScene {
     private static @NotNull CursorContext findCursorContext(@NotNull GameScreen screen, @NotNull RallyAction rally) {
         CursorContext context = screen.getStandardCursorResolver().findContext();
 
-        return context == CursorContext.TARGET && screen.getIssuer().getPendingAction() == rally ? SmogfrontSkin.RALLY : context;
+        return context == CursorContext.TARGET && screen.getIssuer().findPendingAction() == rally ? SmogfrontSkin.RALLY : context;
     }
 
     /**
@@ -386,7 +386,7 @@ public final class GameScene implements ClientScene {
     private static @NotNull CommandIssuer createIssuer(GameScreen.@NotNull PartContext parts, @NotNull OrderMarkerLayer markers) {
         GameSession session = parts.getSession();
 
-        return new StandardCommandIssuer(session.getLocalPlayer(), markers.wrap(session.getCommandSink()), parts.getScreenSelection().getSelection(),
+        return new StandardCommandIssuer(session.findLocalPlayer(), markers.wrap(session.findCommandSink()), parts.getScreenSelection().getSelection(),
                                          new KeyBindingTable<>(StandardCommandIssuer.COMPARED_MODIFIERS), parts.getTargetPicker());
     }
 
@@ -819,7 +819,7 @@ public final class GameScene implements ClientScene {
     public void update(long time) {
         Game current = this.game;
         SimulationPacer running = this.pacer;
-        GameSession session = this.sceneSession.getSession();
+        GameSession session = this.sceneSession.findSession();
         GameScreen shown = this.requireScreen();
 
         if (current == null || running == null || session == null) {
@@ -1032,7 +1032,7 @@ public final class GameScene implements ClientScene {
             return workers != null && workers.selectNext();
         }
 
-        return event.getKey() == Key.ESCAPE && grid != null && shown.getIssuer().getPendingAction() == null && grid.runEscape();
+        return event.getKey() == Key.ESCAPE && grid != null && shown.getIssuer().findPendingAction() == null && grid.runEscape();
     }
 
     /**

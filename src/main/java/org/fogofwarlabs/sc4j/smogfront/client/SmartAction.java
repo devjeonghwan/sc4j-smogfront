@@ -114,9 +114,9 @@ public final class SmartAction implements CommandAction {
         boolean structureSelected = false;
 
         for (Unit unit : issuer.getSelection().getUnits()) {
-            UnitType type = unit.getType();
+            UnitType type = unit.findType();
 
-            if (unit.getOwner() != player || type == null) {
+            if (unit.findOwner() != player || type == null) {
                 continue;
             }
 
@@ -160,7 +160,7 @@ public final class SmartAction implements CommandAction {
         }
 
         if (structureSelected) {
-            CommandTarget rallyTarget = target.getUnit() == null && targetUnit != null ? CommandTarget.at(target.getX(), target.getY(), targetUnit)
+            CommandTarget rallyTarget = target.findUnit() == null && targetUnit != null ? CommandTarget.at(target.getX(), target.getY(), targetUnit)
                                                                                        : target;
 
             this.rally.issue(issuer, rallyTarget, queued);
@@ -183,7 +183,7 @@ public final class SmartAction implements CommandAction {
      */
     private @NotNull OrderType chooseOrder(@NotNull TypeTable<UnitType> unitTypes, @NotNull Unit unit, @NotNull UnitType type,
                                            @Nullable Unit targetUnit) {
-        UnitType targetType = targetUnit != null ? targetUnit.getType() : null;
+        UnitType targetType = targetUnit != null ? targetUnit.findType() : null;
 
         if (targetUnit == null || targetType == null) {
             return this.orders.getType(StandardOrder.MOVE);

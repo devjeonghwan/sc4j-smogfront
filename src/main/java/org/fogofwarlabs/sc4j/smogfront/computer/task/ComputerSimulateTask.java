@@ -247,7 +247,7 @@ public final class ComputerSimulateTask implements HeadlessTask {
         for (int index = 0; index < game.getPlayers().size(); index++) {
             PlayerSlot slot = game.findSlot(game.getPlayers().get(index));
 
-            if (slot != null && slot.getFaction() != null) {
+            if (slot != null && slot.findFaction() != null) {
                 sides.add(new SideReport(game, catalog, game.getPlayers().get(index)));
             }
         }
