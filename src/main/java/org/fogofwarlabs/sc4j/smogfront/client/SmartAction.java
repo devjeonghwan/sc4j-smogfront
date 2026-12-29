@@ -161,7 +161,7 @@ public final class SmartAction implements CommandAction {
 
         if (structureSelected) {
             CommandTarget rallyTarget = target.findUnit() == null && targetUnit != null ? CommandTarget.at(target.getX(), target.getY(), targetUnit)
-                                                                                       : target;
+                                                                                        : target;
 
             this.rally.issue(issuer, rallyTarget, queued);
         }
