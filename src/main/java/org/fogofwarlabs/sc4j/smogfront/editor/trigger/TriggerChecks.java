@@ -6,7 +6,7 @@ import org.fogofwarlabs.sc4j.engine.content.registry.ContentSchema;
 import org.fogofwarlabs.sc4j.engine.content.type.ContentId;
 import org.fogofwarlabs.sc4j.engine.content.type.ContentKind;
 import org.fogofwarlabs.sc4j.engine.content.type.ContentType;
-import org.fogofwarlabs.sc4j.engine.map.MapDataKey;
+import org.fogofwarlabs.sc4j.engine.content.type.DataKey;
 import org.fogofwarlabs.sc4j.engine.map.MapDataView;
 import org.fogofwarlabs.sc4j.engine.map.format.json.*;
 import org.fogofwarlabs.sc4j.smogfront.editor.EditorMap;
@@ -57,7 +57,7 @@ public final class TriggerChecks {
          */
         @Override
         @SuppressWarnings("unchecked")
-        public <T> @Nullable T find(@NotNull MapDataKey<T> key) {
+        public <T> @Nullable T find(@NotNull DataKey<T> key) {
             CustomMapData customMap = this.map.getCustomMap();
 
             if (key == CustomMapData.KEY) {

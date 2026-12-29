@@ -153,7 +153,7 @@ public final class EditorTextField extends TextInput {
         }
 
         if (key == UiKey.ESCAPE) {
-            UiLayer layer = this.getLayer();
+            UiLayer layer = this.findLayer();
 
             super.setText(this.committed);
             this.reportEdited();

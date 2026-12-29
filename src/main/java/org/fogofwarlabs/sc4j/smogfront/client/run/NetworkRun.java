@@ -9,6 +9,7 @@ import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
 import org.fogofwarlabs.sc4j.engine.client.hud.WaitingDialog;
 import org.fogofwarlabs.sc4j.engine.command.CommandSink;
 import org.fogofwarlabs.sc4j.engine.command.SurrenderCommand;
+import org.fogofwarlabs.sc4j.engine.file.AutomaticReplay;
 import org.fogofwarlabs.sc4j.engine.file.GameRecording;
 import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.game.PlayerDepartedEvent;
@@ -17,12 +18,7 @@ import org.fogofwarlabs.sc4j.engine.lockstep.DepartureKind;
 import org.fogofwarlabs.sc4j.engine.lockstep.LockstepPeer;
 import org.fogofwarlabs.sc4j.engine.lockstep.PeerDeparture;
 import org.fogofwarlabs.sc4j.engine.net.game.NetworkGame;
-import org.fogofwarlabs.sc4j.engine.net.game.PeerMessage;
-import org.fogofwarlabs.sc4j.engine.net.game.PeerMessages;
-import org.fogofwarlabs.sc4j.engine.net.lobby.NetworkGameStart;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomMember;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomSlot;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomState;
+import org.fogofwarlabs.sc4j.engine.net.lobby.*;
 import org.fogofwarlabs.sc4j.engine.net.room.GameChat;
 import org.fogofwarlabs.sc4j.engine.net.room.RoomSession;
 import org.fogofwarlabs.sc4j.engine.player.Player;
@@ -31,14 +27,12 @@ import org.fogofwarlabs.sc4j.engine.session.ReplayPlayer;
 import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
 import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
 import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
-import org.fogofwarlabs.sc4j.smogfront.replay.ReplayLibrary;
 import org.fogofwarlabs.sc4j.smogfront.rules.TeamOutcomeUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -56,18 +50,6 @@ public final class NetworkRun implements GameRun {
     private static final @NotNull Logger LOGGER = Logger.of(NetworkRun.class);
 
     private static final @NotNull String LOG_LABEL = "GAME";
-
-    /**
-     * Cuts a chat line to the most code points a line has ({@link GameChat#MAXIMUM_TEXT_LENGTH}).
-     */
-    private static @NotNull String cut(@NotNull String text) {
-        if (text.codePointCount(0, text.length()) <= GameChat.MAXIMUM_TEXT_LENGTH) {
-            return text;
-        }
-
-        return text.substring(0, text.offsetByCodePoints(0, GameChat.MAXIMUM_TEXT_LENGTH));
-    }
-
 
     private final @NotNull SmogfrontClient shared;
     private final @NotNull RoomSession<?> room;
@@ -238,7 +220,7 @@ public final class NetworkRun implements GameRun {
      */
     private @Nullable String findSlotName(@NotNull RoomState started, int slotIndex) {
         RoomSlot slot = started.findSlot(slotIndex);
-        LockstepPeer peer = slot == null ? null : slot.getMember();
+        LockstepPeer peer = slot == null ? null : slot.findMember();
         RoomMember member = peer == null ? null : started.findMember(peer);
 
         return member == null ? null : member.getName();
@@ -257,10 +239,10 @@ public final class NetworkRun implements GameRun {
     @Override
     public void open(@NotNull SceneClient client, @NotNull SceneSession holder) throws IOException {
         NetworkGame<?> networkGame = this.room.getNetworkGame();
-        NetworkGameStart<?> start = networkGame.getStart();
-        Game started = networkGame.getGame();
-        GameSession startedSession = networkGame.getSession();
-        SimulationPacer startedPacer = networkGame.getPacer();
+        NetworkGameStart<?> start = networkGame.findStart();
+        Game started = networkGame.findGame();
+        GameSession startedSession = networkGame.findSession();
+        SimulationPacer startedPacer = networkGame.findPacer();
 
         if (start == null || started == null || startedSession == null || startedPacer == null) {
             throw Exceptions.newIOException("The room's game has not started.");
@@ -272,7 +254,7 @@ public final class NetworkRun implements GameRun {
         this.game    = started;
         this.session = startedSession;
         this.pacer   = startedPacer;
-        this.person  = networkGame.getLocalPlayer();
+        this.person  = networkGame.findLocalPlayer();
 
         this.seats.clear();
         this.seats.addAll(Seat.listOf(started, this.shared.getTexts(), slotIndex -> this.findSlotName(start.getRoom(), slotIndex)));
@@ -287,7 +269,7 @@ public final class NetworkRun implements GameRun {
      */
     @Override
     public void equip(@NotNull GameScreen screen) {
-        WaitingDialog dialog = screen.getWaitingDialog();
+        WaitingDialog dialog = screen.findWaitingDialog();
 
         if (dialog != null) {
             dialog.setPeerNames(this.chat::findName);
@@ -331,7 +313,7 @@ public final class NetworkRun implements GameRun {
      * Adds the notice of another member that is gone, by leaving or by a connection that ended.
      */
     private void noteDeparture(@NotNull PeerDeparture departure) {
-        NetworkGameStart<?> start = this.room.getNetworkGame().getStart();
+        NetworkGameStart<?> start = this.room.getNetworkGame().findStart();
         GameText notice = departure.getKind() == DepartureKind.LEFT ? GameText.NETWORK_LEFT : GameText.NETWORK_DROPPED;
 
         if (start == null || departure.getPeer() != start.getLocalPeer()) {
@@ -351,17 +333,12 @@ public final class NetworkRun implements GameRun {
     }
 
     private void takeChat(@NotNull Game current) {
-        PeerMessages<?> network = this.room.getNetworkGame().getMessages();
-        NetworkGameStart<?> start = this.room.getNetworkGame().getStart();
-        PeerMessage message = network == null ? null : network.receive(GameChat.CHANNEL);
+        NetworkGameStart<?> start = this.room.getNetworkGame().findStart();
 
-        while (message != null) {
-            LockstepPeer sender = message.getSender();
-            Player player = start == null ? null : start.findPlayer(current, sender);
+        for (RoomChatLine line = this.chat.receive(); line != null; line = this.chat.receive()) {
+            Player player = start == null ? null : start.findPlayer(current, line.getPeer());
 
-            this.messages.add(new RunMessage(this.chat.findName(sender), player, new String(message.getBytes(), StandardCharsets.UTF_8)));
-
-            message = network.receive(GameChat.CHANNEL);
+            this.messages.add(new RunMessage(line.getName(), player, line.getText()));
         }
     }
 
@@ -374,13 +351,9 @@ public final class NetworkRun implements GameRun {
      */
     @Override
     public void sendChat(@NotNull String text) {
-        NetworkGameStart<?> start = this.room.getNetworkGame().getStart();
+        RoomChatLine line = this.chat.send(text);
 
-        this.chat.send(text);
-
-        if (start != null) {
-            this.messages.add(new RunMessage(this.chat.findName(start.getLocalPeer()), this.person, cut(text)));
-        }
+        this.messages.add(new RunMessage(line.getName(), this.person, line.getText()));
     }
 
     /**
@@ -408,7 +381,7 @@ public final class NetworkRun implements GameRun {
         Game current = this.game;
         GameSession running = this.session;
         Player local = this.person;
-        CommandSink sink = running == null ? null : running.getCommandSink();
+        CommandSink sink = running == null ? null : running.findCommandSink();
 
         if (current == null || local == null || sink == null || this.failure != null) {
             return;
@@ -426,7 +399,7 @@ public final class NetworkRun implements GameRun {
     @Override
     public void finish() {
         Game current = this.game;
-        GameRecording recorded = this.room.getRecording();
+        GameRecording recorded = this.room.findRecording();
 
         if (this.finished || current == null) {
             return;
@@ -437,11 +410,7 @@ public final class NetworkRun implements GameRun {
         this.hashes.logEnd(current);
 
         if (recorded != null) {
-            try {
-                LOGGER.info("REPLAY SAVED: {0}", new ReplayLibrary(this.shared.getClient().getRun()).save(recorded));
-            } catch (IOException exception) {
-                LOGGER.warning("REPLAY NOT SAVED: {0}", exception.getMessage());
-            }
+            new AutomaticReplay(this.shared.getClient().getRun().getReplays(), recorded::write).storeAtEnd();
         }
     }
 

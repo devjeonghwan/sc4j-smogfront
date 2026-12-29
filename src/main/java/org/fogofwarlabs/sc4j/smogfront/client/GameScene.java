@@ -44,6 +44,7 @@ import org.fogofwarlabs.sc4j.engine.map.format.json.StandardMapData;
 import org.fogofwarlabs.sc4j.engine.mod.ModContext;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ProductionWaitStartedEvent;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.fogofwarlabs.sc4j.engine.session.GameSession;
 import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
@@ -317,14 +318,14 @@ public final class GameScene implements ClientScene {
             texts.setText(content.getShutdownOrder(), shutdownText, true);
         }
 
-        texts.setText(orders.getMove(), gameTexts.get(GameText.ORDER_MOVING), false);
-        texts.setText(orders.getAttack(), gameTexts.get(GameText.ORDER_ATTACKING), true);
-        texts.setText(orders.getAttackMove(), gameTexts.get(GameText.ORDER_ADVANCING), false);
-        texts.setText(orders.getPatrol(), gameTexts.get(GameText.ORDER_PATROLLING), false);
-        texts.setText(orders.getHoldPosition(), gameTexts.get(GameText.ORDER_HOLDING), false);
-        texts.setText(orders.getGather(), gameTexts.get(GameText.ORDER_GATHERING), true);
-        texts.setText(orders.getReturnResources(), gameTexts.get(GameText.ORDER_RETURNING), false);
-        texts.setText(orders.getBuild(), gameTexts.get(GameText.ORDER_BUILDING), false);
+        texts.setText(orders.getType(StandardOrder.MOVE), gameTexts.get(GameText.ORDER_MOVING), false);
+        texts.setText(orders.getType(StandardOrder.ATTACK), gameTexts.get(GameText.ORDER_ATTACKING), true);
+        texts.setText(orders.getType(StandardOrder.ATTACK_MOVE), gameTexts.get(GameText.ORDER_ADVANCING), false);
+        texts.setText(orders.getType(StandardOrder.PATROL), gameTexts.get(GameText.ORDER_PATROLLING), false);
+        texts.setText(orders.getType(StandardOrder.HOLD_POSITION), gameTexts.get(GameText.ORDER_HOLDING), false);
+        texts.setText(orders.getType(StandardOrder.GATHER), gameTexts.get(GameText.ORDER_GATHERING), true);
+        texts.setText(orders.getType(StandardOrder.RETURN_RESOURCES), gameTexts.get(GameText.ORDER_RETURNING), false);
+        texts.setText(orders.getType(StandardOrder.BUILD), gameTexts.get(GameText.ORDER_BUILDING), false);
 
         return texts;
     }
@@ -340,7 +341,7 @@ public final class GameScene implements ClientScene {
     private static boolean refuseBlockedSite(@NotNull GameScreen screen, @NotNull InputEvent event) {
         PlacementLayer placement = screen.getPlacement();
 
-        if (event.getType() != InputEvent.Type.BUTTON_PRESSED || event.getButton() != PointerButton.LEFT || !placement.isShown()) {
+        if (event.getType() != InputEvent.Type.BUTTON_PRESSED || event.findButton() != PointerButton.LEFT || !placement.isShown()) {
             return false;
         }
 
@@ -371,7 +372,7 @@ public final class GameScene implements ClientScene {
     private static @NotNull CursorContext findCursorContext(@NotNull GameScreen screen, @NotNull RallyAction rally) {
         CursorContext context = screen.getStandardCursorResolver().findContext();
 
-        return context == CursorContext.TARGET && screen.getIssuer().getPendingAction() == rally ? SmogfrontSkin.RALLY : context;
+        return context == CursorContext.TARGET && screen.getIssuer().findPendingAction() == rally ? SmogfrontSkin.RALLY : context;
     }
 
     /**
@@ -385,7 +386,7 @@ public final class GameScene implements ClientScene {
     private static @NotNull CommandIssuer createIssuer(GameScreen.@NotNull PartContext parts, @NotNull OrderMarkerLayer markers) {
         GameSession session = parts.getSession();
 
-        return new StandardCommandIssuer(session.getLocalPlayer(), markers.wrap(session.getCommandSink()), parts.getScreenSelection().getSelection(),
+        return new StandardCommandIssuer(session.findLocalPlayer(), markers.wrap(session.findCommandSink()), parts.getScreenSelection().getSelection(),
                                          new KeyBindingTable<>(StandardCommandIssuer.COMPARED_MODIFIERS), parts.getTargetPicker());
     }
 
@@ -818,7 +819,7 @@ public final class GameScene implements ClientScene {
     public void update(long time) {
         Game current = this.game;
         SimulationPacer running = this.pacer;
-        GameSession session = this.sceneSession.getSession();
+        GameSession session = this.sceneSession.findSession();
         GameScreen shown = this.requireScreen();
 
         if (current == null || running == null || session == null) {
@@ -1031,7 +1032,7 @@ public final class GameScene implements ClientScene {
             return workers != null && workers.selectNext();
         }
 
-        return event.getKey() == Key.ESCAPE && grid != null && shown.getIssuer().getPendingAction() == null && grid.runEscape();
+        return event.getKey() == Key.ESCAPE && grid != null && shown.getIssuer().findPendingAction() == null && grid.runEscape();
     }
 
     /**

@@ -11,6 +11,7 @@ import org.fogofwarlabs.sc4j.engine.game.MapReference;
 import org.fogofwarlabs.sc4j.engine.mod.ModException;
 import org.fogofwarlabs.sc4j.engine.mod.ModRun;
 import org.fogofwarlabs.sc4j.engine.mod.ModTool;
+import org.fogofwarlabs.sc4j.engine.mod.ProgramArguments;
 import org.fogofwarlabs.sc4j.engine.resource.ResourceKey;
 import org.fogofwarlabs.sc4j.engine.resource.ResourceType;
 import org.fogofwarlabs.sc4j.engine.resource.ResourceTypes;
@@ -76,7 +77,7 @@ public final class PackCheckTool implements ModTool {
      * @throws ModException if a resource or a campaign file cannot be read, a muzzle is missing, or a briefing or a campaign has a problem
      */
     @Override
-    public int run(@NotNull ModRun run, @NotNull List<@NotNull String> arguments) throws ModException {
+    public int run(@NotNull ModRun run, @NotNull ProgramArguments arguments) throws ModException {
         for (ResourceType<?> type : TYPES) {
             int count = 0;
 
@@ -153,7 +154,7 @@ public final class PackCheckTool implements ModTool {
         boolean shot = this.hasMuzzles(standing, true);
 
         for (int index = 0; set != null && !shot && index < set.getAnimationCount(); index++) {
-            ResourceKey sheet = set.getClip(index).getSheet();
+            ResourceKey sheet = set.getClip(index).findSheet();
 
             shot = sheet != null && this.hasMuzzles(sheet, true);
         }

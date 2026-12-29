@@ -16,10 +16,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.*;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.LongSupplier;
 
 /**
@@ -31,7 +28,7 @@ import java.util.function.LongSupplier;
  * length of the engine replay (four bytes) and the engine replay. The texts are in the modified UTF-8 form of {@link DataOutputStream}.
  * The map, the factions and the length of the game come from the engine replay.
  */
-public final class SmogfrontReplayFormat implements GameFileFormat<ReplaySummary> {
+public final class SmogfrontReplayFormat implements GameFileFormat<GameFileSummary> {
     /**
      * The file name extension of the format's files, without the dot.
      */
@@ -259,11 +256,21 @@ public final class SmogfrontReplayFormat implements GameFileFormat<ReplaySummary
      * @throws IOException if the contents are no readable file of this format for the running mod
      */
     @Override
-    public @NotNull ReplaySummary readSummary(byte @NotNull [] contents) throws IOException {
+    public @NotNull GameFileSummary readSummary(byte @NotNull [] contents) throws IOException {
         Header header = readHeader(contents);
         GameFileSummary summary = this.engine.readSummary(header.replay);
 
-        return new ReplaySummary(header.mapName, summary.getTick(), summary.getPlayers(), header.names, header.recordedTime);
+        List<GameFileSummary.Member> members = new ArrayList<>();
+
+        for (PlayerSlot slot : summary.getPlayers()) {
+            String name = header.names.get(slot.getSlotIndex());
+
+            if (name != null) {
+                members.add(new GameFileSummary.Member(name, slot));
+            }
+        }
+
+        return new GameFileSummary(header.mapName, summary.getTick(), summary.getPlayers(), members, header.recordedTime);
     }
 
     /**
@@ -278,11 +285,11 @@ public final class SmogfrontReplayFormat implements GameFileFormat<ReplaySummary
      * @throws IllegalArgumentException if the interval is negative, or more persons play than the header holds
      */
     @Override
-    public @NotNull GameRecording createRecording(@NotNull RecordingStart start, int checkpointInterval) {
+    public @NotNull GameRecording createRecording(@NotNull GameFileStart start, int checkpointInterval) {
         Game game = start.getGame();
         Map<Integer, String> names = new LinkedHashMap<>();
 
-        for (RecordingStart.Member member : start.getMembers()) {
+        for (GameFileStart.Member member : start.getMembers()) {
             Player player = member.findPlayer();
             PlayerSlot slot = player == null ? null : game.findSlot(player);
 

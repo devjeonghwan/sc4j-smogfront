@@ -273,7 +273,7 @@ public final class ChatPanel extends Widget implements MessageDisplay {
                 return true;
             }
             case COMPOSITION_CHANGED -> {
-                TextComposition changed = event.getComposition();
+                TextComposition changed = event.findComposition();
 
                 this.composition = changed != null ? changed.getText() : "";
 
