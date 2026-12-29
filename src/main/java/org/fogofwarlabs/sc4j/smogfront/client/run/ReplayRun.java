@@ -1,11 +1,13 @@
 package org.fogofwarlabs.sc4j.smogfront.client.run;
 
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
-import org.fogofwarlabs.sc4j.engine.app.GameFileEntry;
+import org.fogofwarlabs.sc4j.engine.file.GameFileEntry;
 import org.fogofwarlabs.sc4j.engine.app.SceneClient;
 import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
 import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
+import org.fogofwarlabs.sc4j.engine.file.GameFileSummary;
 import org.fogofwarlabs.sc4j.engine.file.GamePlayback;
+import org.fogofwarlabs.sc4j.engine.game.PlayerSlot;
 import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.session.GameSession;
@@ -13,8 +15,6 @@ import org.fogofwarlabs.sc4j.engine.session.ReplayPlayer;
 import org.fogofwarlabs.sc4j.engine.session.SessionFactory;
 import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
 import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
-import org.fogofwarlabs.sc4j.smogfront.replay.ReplayLibrary;
-import org.fogofwarlabs.sc4j.smogfront.replay.ReplaySummary;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -65,6 +65,18 @@ public final class ReplayRun implements GameRun {
         this.seats = new ArrayList<>();
 
         this.finished = false;
+    }
+
+    private @Nullable String findName(int slotIndex) {
+        for (GameFileSummary.Member member : this.entry.getSummary().getMembers()) {
+            PlayerSlot slot = member.findSlot();
+
+            if (slot != null && slot.getSlotIndex() == slotIndex) {
+                return member.getName();
+            }
+        }
+
+        return null;
     }
 
     private @NotNull ReplayPlayer requirePlayer() {
@@ -182,18 +194,17 @@ public final class ReplayRun implements GameRun {
      */
     @Override
     public void open(@NotNull SceneClient client, @NotNull SceneSession holder) throws IOException {
-        GamePlayback playback = new ReplayLibrary(client.getRun()).read(this.entry.getPath());
+        GamePlayback playback = client.getRun().getReplays().readPlayback(this.entry.getFile());
         ReplayPlayer playing;
 
         try {
             playing = playback.createPlayer(this.shared.getGames()::createGame, ReplayPlayer.FORWARD_ONLY);
         } catch (IllegalArgumentException exception) {
-            throw Exceptions.newIOException(exception, "The replay {0} is of a map the game does not have.", this.entry.getPath().getFileName());
+            throw Exceptions.newIOException(exception, "The replay {0} is of a map the game does not have.", this.entry.getFile().getName());
         }
 
         Game created = playing.getSimulation().getGame();
         GameSession started = SessionFactory.createReplay(client.getWork(), playing, this.shared.getContent().getCommands().getRegistry());
-        ReplaySummary summary = this.entry.getSummary() instanceof ReplaySummary read ? read : null;
 
         playing.getPacer().setGameClock(created.getClock());
         playing.getPacer().setSpeedSteps(SPEEDS);
@@ -205,7 +216,7 @@ public final class ReplayRun implements GameRun {
         holder.open(started, playing.getPacer());
 
         this.seats.clear();
-        this.seats.addAll(Seat.listOf(created, this.shared.getTexts(), slotIndex -> summary == null ? null : summary.findName(slotIndex)));
+        this.seats.addAll(Seat.listOf(created, this.shared.getTexts(), this::findName));
     }
 
     /**

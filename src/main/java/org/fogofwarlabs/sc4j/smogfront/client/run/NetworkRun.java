@@ -1,46 +1,44 @@
 package org.fogofwarlabs.sc4j.smogfront.client.run;
 
-import org.fogofwarlabs.sc4j.base.exception.Exceptions;
-import org.fogofwarlabs.sc4j.base.exception.IgnoreException;
-import org.fogofwarlabs.sc4j.base.log.Logger;
-import org.fogofwarlabs.sc4j.engine.app.SceneClient;
-import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
-import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
-import org.fogofwarlabs.sc4j.engine.client.hud.WaitingDialog;
-import org.fogofwarlabs.sc4j.engine.command.CommandSink;
-import org.fogofwarlabs.sc4j.engine.command.SurrenderCommand;
-import org.fogofwarlabs.sc4j.engine.file.GameRecording;
-import org.fogofwarlabs.sc4j.engine.game.Game;
-import org.fogofwarlabs.sc4j.engine.game.PlayerDepartedEvent;
-import org.fogofwarlabs.sc4j.engine.game.PlayerOutcome;
-import org.fogofwarlabs.sc4j.engine.lockstep.DepartureKind;
-import org.fogofwarlabs.sc4j.engine.lockstep.LockstepPeer;
-import org.fogofwarlabs.sc4j.engine.lockstep.PeerDeparture;
-import org.fogofwarlabs.sc4j.engine.net.game.NetworkGame;
-import org.fogofwarlabs.sc4j.engine.net.game.PeerMessage;
-import org.fogofwarlabs.sc4j.engine.net.game.PeerMessages;
-import org.fogofwarlabs.sc4j.engine.net.lobby.NetworkGameStart;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomMember;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomSlot;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomState;
-import org.fogofwarlabs.sc4j.engine.net.room.GameChat;
-import org.fogofwarlabs.sc4j.engine.net.room.RoomSession;
-import org.fogofwarlabs.sc4j.engine.player.Player;
-import org.fogofwarlabs.sc4j.engine.session.GameSession;
-import org.fogofwarlabs.sc4j.engine.session.ReplayPlayer;
-import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
-import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
-import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
-import org.fogofwarlabs.sc4j.smogfront.replay.ReplayLibrary;
-import org.fogofwarlabs.sc4j.smogfront.rules.TeamOutcomeUtils;
-import org.jetbrains.annotations.NotNull;
+import org.fogofwarlabs.sc4j.engine.net.lobby.RoomChatLine;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.fogofwarlabs.sc4j.smogfront.rules.TeamOutcomeUtils;
+import org.fogofwarlabs.sc4j.engine.file.AutomaticReplay;
+import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
+import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
+import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
+import org.fogofwarlabs.sc4j.engine.session.ReplayPlayer;
+import org.fogofwarlabs.sc4j.engine.session.GameSession;
+import org.fogofwarlabs.sc4j.engine.player.Player;
+import org.fogofwarlabs.sc4j.engine.net.room.RoomSession;
+import org.fogofwarlabs.sc4j.engine.net.room.GameChat;
+import org.fogofwarlabs.sc4j.engine.net.lobby.RoomState;
+import org.fogofwarlabs.sc4j.engine.net.lobby.RoomSlot;
+import org.fogofwarlabs.sc4j.engine.net.lobby.RoomMember;
+import org.fogofwarlabs.sc4j.engine.net.lobby.NetworkGameStart;
+import org.fogofwarlabs.sc4j.engine.net.game.NetworkGame;
+import org.fogofwarlabs.sc4j.engine.lockstep.PeerDeparture;
+import org.fogofwarlabs.sc4j.engine.lockstep.LockstepPeer;
+import org.fogofwarlabs.sc4j.engine.lockstep.DepartureKind;
+import org.fogofwarlabs.sc4j.engine.game.PlayerOutcome;
+import org.fogofwarlabs.sc4j.engine.game.PlayerDepartedEvent;
+import org.fogofwarlabs.sc4j.engine.game.Game;
+import org.fogofwarlabs.sc4j.engine.file.GameRecording;
+import org.fogofwarlabs.sc4j.engine.command.SurrenderCommand;
+import org.fogofwarlabs.sc4j.engine.command.CommandSink;
+import org.fogofwarlabs.sc4j.engine.client.hud.WaitingDialog;
+import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
+import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
+import org.fogofwarlabs.sc4j.engine.app.SceneClient;
+import org.fogofwarlabs.sc4j.base.log.Logger;
+import org.fogofwarlabs.sc4j.base.exception.IgnoreException;
+import org.fogofwarlabs.sc4j.base.exception.Exceptions;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
+import java.io.UncheckedIOException;
+import java.io.IOException;
 
 /**
  * Runs the started game of a room on a network ({@link RoomSession}) in the lockstep session of the room's network game: the member of this
@@ -56,17 +54,6 @@ public final class NetworkRun implements GameRun {
     private static final @NotNull Logger LOGGER = Logger.of(NetworkRun.class);
 
     private static final @NotNull String LOG_LABEL = "GAME";
-
-    /**
-     * Cuts a chat line to the most code points a line has ({@link GameChat#MAXIMUM_TEXT_LENGTH}).
-     */
-    private static @NotNull String cut(@NotNull String text) {
-        if (text.codePointCount(0, text.length()) <= GameChat.MAXIMUM_TEXT_LENGTH) {
-            return text;
-        }
-
-        return text.substring(0, text.offsetByCodePoints(0, GameChat.MAXIMUM_TEXT_LENGTH));
-    }
 
 
     private final @NotNull SmogfrontClient shared;
@@ -351,17 +338,12 @@ public final class NetworkRun implements GameRun {
     }
 
     private void takeChat(@NotNull Game current) {
-        PeerMessages<?> network = this.room.getNetworkGame().getMessages();
         NetworkGameStart<?> start = this.room.getNetworkGame().getStart();
-        PeerMessage message = network == null ? null : network.receive(GameChat.CHANNEL);
 
-        while (message != null) {
-            LockstepPeer sender = message.getSender();
-            Player player = start == null ? null : start.findPlayer(current, sender);
+        for (RoomChatLine line = this.chat.receive(); line != null; line = this.chat.receive()) {
+            Player player = start == null ? null : start.findPlayer(current, line.getPeer());
 
-            this.messages.add(new RunMessage(this.chat.findName(sender), player, new String(message.getBytes(), StandardCharsets.UTF_8)));
-
-            message = network.receive(GameChat.CHANNEL);
+            this.messages.add(new RunMessage(line.getName(), player, line.getText()));
         }
     }
 
@@ -374,13 +356,9 @@ public final class NetworkRun implements GameRun {
      */
     @Override
     public void sendChat(@NotNull String text) {
-        NetworkGameStart<?> start = this.room.getNetworkGame().getStart();
+        RoomChatLine line = this.chat.send(text);
 
-        this.chat.send(text);
-
-        if (start != null) {
-            this.messages.add(new RunMessage(this.chat.findName(start.getLocalPeer()), this.person, cut(text)));
-        }
+        this.messages.add(new RunMessage(line.getName(), this.person, line.getText()));
     }
 
     /**
@@ -437,11 +415,7 @@ public final class NetworkRun implements GameRun {
         this.hashes.logEnd(current);
 
         if (recorded != null) {
-            try {
-                LOGGER.info("REPLAY SAVED: {0}", new ReplayLibrary(this.shared.getClient().getRun()).save(recorded));
-            } catch (IOException exception) {
-                LOGGER.warning("REPLAY NOT SAVED: {0}", exception.getMessage());
-            }
+            new AutomaticReplay(this.shared.getClient().getRun().getReplays(), recorded::write).storeAtEnd();
         }
     }
 

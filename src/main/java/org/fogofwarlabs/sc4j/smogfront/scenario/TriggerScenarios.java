@@ -1,5 +1,6 @@
 package org.fogofwarlabs.sc4j.smogfront.scenario;
 
+import org.fogofwarlabs.sc4j.base.file.LocalFile;
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
 import org.fogofwarlabs.sc4j.base.json.JsonReader;
 import org.fogofwarlabs.sc4j.base.json.JsonWriterUtils;
@@ -13,8 +14,8 @@ import org.fogofwarlabs.sc4j.engine.entity.pool.EntityPool;
 import org.fogofwarlabs.sc4j.engine.event.Delivery;
 import org.fogofwarlabs.sc4j.engine.event.StandardPresentationEventBus;
 import org.fogofwarlabs.sc4j.engine.file.GameFileFormat;
+import org.fogofwarlabs.sc4j.engine.file.GameFileStart;
 import org.fogofwarlabs.sc4j.engine.file.GameRecording;
-import org.fogofwarlabs.sc4j.engine.file.RecordingStart;
 import org.fogofwarlabs.sc4j.engine.game.*;
 import org.fogofwarlabs.sc4j.engine.lifecycle.DamageCredit;
 import org.fogofwarlabs.sc4j.engine.lifecycle.RemovalCause;
@@ -24,7 +25,6 @@ import org.fogofwarlabs.sc4j.engine.map.RectangleRegion;
 import org.fogofwarlabs.sc4j.engine.map.format.json.StandardMapData;
 import org.fogofwarlabs.sc4j.engine.mod.ModException;
 import org.fogofwarlabs.sc4j.engine.mod.ModRun;
-import org.fogofwarlabs.sc4j.engine.mod.task.TaskOutputUtils;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.simulation.Simulation;
@@ -43,7 +43,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Function;
 
@@ -337,16 +336,16 @@ final class TriggerScenarios {
      * @param lines receives the lines of the report
      * @throws ModException if the mod records no replays or the file cannot be written
      */
-    void runReplay(@NotNull ModRun run, @NotNull SmogfrontGames games, long seed, @Nullable Path file, @NotNull List<@NotNull String> lines) throws ModException {
+    void runReplay(@NotNull ModRun run, @NotNull SmogfrontGames games, long seed, @Nullable LocalFile file, @NotNull List<@NotNull String> lines) throws ModException {
         GameRecording[] recording = new GameRecording[1];
         VentResult result = this.playVent(games, seed, false, game -> {
             if (file == null) {
                 return null;
             }
 
-            GameFileFormat<?> format = run.findRecordingFormat();
+            GameFileFormat<?> format = run.getReplays().findWritingFormat();
 
-            recording[0] = format == null ? null : format.createRecording(RecordingStart.of(game), CHECKPOINT_INTERVAL);
+            recording[0] = format == null ? null : format.createRecording(GameFileStart.of(game), CHECKPOINT_INTERVAL);
 
             return recording[0];
         });
@@ -357,7 +356,7 @@ final class TriggerScenarios {
             }
 
             try {
-                TaskOutputUtils.writeFile(file, recording[0].write());
+                file.write(recording[0].write());
             } catch (IOException exception) {
                 throw ModException.create(exception, "The replay cannot be written: {0}", exception.getMessage());
             }

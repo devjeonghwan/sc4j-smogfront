@@ -44,6 +44,7 @@ import org.fogofwarlabs.sc4j.engine.map.format.json.StandardMapData;
 import org.fogofwarlabs.sc4j.engine.mod.ModContext;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ProductionWaitStartedEvent;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.fogofwarlabs.sc4j.engine.session.GameSession;
 import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
@@ -317,14 +318,14 @@ public final class GameScene implements ClientScene {
             texts.setText(content.getShutdownOrder(), shutdownText, true);
         }
 
-        texts.setText(orders.getMove(), gameTexts.get(GameText.ORDER_MOVING), false);
-        texts.setText(orders.getAttack(), gameTexts.get(GameText.ORDER_ATTACKING), true);
-        texts.setText(orders.getAttackMove(), gameTexts.get(GameText.ORDER_ADVANCING), false);
-        texts.setText(orders.getPatrol(), gameTexts.get(GameText.ORDER_PATROLLING), false);
-        texts.setText(orders.getHoldPosition(), gameTexts.get(GameText.ORDER_HOLDING), false);
-        texts.setText(orders.getGather(), gameTexts.get(GameText.ORDER_GATHERING), true);
-        texts.setText(orders.getReturnResources(), gameTexts.get(GameText.ORDER_RETURNING), false);
-        texts.setText(orders.getBuild(), gameTexts.get(GameText.ORDER_BUILDING), false);
+        texts.setText(orders.getType(StandardOrder.MOVE), gameTexts.get(GameText.ORDER_MOVING), false);
+        texts.setText(orders.getType(StandardOrder.ATTACK), gameTexts.get(GameText.ORDER_ATTACKING), true);
+        texts.setText(orders.getType(StandardOrder.ATTACK_MOVE), gameTexts.get(GameText.ORDER_ADVANCING), false);
+        texts.setText(orders.getType(StandardOrder.PATROL), gameTexts.get(GameText.ORDER_PATROLLING), false);
+        texts.setText(orders.getType(StandardOrder.HOLD_POSITION), gameTexts.get(GameText.ORDER_HOLDING), false);
+        texts.setText(orders.getType(StandardOrder.GATHER), gameTexts.get(GameText.ORDER_GATHERING), true);
+        texts.setText(orders.getType(StandardOrder.RETURN_RESOURCES), gameTexts.get(GameText.ORDER_RETURNING), false);
+        texts.setText(orders.getType(StandardOrder.BUILD), gameTexts.get(GameText.ORDER_BUILDING), false);
 
         return texts;
     }

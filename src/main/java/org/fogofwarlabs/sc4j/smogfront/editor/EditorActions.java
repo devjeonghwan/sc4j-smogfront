@@ -1,5 +1,8 @@
 package org.fogofwarlabs.sc4j.smogfront.editor;
 
+import org.fogofwarlabs.sc4j.base.file.RecentItems;
+import org.fogofwarlabs.sc4j.base.file.LocalFolder;
+import org.fogofwarlabs.sc4j.base.file.LocalFile;
 import org.fogofwarlabs.sc4j.engine.app.ClientScene;
 import org.fogofwarlabs.sc4j.engine.client.ui.UiLayerStack;
 import org.fogofwarlabs.sc4j.engine.client.ui.Widget;
@@ -33,9 +36,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
-import java.nio.file.DirectoryStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Consumer;
 
@@ -58,6 +58,8 @@ final class EditorActions {
     private static final float NEW_HEIGHT = 250;
     private static final float OPEN_WIDTH = 720;
     private static final float OPEN_HEIGHT = 460;
+    private static final @NotNull String RECENT_FILE = "recent.txt";
+    private static final int RECENT_COUNT = 8;
     private static final float MELEE_CHECKS_WIDTH = 620;
     private static final float MELEE_CHECKS_HEIGHT = 260;
     private static final float CHECKS_WIDTH = 720;
@@ -162,8 +164,8 @@ final class EditorActions {
         }
     }
 
-    private static @NotNull String toMapName(@NotNull Path file) {
-        String fileName = file.getFileName().toString();
+    private static @NotNull String toMapName(@NotNull LocalFile file) {
+        String fileName = file.getName();
 
         return fileName.endsWith(MAP_FILE_EXTENSION) ? fileName.substring(0, fileName.length() - MAP_FILE_EXTENSION.length()) : fileName;
     }
@@ -192,7 +194,7 @@ final class EditorActions {
     private final @NotNull ClientScene title;
 
     private final @NotNull RecoveryCopy recovery;
-    private final @NotNull RecentMaps recentMaps;
+    private final @NotNull RecentItems recentMaps;
 
     private @Nullable EditorWorkspace workspace;
 
@@ -216,10 +218,10 @@ final class EditorActions {
         this.editor  = editor;
         this.title   = title;
 
-        Path folder = shared.getClient().getRun().getContext().getFiles().getStorageDirectory().resolve(RECOVERY_FOLDER);
+        LocalFolder folder = shared.getClient().getRun().getContext().getFiles().getFolder(RECOVERY_FOLDER);
 
         this.recovery   = new RecoveryCopy(folder);
-        this.recentMaps = new RecentMaps(folder);
+        this.recentMaps = RecentItems.read(folder.getFile(RECENT_FILE), RECENT_COUNT);
 
         this.workspace = null;
 
@@ -254,8 +256,8 @@ final class EditorActions {
         return current != null ? current.getSkin() : null;
     }
 
-    private @NotNull Path getMapFolder() {
-        return this.shared.getClient().getRun().getContext().getFiles().getMapsDirectory();
+    private @NotNull LocalFolder getMapFolder() {
+        return this.shared.getClient().getRun().getContext().getFiles().getMapsFolder();
     }
 
 
@@ -307,7 +309,7 @@ final class EditorActions {
         try {
             EditorMap restored = this.session.getCodec().open(this.session.getCodec().read(this.recovery.read(), this.recovery.getLocation()));
 
-            this.session.startRecovered(restored, this.recovery.readSource());
+            this.session.startRecovered(restored, this.findRecoverySource());
 
             this.recoveryWritten = true;
 
@@ -315,6 +317,16 @@ final class EditorActions {
         } catch (IOException | RuntimeException exception) {
             this.session.setMessage(this.getTexts().format(EditorText.OPEN_FAILED, exception.getMessage()));
         }
+    }
+
+    /**
+     * Finds the file a restored map saves to: a map in the mod's map folder. A map of another place needs a new pick, as a saved path is no
+     * permission.
+     */
+    private @Nullable LocalFile findRecoverySource() {
+        String source = this.recovery.readSource();
+
+        return source == null ? null : this.getMapFolder().findFile(source);
     }
 
     /**
@@ -536,7 +548,7 @@ final class EditorActions {
 
         List<MapChoice> all = concat(own, game);
 
-        for (String key : this.recentMaps.read()) {
+        for (String key : this.recentMaps.getItems()) {
             all.stream().filter(choice -> choice.getKey().equals(key)).findFirst().ifPresent(recent::add);
         }
 
@@ -549,7 +561,7 @@ final class EditorActions {
     private @NotNull List<@NotNull MapChoice> listOwnMaps() {
         List<MapChoice> choices = new ArrayList<>();
 
-        for (Path file : this.listMapFiles()) {
+        for (LocalFile file : this.listMapFiles()) {
             MapModel model = this.readMapFile(file);
 
             choices.add(MapChoice.ofFile(file, model != null ? model.getName() : toMapName(file)));
@@ -561,14 +573,14 @@ final class EditorActions {
     }
 
     private @Nullable MapModel readChoice(@NotNull MapChoice choice) {
-        Path file = choice.getFile();
+        LocalFile file = choice.getFile();
         MapReference game = choice.getGame();
 
         return file != null ? this.readMapFile(file) : game != null ? this.readGameMap(game) : null;
     }
 
     private void openChoice(@NotNull MapChoice choice) {
-        Path file = choice.getFile();
+        LocalFile file = choice.getFile();
         MapReference game = choice.getGame();
 
         if (file != null) {
@@ -578,9 +590,9 @@ final class EditorActions {
         }
     }
 
-    private @Nullable MapModel readMapFile(@NotNull Path path) {
+    private @Nullable MapModel readMapFile(@NotNull LocalFile path) {
         try {
-            return this.session.getCodec().read(Files.readAllBytes(path), path.getFileName().toString());
+            return this.session.getCodec().read(path.readAllBytes(), path.getName());
         } catch (IOException | RuntimeException exception) {
             return null;
         }
@@ -594,12 +606,12 @@ final class EditorActions {
         }
     }
 
-    private @NotNull List<@NotNull Path> listMapFiles() {
-        List<Path> files = new ArrayList<>();
+    private @NotNull List<@NotNull LocalFile> listMapFiles() {
+        List<LocalFile> files = new ArrayList<>();
 
-        try (DirectoryStream<Path> entries = Files.newDirectoryStream(this.getMapFolder(), "*" + MAP_FILE_EXTENSION)) {
-            for (Path entry : entries) {
-                if (Files.isRegularFile(entry)) {
+        try {
+            for (LocalFile entry : this.getMapFolder().getFiles()) {
+                if (entry.getName().endsWith(MAP_FILE_EXTENSION)) {
                     files.add(entry);
                 }
             }
@@ -607,7 +619,7 @@ final class EditorActions {
             return files;
         }
 
-        files.sort((first, second) -> first.getFileName().toString().compareToIgnoreCase(second.getFileName().toString()));
+        files.sort((first, second) -> first.getName().compareToIgnoreCase(second.getName()));
 
         return files;
     }
@@ -624,10 +636,10 @@ final class EditorActions {
         return references;
     }
 
-    private void openFile(@NotNull Path path) {
+    private void openFile(@NotNull LocalFile path) {
         try {
-            byte[] contents = Files.readAllBytes(path);
-            EditorMap opened = this.session.getCodec().open(this.session.getCodec().read(contents, path.getFileName().toString()));
+            byte[] contents = path.readAllBytes();
+            EditorMap opened = this.session.getCodec().open(this.session.getCodec().read(contents, path.getName()));
 
             this.session.startEditing(opened, path);
             this.recentMaps.add(MapChoice.toKey(path));
@@ -651,7 +663,7 @@ final class EditorActions {
      * @return {@code true} if the map was saved, {@code false} otherwise, such as while the name is asked
      */
     boolean save() {
-        Path target = this.session.getFile();
+        LocalFile target = this.session.getFile();
 
         if (target == null) {
             this.saveAs(null);
@@ -662,10 +674,10 @@ final class EditorActions {
         return this.saveTo(target);
     }
 
-    private boolean saveTo(@NotNull Path target) {
+    private boolean saveTo(@NotNull LocalFile target) {
         try {
             this.session.save(target);
-            this.session.setMessage(this.getTexts().format(EditorText.SAVED, target.getFileName()));
+            this.session.setMessage(this.getTexts().format(EditorText.SAVED, target.getName()));
             this.recentMaps.add(MapChoice.toKey(target));
 
             return true;
@@ -715,9 +727,13 @@ final class EditorActions {
         ListView own = new ListView(skin);
         EditorTextField name = new EditorTextField(skin, NAME_LENGTH);
         MapPicture picture = new MapPicture(skin, this.shared, texts);
-        Path current = this.session.getFile();
+        LocalFile current = this.session.getFile();
 
-        name.setText(toMapName(current != null ? current : EditorSession.findFreeFile(this.getMapFolder(), this.session.getMap().getName())));
+        try {
+            name.setText(toMapName(current != null ? current : EditorSession.findFreeFile(this.getMapFolder(), this.session.getMap().getName())));
+        } catch (IOException exception) {
+            name.setText(this.session.getMap().getName());
+        }
         ownCaption.setHeading(true);
 
         ownCaption.setBounds(0, 0, listWidth, skin.getRowHeight());
@@ -739,11 +755,11 @@ final class EditorActions {
             dialog.close();
         };
         Runnable save = () -> {
-            Path target = EditorSession.toFile(this.getMapFolder(), name.getText());
+            LocalFile target = EditorSession.toFile(this.getMapFolder(), name.getText());
 
             close.run();
 
-            if (Files.exists(target) && !target.equals(this.session.getFile())) {
+            if (target.exists() && !target.equals(this.session.getFile())) {
                 this.confirmReplace(target, saved);
             } else {
                 this.saveThen(target, saved);
@@ -765,13 +781,13 @@ final class EditorActions {
         dialog.setFocused(name);
     }
 
-    private void saveThen(@NotNull Path target, @Nullable Runnable saved) {
+    private void saveThen(@NotNull LocalFile target, @Nullable Runnable saved) {
         if (this.saveTo(target) && saved != null) {
             saved.run();
         }
     }
 
-    private void confirmReplace(@NotNull Path target, @Nullable Runnable saved) {
+    private void confirmReplace(@NotNull LocalFile target, @Nullable Runnable saved) {
         EditorSkin skin = this.getSkin();
         EditorTexts texts = this.getTexts();
 

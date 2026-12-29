@@ -18,6 +18,7 @@ import org.fogofwarlabs.sc4j.engine.client.ui.theme.*;
 import org.fogofwarlabs.sc4j.engine.content.type.*;
 import org.fogofwarlabs.sc4j.engine.resource.ResourceKey;
 import org.fogofwarlabs.sc4j.engine.resource.graphics.Picture;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.fogofwarlabs.sc4j.smogfront.client.hud.*;
 import org.fogofwarlabs.sc4j.smogfront.client.menu.MenuSkin;
@@ -161,12 +162,12 @@ public final class SmogfrontSkin implements AutoCloseable {
         StandardOrders orders = content.getOrders();
         ResourceKey supply = ResourceKey.of(RESOURCE_FOLDER + SUPPLY + SEPARATOR + faction.getId().getName());
 
-        icons.put(HudIcons.ORDER, orders.getMove(), pictures.getPicture(MOVE_ICON));
-        icons.put(HudIcons.ORDER, orders.getStop(), pictures.getPicture(STOP_ICON));
-        icons.put(HudIcons.ORDER, orders.getAttack(), pictures.getPicture(ATTACK_ICON));
-        icons.put(HudIcons.ORDER, orders.getPatrol(), pictures.getPicture(PATROL_ICON));
-        icons.put(HudIcons.ORDER, orders.getHoldPosition(), pictures.getPicture(HOLD_ICON));
-        icons.put(HudIcons.ORDER, orders.getGather(), pictures.getPicture(GATHER_ICON));
+        icons.put(HudIcons.ORDER, orders.getType(StandardOrder.MOVE), pictures.getPicture(MOVE_ICON));
+        icons.put(HudIcons.ORDER, orders.getType(StandardOrder.STOP), pictures.getPicture(STOP_ICON));
+        icons.put(HudIcons.ORDER, orders.getType(StandardOrder.ATTACK), pictures.getPicture(ATTACK_ICON));
+        icons.put(HudIcons.ORDER, orders.getType(StandardOrder.PATROL), pictures.getPicture(PATROL_ICON));
+        icons.put(HudIcons.ORDER, orders.getType(StandardOrder.HOLD_POSITION), pictures.getPicture(HOLD_ICON));
+        icons.put(HudIcons.ORDER, orders.getType(StandardOrder.GATHER), pictures.getPicture(GATHER_ICON));
 
         icons.put(HudIcons.COMMAND, HudIcons.CANCEL_COMMAND, pictures.getPicture(CANCEL_ICON));
         icons.put(HudIcons.COMMAND, HudIcons.RALLY_COMMAND, pictures.getPicture(RALLY_ICON));
@@ -274,10 +275,10 @@ public final class SmogfrontSkin implements AutoCloseable {
         cursors.setCursor(CursorContext.SCROLL_LEFT, scroll);
         cursors.setCursor(CursorContext.SCROLL_RIGHT, scroll);
 
-        cursors.setOrderCursor(orders.getMove(), move);
-        cursors.setOrderCursor(orders.getPatrol(), move);
-        cursors.setOrderCursor(orders.getAttack(), attack);
-        cursors.setOrderCursor(orders.getAttackMove(), attack);
+        cursors.setOrderCursor(orders.getType(StandardOrder.MOVE), move);
+        cursors.setOrderCursor(orders.getType(StandardOrder.PATROL), move);
+        cursors.setOrderCursor(orders.getType(StandardOrder.ATTACK), attack);
+        cursors.setOrderCursor(orders.getType(StandardOrder.ATTACK_MOVE), attack);
 
         return cursors;
     }

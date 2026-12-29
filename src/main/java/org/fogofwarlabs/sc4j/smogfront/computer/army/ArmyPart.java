@@ -8,6 +8,7 @@ import org.fogofwarlabs.sc4j.engine.map.grid.GridTopology;
 import org.fogofwarlabs.sc4j.engine.math.IntegerMathUtils;
 import org.fogofwarlabs.sc4j.engine.math.MutablePoint;
 import org.fogofwarlabs.sc4j.engine.production.TransformationSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.fogofwarlabs.sc4j.engine.state.StateHash;
 import org.fogofwarlabs.sc4j.engine.state.snapshot.StateSnapshotReader;
@@ -763,7 +764,7 @@ public final class ArmyPart implements ComputerPart {
             boolean following = advancing && (!armed || straggler);
             int goalX = following ? army.getCenterX() : x;
             int goalY = following ? army.getCenterY() : y;
-            OrderType order = fighting && armed && !straggler ? orders.getAttackMove() : orders.getMove();
+            OrderType order = fighting && armed && !straggler ? orders.getType(StandardOrder.ATTACK_MOVE) : orders.getType(StandardOrder.MOVE);
 
             if (IntegerMathUtils.isWithinDistance(unit.getPositionX(), unit.getPositionY(), goalX, goalY, following ? GATHER_REACH : ARRIVAL_REACH) ||
                 world.isHeading(unit, order, goalX, goalY, HEADING_SLACK)) {

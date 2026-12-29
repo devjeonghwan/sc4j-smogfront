@@ -163,7 +163,7 @@ public final class RoomScene<A> extends PageScene {
          * @param line the chat line
          */
         @Override
-        public void onChatLine(@NotNull LobbyChatLine line) {
+        public void onChatLine(@NotNull RoomChatLine line) {
             RoomState current = RoomScene.this.room.getLobby().getRoom();
             RoomMember sender = current == null ? null : current.findMember(line.getPeer());
             RoomSlot slot = sender == null ? null : current.findSlot(sender);

@@ -21,6 +21,7 @@ import org.fogofwarlabs.sc4j.engine.order.IssueOrderCommand;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ConstructBuildingCommand;
 import org.fogofwarlabs.sc4j.engine.production.SetRallyPointCommand;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -207,11 +208,11 @@ public final class OrderMarkerLayer implements WorldLayer {
     }
 
     private int findColor(@NotNull OrderType order) {
-        if (order == this.orders.getMove() || order == this.orders.getPatrol()) {
+        if (order == this.orders.getType(StandardOrder.MOVE) || order == this.orders.getType(StandardOrder.PATROL)) {
             return MOVE_COLOR;
         }
 
-        if (order == this.orders.getAttack() || order == this.orders.getAttackMove()) {
+        if (order == this.orders.getType(StandardOrder.ATTACK) || order == this.orders.getType(StandardOrder.ATTACK_MOVE)) {
             return ATTACK_COLOR;
         }
 

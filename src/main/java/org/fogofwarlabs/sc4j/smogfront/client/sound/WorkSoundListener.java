@@ -11,6 +11,7 @@ import org.fogofwarlabs.sc4j.engine.content.type.UnitType;
 import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.player.Player;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.simulation.TickEffects;
 import org.fogofwarlabs.sc4j.engine.simulation.TickListener;
 import org.fogofwarlabs.sc4j.smogfront.content.DeviceProperties;
@@ -176,7 +177,7 @@ public final class WorkSoundListener implements TickListener {
     private boolean isGathering(@NotNull UnitView unit) {
         ResourceView resources = unit.find(UnitFacets.RESOURCES);
 
-        return unit.getOrderType() == this.content.getOrders().getGather() && !unit.isMoving() &&
+        return unit.getOrderType() == this.content.getOrders().getType(StandardOrder.GATHER) && !unit.isMoving() &&
                (resources == null || resources.getCarriedAmount() == 0);
     }
 

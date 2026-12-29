@@ -1,5 +1,6 @@
 package org.fogofwarlabs.sc4j.smogfront.scenario;
 
+import org.fogofwarlabs.sc4j.base.file.LocalFile;
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
 import org.fogofwarlabs.sc4j.engine.ability.AbilityCastEvent;
 import org.fogofwarlabs.sc4j.engine.ability.AbilitySystem;
@@ -19,18 +20,18 @@ import org.fogofwarlabs.sc4j.engine.entity.pool.EntityPool;
 import org.fogofwarlabs.sc4j.engine.event.Delivery;
 import org.fogofwarlabs.sc4j.engine.event.StandardPresentationEventBus;
 import org.fogofwarlabs.sc4j.engine.file.GameFileFormat;
+import org.fogofwarlabs.sc4j.engine.file.GameFileStart;
 import org.fogofwarlabs.sc4j.engine.file.GameRecording;
-import org.fogofwarlabs.sc4j.engine.file.RecordingStart;
 import org.fogofwarlabs.sc4j.engine.game.*;
 import org.fogofwarlabs.sc4j.engine.lifecycle.RemovalCause;
 import org.fogofwarlabs.sc4j.engine.math.FixedPointUtils;
 import org.fogofwarlabs.sc4j.engine.mod.ModException;
 import org.fogofwarlabs.sc4j.engine.mod.ModRun;
-import org.fogofwarlabs.sc4j.engine.mod.task.TaskOutputUtils;
 import org.fogofwarlabs.sc4j.engine.movement.MovementSystem;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.order.OrderTarget;
 import org.fogofwarlabs.sc4j.engine.player.Player;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.simulation.Simulation;
 import org.fogofwarlabs.sc4j.engine.status.StatusSystem;
 import org.fogofwarlabs.sc4j.engine.visibility.VisibilitySystem;
@@ -49,7 +50,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -151,7 +151,7 @@ final class Tier3Scenarios {
      * @param lines receives the lines of the report
      * @throws ModException if the mod records no replays or the file cannot be written
      */
-    void runReplay(@NotNull ModRun run, @NotNull SmogfrontGames games, @NotNull MapReference map, long seed, @Nullable Path file,
+    void runReplay(@NotNull ModRun run, @NotNull SmogfrontGames games, @NotNull MapReference map, long seed, @Nullable LocalFile file,
                    @NotNull List<@NotNull String> lines) throws ModException {
         List<PlayerSlot> players = List.of(new PlayerSlot(SmogfrontGames.PERSON_SLOT, ControllerKind.COMPUTER, Team.NONE,
                                                           SmogfrontGames.PERSON_SLOT, this.content.getSeren()),
@@ -216,7 +216,7 @@ final class Tier3Scenarios {
 
         if (file != null && recording != null) {
             try {
-                TaskOutputUtils.writeFile(file, recording.write());
+                file.write(recording.write());
             } catch (IOException exception) {
                 throw ModException.create(exception, "The replay cannot be written: {0}", exception.getMessage());
             }
@@ -346,8 +346,8 @@ final class Tier3Scenarios {
         int runtX = runts.getFirst().getPositionX();
         int runtY = runts.getFirst().getPositionY();
 
-        field.order(aerostat, this.content.getOrders().getMove(), OrderTarget.ofPoint(toX, OPEN_Y));
-        field.order(bulwark, this.content.getOrders().getMove(), OrderTarget.ofPoint(toX, OPEN_Y + 2 * CELL));
+        field.order(aerostat, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(toX, OPEN_Y));
+        field.order(bulwark, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(toX, OPEN_Y + 2 * CELL));
 
         int[] arrived = {-1, -1};
         int[] deviation = {0, 0};
@@ -693,7 +693,7 @@ final class Tier3Scenarios {
         lines.add("condensate in 30 s while the Rigger drives away " +
                   (economy.getAmount(field.getFaber(), this.content.getCondensate()) - condensate));
 
-        field.order(rigger, this.content.getOrders().getMove(), OrderTarget.ofPoint(OPEN_X, OPEN_Y));
+        field.order(rigger, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(OPEN_X, OPEN_Y));
         field.run(MINUTE);
 
         lines.add("after 90 s the Rigger holds the Stack " + (devices.findHolder(stack) == rigger));
@@ -843,7 +843,7 @@ final class Tier3Scenarios {
         abilities.setCooldown(rigger, overcharge, MINUTE);
         status.apply(rigger, SmogfrontStatuses.SLOW, PASSENGER_SLOW, MINUTE, null);
         devices.seize(rigger, stack, MINUTE);
-        field.order(runt, this.content.getOrders().getMove(), OrderTarget.ofPoint(OPEN_X + 20 * CELL, OPEN_Y - 10 * CELL));
+        field.order(runt, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(OPEN_X + 20 * CELL, OPEN_Y - 10 * CELL));
         field.run(2);
 
         boolean loaded = cargo.load(rigger, skyhook) && cargo.load(runt, skyhook);
@@ -854,7 +854,7 @@ final class Tier3Scenarios {
                   MinuteEnergySystem.getPoints(energy, rigger) + ", cooldown " + abilities.getCooldown(rigger, overcharge) + ", slow for " +
                   status.getRemainingTime(rigger, SmogfrontStatuses.SLOW) + " ticks, holds a Stack " +
                   (devices.findHolder(stack) == rigger) + "; Runt order " + this.describeOrder(orders, runt) + "; move order for the Runt " +
-                  field.order(runt, this.content.getOrders().getMove(), OrderTarget.ofPoint(OPEN_X, OPEN_Y)));
+                  field.order(runt, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(OPEN_X, OPEN_Y)));
 
         int count = cargo.unloadAll(skyhook, OPEN_X, OPEN_Y - 12 * CELL);
         int runtX = runt.getPositionX();
@@ -886,7 +886,7 @@ final class Tier3Scenarios {
         OrderSystem orders = game.getSystem(OrderSystem.KEY);
 
         Player faber = field.getFaber();
-        OrderType move = this.content.getOrders().getMove();
+        OrderType move = this.content.getOrders().getType(StandardOrder.MOVE);
         int fromY = OPEN_Y + 16 * CELL;
         int toX = OPEN_X + 24 * CELL;
 
@@ -960,8 +960,8 @@ final class Tier3Scenarios {
         int middleX = OPEN_X + 5 * CELL;
         boolean smog = field.getGame().getSystem(SmogSystem.KEY).isSmog(middleX, y);
 
-        field.orderAll(seren, this.content.getOrders().getAttackMove(), OrderTarget.ofPoint(middleX, y));
-        field.orderAll(faber, this.content.getOrders().getAttackMove(), OrderTarget.ofPoint(middleX, y));
+        field.orderAll(seren, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(middleX, y));
+        field.orderAll(faber, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(middleX, y));
 
         int ticks = 0;
 
@@ -991,7 +991,7 @@ final class Tier3Scenarios {
         boolean smog = field.getGame().getSystem(SmogSystem.KEY).isSmog(target.getPositionX(), target.getPositionY());
 
         int before = combat.getHitPoints(target) / FixedPointUtils.ONE;
-        ActionVerdict verdict = field.order(attacker, this.content.getOrders().getAttack(), OrderTarget.ofUnit(target));
+        ActionVerdict verdict = field.order(attacker, this.content.getOrders().getType(StandardOrder.ATTACK), OrderTarget.ofUnit(target));
 
         field.run(5 * SECOND);
 
@@ -1077,12 +1077,12 @@ final class Tier3Scenarios {
         int x = unit.getPositionX();
         int y = unit.getPositionY();
 
-        field.order(unit, this.content.getOrders().getMove(), OrderTarget.ofPoint(x + 30 * CELL, y));
+        field.order(unit, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(x + 30 * CELL, y));
         field.run(MEASURE_TICKS);
 
         int distance = field.getDistance(unit, x, y);
 
-        field.order(unit, this.content.getOrders().getStop(), OrderTarget.NONE);
+        field.order(unit, this.content.getOrders().getType(StandardOrder.STOP), OrderTarget.NONE);
         field.runUntilRest(List.of(unit), REST_TICKS, SECOND);
 
         return distance;
@@ -1211,8 +1211,8 @@ final class Tier3Scenarios {
     }
 
     private @NotNull GameRecording createRecording(@NotNull ModRun run, @NotNull Game game) throws ModException {
-        GameFileFormat<?> format = run.findRecordingFormat();
-        GameRecording recording = format == null ? null : format.createRecording(RecordingStart.of(game), CHECKPOINT_INTERVAL);
+        GameFileFormat<?> format = run.getReplays().findWritingFormat();
+        GameRecording recording = format == null ? null : format.createRecording(GameFileStart.of(game), CHECKPOINT_INTERVAL);
 
         if (recording == null) {
             throw ModException.create("The mod records no replays.");

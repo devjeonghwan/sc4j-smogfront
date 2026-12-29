@@ -7,6 +7,7 @@ import org.fogofwarlabs.sc4j.engine.content.type.UnitType;
 import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.production.TransformationSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerPart;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerWorld;
 import org.fogofwarlabs.sc4j.smogfront.computer.kit.Blueprint;
@@ -124,7 +125,7 @@ public final class SupplyPart implements ComputerPart {
     private int countStranded(@NotNull ComputerWorld world, @NotNull Blueprint blueprint) {
         OrderSystem orders = world.getGame().getSystem(OrderSystem.KEY);
         TransformationSystem transformations = world.getGame().getSystem(TransformationSystem.KEY);
-        OrderType idle = world.getContent().getOrders().getIdle();
+        OrderType idle = world.getContent().getOrders().getType(StandardOrder.IDLE);
         int count = 0;
 
         for (int index = 0; blueprint.isVehicle() && index < world.getVehicles().size(); index++) {

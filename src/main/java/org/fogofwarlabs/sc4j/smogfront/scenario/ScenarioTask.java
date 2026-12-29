@@ -24,11 +24,12 @@ import org.fogofwarlabs.sc4j.engine.mod.HeadlessTask;
 import org.fogofwarlabs.sc4j.engine.mod.LaunchRequest;
 import org.fogofwarlabs.sc4j.engine.mod.ModException;
 import org.fogofwarlabs.sc4j.engine.mod.ModRun;
-import org.fogofwarlabs.sc4j.engine.mod.task.TaskArguments;
+import org.fogofwarlabs.sc4j.engine.mod.ProgramOptions;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.order.OrderTarget;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ProductionSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.fogofwarlabs.sc4j.engine.spatial.UnitBounds;
 import org.fogofwarlabs.sc4j.engine.spatial.UnitFilter;
@@ -297,7 +298,7 @@ public final class ScenarioTask implements HeadlessTask {
      */
     @Override
     public void run(@NotNull ModRun run, @NotNull LaunchRequest request) throws ModException {
-        TaskArguments arguments = TaskArguments.parse(NAME, run.getContext().getArguments(), Set.of(NAME_OPTION, SEED_OPTION, RECORD_OPTION),
+        ProgramOptions arguments = run.getContext().getArguments().parseOptions(NAME, Set.of(NAME_OPTION, SEED_OPTION, RECORD_OPTION),
                                                       Set.of());
         String name = arguments.find(NAME_OPTION);
         long seed = arguments.readLong(SEED_OPTION, 1L);
@@ -318,35 +319,35 @@ public final class ScenarioTask implements HeadlessTask {
             List<String> lines = new ArrayList<>();
 
             if (scenario.equals(Tier3Scenarios.REPLAY)) {
-                this.tier3.runReplay(run, games, map, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.tier3.runReplay(run, games, map, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (scenario.equals(TeamScenarios.GAME)) {
-                this.teams.runGame(run, games, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.teams.runGame(run, games, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (TeamScenarios.NAMES.contains(scenario)) {
                 this.teams.run(scenario, games, seed, lines);
             } else if (scenario.equals(TriggerScenarios.REPLAY)) {
-                this.triggers.runReplay(run, games, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.triggers.runReplay(run, games, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (TriggerScenarios.NAMES.contains(scenario)) {
                 this.triggers.run(scenario, games, seed, lines);
             } else if (scenario.equals(RunnerScenarios.REPLAY)) {
-                this.runners.runReplay(run, games, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.runners.runReplay(run, games, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (RunnerScenarios.NAMES.contains(scenario)) {
                 this.runners.run(scenario, games, seed, lines);
             } else if (scenario.equals(EscortScenarios.REPLAY)) {
-                this.escorts.runReplay(run, games, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.escorts.runReplay(run, games, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (EscortScenarios.NAMES.contains(scenario)) {
                 this.escorts.run(scenario, games, seed, lines);
             } else if (scenario.equals(BaronScenarios.REPLAY)) {
-                this.barons.runReplay(run, games, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.barons.runReplay(run, games, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (BaronScenarios.NAMES.contains(scenario)) {
                 this.barons.run(scenario, games, seed, lines);
             } else if (scenario.equals(HuntScenarios.REPLAY)) {
-                this.hunts.runReplay(run, games, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.hunts.runReplay(run, games, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (HuntScenarios.NAMES.contains(scenario)) {
                 this.hunts.run(scenario, games, seed, lines);
             } else if (scenario.equals(CampaignScenarios.REPLAY)) {
-                this.campaigns.runReplay(run, games, seed, arguments.findPath(RECORD_OPTION), lines);
+                this.campaigns.runReplay(run, games, seed, arguments.findSaveFile(RECORD_OPTION), lines);
             } else if (CampaignScenarios.NAMES.contains(scenario)) {
-                this.campaigns.run(scenario, games, seed, lines);
+                this.campaigns.run(scenario, run.getContext().getFiles(), games, seed, lines);
             } else if (MissionScenarios.NAMES.contains(scenario)) {
                 this.missions.run(scenario, games, seed, lines);
             } else if (EditorScenarios.NAMES.contains(scenario)) {
@@ -432,13 +433,13 @@ public final class ScenarioTask implements HeadlessTask {
         List<Unit> units = field.spawnBlock(field.getSeren(), "warden", 24, 6, 1000, 1050, 40);
 
         field.run(SETTLE_TICKS);
-        field.orderAll(units, orders.getMove(), OrderTarget.ofPoint(GROUP_TARGET_X, GROUP_TARGET_Y));
+        field.orderAll(units, orders.getType(StandardOrder.MOVE), OrderTarget.ofPoint(GROUP_TARGET_X, GROUP_TARGET_Y));
 
         int restTick = field.runUntilRest(units, REST_TICKS, 1200);
 
         lines.add("24 wardens to 1400,1150: at rest after " + restTick + " ticks, overlapping pairs " + field.countOverlaps(units, 0) +
                   ", pairs overlapping more than 2 " + field.countOverlaps(units, 2) + ", farthest " +
-                  field.findLargestDistance(units, GROUP_TARGET_X, GROUP_TARGET_Y) + ", idle " + field.countOrder(units, orders.getGuard()));
+                  field.findLargestDistance(units, GROUP_TARGET_X, GROUP_TARGET_Y) + ", idle " + field.countOrder(units, orders.getType(StandardOrder.GUARD)));
     }
 
     /**
@@ -452,8 +453,8 @@ public final class ScenarioTask implements HeadlessTask {
 
         all.addAll(east);
         field.run(SETTLE_TICKS);
-        field.orderAll(west, orders.getMove(), OrderTarget.ofPoint(CROSS_EAST_X, CROSS_Y));
-        field.orderAll(east, orders.getMove(), OrderTarget.ofPoint(CROSS_WEST_X, CROSS_Y));
+        field.orderAll(west, orders.getType(StandardOrder.MOVE), OrderTarget.ofPoint(CROSS_EAST_X, CROSS_Y));
+        field.orderAll(east, orders.getType(StandardOrder.MOVE), OrderTarget.ofPoint(CROSS_WEST_X, CROSS_Y));
 
         int restTick = field.runUntilRest(all, REST_TICKS, 1600);
 
@@ -474,7 +475,7 @@ public final class ScenarioTask implements HeadlessTask {
         List<Unit> units = field.spawnBlock(field.getSeren(), "warden", 12, 3, 1000, 1100, 40);
 
         field.run(SETTLE_TICKS);
-        field.orderAll(units, orders.getMove(), OrderTarget.ofPoint(GROUP_TARGET_X, GROUP_TARGET_Y));
+        field.orderAll(units, orders.getType(StandardOrder.MOVE), OrderTarget.ofPoint(GROUP_TARGET_X, GROUP_TARGET_Y));
 
         int restTick = field.runUntilRest(units, REST_TICKS, 2400);
 
@@ -496,8 +497,8 @@ public final class ScenarioTask implements HeadlessTask {
         Unit crawler = field.spawn(field.getFaber(), "crawler-packed", 1000, 800);
 
         field.run(20);
-        field.order(warden, orders.getMove(), OrderTarget.ofPoint(DETOUR_WARDEN_X, DETOUR_WARDEN_Y));
-        field.order(crawler, orders.getMove(), OrderTarget.ofPoint(DETOUR_CRAWLER_X, DETOUR_CRAWLER_Y));
+        field.order(warden, orders.getType(StandardOrder.MOVE), OrderTarget.ofPoint(DETOUR_WARDEN_X, DETOUR_WARDEN_Y));
+        field.order(crawler, orders.getType(StandardOrder.MOVE), OrderTarget.ofPoint(DETOUR_CRAWLER_X, DETOUR_CRAWLER_Y));
 
         int restTick = field.runUntilRest(List.of(warden, crawler), VEHICLE_REST_TICKS, 6000);
 
@@ -514,7 +515,7 @@ public final class ScenarioTask implements HeadlessTask {
         Unit crawler = field.spawn(field.getFaber(), "crawler-packed", 2400, 2400);
 
         field.run(20);
-        lines.add("order " + field.order(crawler, this.content.getOrders().getMove(), OrderTarget.ofPoint(700, 700)));
+        lines.add("order " + field.order(crawler, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(700, 700)));
 
         int restTick = field.runUntilRest(List.of(crawler), VEHICLE_REST_TICKS, 12000);
 
@@ -539,16 +540,16 @@ public final class ScenarioTask implements HeadlessTask {
         field.run(1);
 
         int startAlloy = economy.getAmount(field.getSeren(), this.content.getAlloy());
-        int autonomous = field.countOrder(workers, orders.getGather()) + field.countOrder(workers, orders.getReturnResources());
+        int autonomous = field.countOrder(workers, orders.getType(StandardOrder.GATHER)) + field.countOrder(workers, orders.getType(StandardOrder.RETURN_RESOURCES));
 
         if (husk != null && autonomous < workers.size()) {
-            field.orderAll(workers, orders.getGather(), OrderTarget.ofUnit(husk));
+            field.orderAll(workers, orders.getType(StandardOrder.GATHER), OrderTarget.ofUnit(husk));
         }
 
         for (int minute = 1; minute <= 3; minute++) {
             for (int tick = 0; tick < TICKS_PER_MINUTE; tick++) {
                 field.run(1);
-                idleSamples += field.countOrder(workers, orders.getIdle());
+                idleSamples += field.countOrder(workers, orders.getType(StandardOrder.IDLE));
             }
 
             lines.add("minute " + minute + ": alloy " + (economy.getAmount(field.getSeren(), this.content.getAlloy()) - startAlloy));
@@ -571,9 +572,9 @@ public final class ScenarioTask implements HeadlessTask {
                                      field.spawn(field.getFaber(), "picket-packed", 1500, 1010));
 
         field.run(20);
-        field.orderAll(units, orders.getAttackMove(), OrderTarget.ofPoint(ATTACK_TARGET_X, ATTACK_TARGET_Y));
+        field.orderAll(units, orders.getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(ATTACK_TARGET_X, ATTACK_TARGET_Y));
 
-        int doneTick = field.runUntilDone(units, orders.getAttackMove(), 6000);
+        int doneTick = field.runUntilDone(units, orders.getType(StandardOrder.ATTACK_MOVE), 6000);
         int attacked = 0;
 
         for (Unit enemy : enemies) {
@@ -596,7 +597,7 @@ public final class ScenarioTask implements HeadlessTask {
         Unit enemy = field.spawn(field.getFaber(), "picket-packed", 1200, 1050);
 
         field.run(20);
-        field.order(unit, this.content.getOrders().getMove(), OrderTarget.ofPoint(PASS_TARGET_X, PASS_Y));
+        field.order(unit, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(PASS_TARGET_X, PASS_Y));
 
         int stoppedTicks = 0;
         int ticks = 0;
@@ -640,7 +641,7 @@ public final class ScenarioTask implements HeadlessTask {
 
         for (int tick = 0; tick < 600; tick++) {
             field.run(1);
-            idleSamples += field.countOrder(workers, orders.getIdle());
+            idleSamples += field.countOrder(workers, orders.getType(StandardOrder.IDLE));
         }
 
         for (Unit worker : workers) {
@@ -651,7 +652,7 @@ public final class ScenarioTask implements HeadlessTask {
 
         lines.add("husk at " + husk.getPositionX() + "," + husk.getPositionY() + " emptied: in the game " + husk.isInGame() + ", workers " +
                   workers.size() + ", gathering or returning " +
-                  (field.countOrder(workers, orders.getGather()) + field.countOrder(workers, orders.getReturnResources())) +
+                  (field.countOrder(workers, orders.getType(StandardOrder.GATHER)) + field.countOrder(workers, orders.getType(StandardOrder.RETURN_RESOURCES))) +
                   ", still on the empty husk " + onEmpty + ", idle worker ticks " + idleSamples);
     }
 
@@ -669,7 +670,7 @@ public final class ScenarioTask implements HeadlessTask {
             before.append(' ').append(worker.getPositionX()).append(',').append(worker.getPositionY());
         }
 
-        field.orderAll(workers, this.content.getOrders().getMove(), OrderTarget.ofPoint(WORKER_TARGET_X, WORKER_TARGET_Y));
+        field.orderAll(workers, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(WORKER_TARGET_X, WORKER_TARGET_Y));
 
         int restTick = field.runUntilRest(workers, REST_TICKS, 1200);
         StringBuilder after = new StringBuilder();
@@ -720,7 +721,7 @@ public final class ScenarioTask implements HeadlessTask {
             workers.add(worker);
 
             if (gathering) {
-                field.order(worker, orders.getGather(), OrderTarget.ofUnit(target));
+                field.order(worker, orders.getType(StandardOrder.GATHER), OrderTarget.ofUnit(target));
             } else {
                 boolean carrying = false;
 
@@ -730,7 +731,7 @@ public final class ScenarioTask implements HeadlessTask {
                     carrying = harvest.gather(worker, husk);
                 }
 
-                orderSystem.assignOrder(worker, orders.getReturnResources(), OrderTarget.NONE);
+                orderSystem.assignOrder(worker, orders.getType(StandardOrder.RETURN_RESOURCES), OrderTarget.NONE);
             }
         }
 
@@ -875,7 +876,7 @@ public final class ScenarioTask implements HeadlessTask {
         field.run(100);
         lines.add("habitat placed at " + habitat.getPositionX() + "," + habitat.getPositionY() + " in tick " + placedTick +
                   ": wardens overlapping it 100 ticks later " + field.countOverlapping(wardens, habitat) + ", overlapping pairs of wardens " +
-                  field.countOverlaps(wardens, 0) + ", wardens idle " + field.countOrder(wardens, orders.getGuard()));
+                  field.countOverlaps(wardens, 0) + ", wardens idle " + field.countOrder(wardens, orders.getType(StandardOrder.GUARD)));
 
         int doneTick = 0;
 
@@ -904,7 +905,7 @@ public final class ScenarioTask implements HeadlessTask {
         Unit crawler = field.findUnits(field.getFaber(), "crawler").get(0);
 
         field.run(20);
-        field.orderAll(wardens, this.content.getOrders().getAttackMove(), OrderTarget.ofPoint(crawler.getPositionX(), crawler.getPositionY()));
+        field.orderAll(wardens, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(crawler.getPositionX(), crawler.getPositionY()));
 
         for (int step = 1; step <= 14; step++) {
             field.run(250);
@@ -936,7 +937,7 @@ public final class ScenarioTask implements HeadlessTask {
         List<Unit> runts = field.spawnBlock(field.getFaber(), "runt", 4, 2, 820, 1130, 40);
         boolean[] gone = new boolean[runts.size()];
 
-        field.orderAll(wardens, this.content.getOrders().getAttackMove(), OrderTarget.ofPoint(1500, 1150));
+        field.orderAll(wardens, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(1500, 1150));
 
         for (int step = 1; step <= 12; step++) {
             if (step == 8) {
@@ -1032,7 +1033,7 @@ public final class ScenarioTask implements HeadlessTask {
         field.run(40);
         lines.add("enemy inside the acquisition range: enemy hit points " + combat.getHitPoints(enemy) + "/" + combat.getMaximumHitPoints(enemy) +
                   ", warden " + field.getDistance(warden, POST_X, POST_Y) + " from its post");
-        field.order(enemy, orders.getMove(), OrderTarget.ofPoint(2300, 1150));
+        field.order(enemy, orders.getType(StandardOrder.MOVE), OrderTarget.ofPoint(2300, 1150));
 
         int farthest = 0;
 
@@ -1191,7 +1192,7 @@ public final class ScenarioTask implements HeadlessTask {
 
         Unit follower = field.runUntilNew(field.getSeren(), "tender", TRAIN_LIMIT);
 
-        field.order(warden, this.content.getOrders().getMove(), OrderTarget.ofPoint(1100, 900));
+        field.order(warden, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(1100, 900));
         field.run(400);
 
         OrderType followerOrder = follower != null ? orderSystem.getOrderType(follower) : null;

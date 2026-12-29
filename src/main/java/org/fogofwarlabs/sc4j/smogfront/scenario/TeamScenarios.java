@@ -1,5 +1,6 @@
 package org.fogofwarlabs.sc4j.smogfront.scenario;
 
+import org.fogofwarlabs.sc4j.base.file.LocalFile;
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
 import org.fogofwarlabs.sc4j.engine.content.definition.UnitProperties;
 import org.fogofwarlabs.sc4j.engine.content.type.Faction;
@@ -7,15 +8,14 @@ import org.fogofwarlabs.sc4j.engine.content.type.UnitTag;
 import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.entity.pool.EntityPool;
 import org.fogofwarlabs.sc4j.engine.file.GameFileFormat;
+import org.fogofwarlabs.sc4j.engine.file.GameFileStart;
 import org.fogofwarlabs.sc4j.engine.file.GameRecording;
-import org.fogofwarlabs.sc4j.engine.file.RecordingStart;
 import org.fogofwarlabs.sc4j.engine.game.*;
 import org.fogofwarlabs.sc4j.engine.map.MapCatalog;
 import org.fogofwarlabs.sc4j.engine.map.MapModel;
 import org.fogofwarlabs.sc4j.engine.map.StartLocation;
 import org.fogofwarlabs.sc4j.engine.mod.ModException;
 import org.fogofwarlabs.sc4j.engine.mod.ModRun;
-import org.fogofwarlabs.sc4j.engine.mod.task.TaskOutputUtils;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.simulation.Simulation;
 import org.fogofwarlabs.sc4j.engine.visibility.VisibilitySystem;
@@ -29,7 +29,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -232,7 +231,7 @@ final class TeamScenarios {
      * @param lines receives the lines of the report
      * @throws ModException if the mod records no replays or the file cannot be written
      */
-    void runGame(@NotNull ModRun run, @NotNull SmogfrontGames games, long seed, @Nullable Path file, @NotNull List<@NotNull String> lines) throws ModException {
+    void runGame(@NotNull ModRun run, @NotNull SmogfrontGames games, long seed, @Nullable LocalFile file, @NotNull List<@NotNull String> lines) throws ModException {
         Game game = games.createGame(this.createSetup(games, ControllerKind.COMPUTER, seed));
         Simulation simulation = new Simulation(game);
         GameRecording recording = file == null ? null : this.createRecording(run, game);
@@ -259,7 +258,7 @@ final class TeamScenarios {
 
         if (file != null && recording != null) {
             try {
-                TaskOutputUtils.writeFile(file, recording.write());
+                file.write(recording.write());
             } catch (IOException exception) {
                 throw ModException.create(exception, "The replay cannot be written: {0}", exception.getMessage());
             }
@@ -337,8 +336,8 @@ final class TeamScenarios {
     }
 
     private @NotNull GameRecording createRecording(@NotNull ModRun run, @NotNull Game game) throws ModException {
-        GameFileFormat<?> format = run.findRecordingFormat();
-        GameRecording recording = format == null ? null : format.createRecording(RecordingStart.of(game), CHECKPOINT_INTERVAL);
+        GameFileFormat<?> format = run.getReplays().findWritingFormat();
+        GameRecording recording = format == null ? null : format.createRecording(GameFileStart.of(game), CHECKPOINT_INTERVAL);
 
         if (recording == null) {
             throw ModException.create("The mod records no replays.");

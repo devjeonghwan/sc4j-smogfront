@@ -22,6 +22,7 @@ import org.fogofwarlabs.sc4j.engine.event.PresentationEventBus;
 import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.resource.ResourceKey;
 import org.fogofwarlabs.sc4j.engine.resource.ResourceProvider;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.terrain.TerrainLayerKey;
 import org.fogofwarlabs.sc4j.smogfront.caligo.CloudSystem;
 import org.fogofwarlabs.sc4j.smogfront.client.hud.OrderMarkerLayer;
@@ -121,7 +122,7 @@ public final class GameLayers implements AutoCloseable {
             this.units.setAirUnderlay(this.effects::drawUnderAir);
 
             this.snap    = new SiteSnap(game, view);
-            this.sites   = new SiteQueue(game, view, this.units, content.getOrders().getBuild());
+            this.sites   = new SiteQueue(game, view, this.units, content.getOrders().getType(StandardOrder.BUILD));
             this.markers = new OrderMarkerLayer(canvas, view, game, content.getOrders(), game.getContent().getTable(UnitType.KIND));
         } catch (IOException | RuntimeException exception) {
             this.close();

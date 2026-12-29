@@ -15,6 +15,7 @@ import org.fogofwarlabs.sc4j.engine.order.OrderTarget;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ConstructionSystem;
 import org.fogofwarlabs.sc4j.engine.production.PlacementRules;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.spatial.UnitBounds;
 import org.fogofwarlabs.sc4j.engine.spatial.UnitFilter;
 import org.fogofwarlabs.sc4j.smogfront.content.SmogfrontContent;
@@ -262,7 +263,7 @@ final class SpacingScenarios {
         workers.addAll(field.spawnBlock(player, workerName, extra, SPAWN_ROW, spawnX, spawnY, SPAWN_GAP));
 
         for (int index = 0; index < workers.size(); index++) {
-            field.order(workers.get(index), this.content.getOrders().getGather(), OrderTarget.ofUnit(husks.get(index % husks.size())));
+            field.order(workers.get(index), this.content.getOrders().getType(StandardOrder.GATHER), OrderTarget.ofUnit(husks.get(index % husks.size())));
         }
 
         return husks;

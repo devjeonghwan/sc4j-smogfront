@@ -16,6 +16,7 @@ import org.fogofwarlabs.sc4j.engine.entity.UnitLifecycleState;
 import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.rules.StandardCommands;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.fogofwarlabs.sc4j.engine.visibility.SightingMemory;
 import org.fogofwarlabs.sc4j.smogfront.ability.SmogfrontAbilitySystem;
@@ -250,18 +251,18 @@ public final class SlotCardSource implements CommandCardSource {
         this.unitTypes = game.getContent().getTable(UnitType.KIND);
         this.offers    = game.getPlayerActions();
 
-        this.orders       = List.of(standard.getMove(), standard.getStop(), standard.getAttack(), standard.getPatrol(), standard.getHoldPosition(),
-                                    standard.getGather());
+        this.orders       = List.of(standard.getType(StandardOrder.MOVE), standard.getType(StandardOrder.STOP), standard.getType(StandardOrder.ATTACK), standard.getType(StandardOrder.PATROL), standard.getType(StandardOrder.HOLD_POSITION),
+                                    standard.getType(StandardOrder.GATHER));
         this.orderActions = List.of(
-                new OrderAction(game, commands.getOrderCommand(), standard.getMove(), null, true),
-                new OrderAction(game, commands.getOrderCommand(), standard.getStop(), null, false),
-                new OrderAction(game, commands.getOrderCommand(), standard.getAttack(), standard.getAttackMove(), true),
-                new OrderAction(game, commands.getOrderCommand(), standard.getPatrol(), null, true),
-                new OrderAction(game, commands.getOrderCommand(), standard.getHoldPosition(), null, false),
-                new OrderAction(game, commands.getOrderCommand(), standard.getGather(), null, true)
+                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.MOVE), null, true),
+                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.STOP), null, false),
+                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.ATTACK), standard.getType(StandardOrder.ATTACK_MOVE), true),
+                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.PATROL), null, true),
+                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.HOLD_POSITION), null, false),
+                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.GATHER), null, true)
         );
-        this.gather       = standard.getGather();
-        this.build        = standard.getBuild();
+        this.gather       = standard.getType(StandardOrder.GATHER);
+        this.build        = standard.getType(StandardOrder.BUILD);
 
         this.modeActions    = new ArrayList<>();
         this.shutdown       = new ShutdownAction(game, commands.getOrderCommand(), remembered, notices);
@@ -304,7 +305,7 @@ public final class SlotCardSource implements CommandCardSource {
             }
         }
 
-        for (OrderType order : List.of(this.content.getOrders().getLoad(), this.content.getOrders().getUnload(), this.content.getLiftOrder())) {
+        for (OrderType order : List.of(this.content.getOrders().getType(StandardOrder.LOAD), this.content.getOrders().getType(StandardOrder.UNLOAD), this.content.getLiftOrder())) {
             this.cargoActions.add(new CargoAction(game, commands.getOrderCommand(), order, this.notices));
         }
     }
@@ -711,7 +712,7 @@ public final class SlotCardSource implements CommandCardSource {
         StandardCommands commands = this.content.getCommands();
         ConstructAction construct = new ConstructAction(this.game, commands.getConstructCommand(), built);
 
-        return new QueuedConstructAction(construct, this.sites, this.game, commands.getOrderCommand(), this.content.getOrders().getBuild(),
+        return new QueuedConstructAction(construct, this.sites, this.game, commands.getOrderCommand(), this.content.getOrders().getType(StandardOrder.BUILD),
                                          this.notices);
     }
 

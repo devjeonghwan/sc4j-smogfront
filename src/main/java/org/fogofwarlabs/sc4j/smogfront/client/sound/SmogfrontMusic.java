@@ -179,6 +179,7 @@ public final class SmogfrontMusic implements AutoCloseable {
     private boolean looping;
     private boolean started;
     private @Nullable CompletableFuture<SoundClip> loading;
+    private @Nullable SoundClip loaded;
     private long fadeTime;
 
     /**
@@ -406,6 +407,7 @@ public final class SmogfrontMusic implements AutoCloseable {
         this.looping = this.targetLooping;
         this.started = false;
         this.loading = null;
+        this.loaded  = null;
 
         if (wanted == null) {
             this.decks[this.deckIndex].fadeOut();
@@ -418,7 +420,29 @@ public final class SmogfrontMusic implements AutoCloseable {
         PackAssets files = this.pack;
         SoundCodecs codecs = this.client.getPlatform().getSoundCodecs();
 
-        this.loading = this.client.getWork().getBackground().submit(TASK, () -> decode(files, codecs, wanted));
+        CompletableFuture<SoundClip> requested = this.client.getWork().getBackground().submit(TASK, () -> decode(files, codecs, wanted));
+
+        this.loading = requested;
+
+        requested.whenCompleteAsync((clip, failure) -> this.takeLoaded(requested, clip, failure), this.client.getFrameLane());
+    }
+
+    /**
+     * Takes the read track on the frame thread; the answer of an abandoned read is dropped.
+     */
+    private void takeLoaded(@NotNull CompletableFuture<SoundClip> requested, @Nullable SoundClip clip, @Nullable Throwable failure) {
+        ResourceKey wanted = this.track;
+
+        if (this.loading != requested || wanted == null) {
+            return;
+        }
+
+        this.loading = null;
+        this.loaded  = clip;
+
+        if (failure != null) {
+            this.drop(this.fadeTime, wanted, failure instanceof CompletionException && failure.getCause() != null ? failure.getCause() : failure);
+        }
     }
 
     /**
@@ -428,20 +452,20 @@ public final class SmogfrontMusic implements AutoCloseable {
      * @param now the client time in milliseconds
      */
     private void startLoaded(long now) {
-        CompletableFuture<SoundClip> loaded = this.loading;
+        SoundClip loaded = this.loaded;
         ResourceKey loadedTrack = this.track;
         int enteringIndex = (this.deckIndex + 1) % DECK_COUNT;
         MusicPlayer leaving = this.decks[this.deckIndex];
         MusicPlayer entering = this.decks[enteringIndex];
 
-        if (loaded == null || loadedTrack == null || !loaded.isDone() || entering.isFadingOut()) {
+        if (loaded == null || loadedTrack == null || entering.isFadingOut()) {
             return;
         }
 
-        this.loading = null;
+        this.loaded = null;
 
         try {
-            AudioBuffer buffer = this.client.getAudio().createBuffer(loaded.join());
+            AudioBuffer buffer = this.client.getAudio().createBuffer(loaded);
 
             if (leaving.isPlaying()) {
                 entering.startFadeIn();
@@ -449,7 +473,7 @@ public final class SmogfrontMusic implements AutoCloseable {
 
             entering.play(buffer, this.looping);
         } catch (RuntimeException exception) {
-            this.drop(now, loadedTrack, exception instanceof CompletionException && exception.getCause() != null ? exception.getCause() : exception);
+            this.drop(now, loadedTrack, exception);
 
             return;
         }

@@ -22,6 +22,7 @@ import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ConstructionSystem;
 import org.fogofwarlabs.sc4j.engine.production.ProductionSystem;
 import org.fogofwarlabs.sc4j.engine.production.QueueEntry;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.smogfront.computer.army.ArmyStatus;
 import org.fogofwarlabs.sc4j.smogfront.computer.kit.Blueprint;
 import org.fogofwarlabs.sc4j.smogfront.computer.kit.FactionKit;
@@ -643,7 +644,7 @@ public final class ComputerWorld {
      * @return {@code true} if the worker is on its way to a site or builds there, {@code false} otherwise
      */
     public boolean isBuilding(@NotNull Unit worker) {
-        return this.game.getSystem(OrderSystem.KEY).getOrderType(worker) == this.content.getOrders().getBuild();
+        return this.game.getSystem(OrderSystem.KEY).getOrderType(worker) == this.content.getOrders().getType(StandardOrder.BUILD);
     }
 
     /**
@@ -846,7 +847,7 @@ public final class ComputerWorld {
      */
     private boolean isExitTaken(@NotNull Unit structure) {
         OrderSystem orders = this.game.getSystem(OrderSystem.KEY);
-        OrderType idle = this.content.getOrders().getIdle();
+        OrderType idle = this.content.getOrders().getType(StandardOrder.IDLE);
 
         for (int index = 0; index < this.vehicles.size(); index++) {
             Unit vehicle = this.vehicles.get(index);

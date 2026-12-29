@@ -21,6 +21,7 @@ import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ConstructionSystem;
 import org.fogofwarlabs.sc4j.engine.production.PlacementRules;
 import org.fogofwarlabs.sc4j.engine.production.ProductionSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.simulation.TickInputs;
 import org.fogofwarlabs.sc4j.smogfront.ability.MinuteEnergySystem;
 import org.fogofwarlabs.sc4j.smogfront.ability.SmogfrontAbilitySystem;
@@ -281,7 +282,7 @@ final class Tier3ReplayScript implements TickInputs {
             return;
         }
 
-        OrderType attackMove = this.content.getOrders().getAttackMove();
+        OrderType attackMove = this.content.getOrders().getType(StandardOrder.ATTACK_MOVE);
         OrderTarget serenBase = OrderTarget.ofPoint(dome.getPositionX(), dome.getPositionY());
         OrderTarget faberBase = OrderTarget.ofPoint(crawler.getPositionX(), crawler.getPositionY());
 

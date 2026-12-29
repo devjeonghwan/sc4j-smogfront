@@ -5,6 +5,7 @@ import org.fogofwarlabs.sc4j.engine.content.type.UnitType;
 import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.math.IntegerMathUtils;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerDeed;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerPart;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerWorld;
@@ -137,7 +138,7 @@ public final class RepairPart implements ComputerPart {
     private @Nullable Unit findWorker(@NotNull ComputerWorld world, @NotNull Unit structure) {
         RepairSystem repairs = world.getGame().getSystem(RepairSystem.KEY);
         OrderSystem orders = world.getGame().getSystem(OrderSystem.KEY);
-        OrderType gather = world.getContent().getOrders().getGather();
+        OrderType gather = world.getContent().getOrders().getType(StandardOrder.GATHER);
         Unit nearest = null;
         long nearestDistance = Long.MAX_VALUE;
 

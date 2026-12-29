@@ -25,6 +25,7 @@ import org.fogofwarlabs.sc4j.engine.order.OrderStartedEvent;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.production.ResearchCompletedEvent;
 import org.fogofwarlabs.sc4j.engine.production.UnitProducedEvent;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
 import org.fogofwarlabs.sc4j.smogfront.client.text.GameTexts;
 import org.fogofwarlabs.sc4j.smogfront.content.SmogfrontContent;
@@ -227,7 +228,7 @@ public final class PersonSoundListener implements CommandIssuer.Listener {
     }
 
     private void playPlacement(@NotNull OrderStartedEvent event) {
-        if (event.getUnit().getOwner() == this.person && event.getOrderType() == this.content.getOrders().getBuild()) {
+        if (event.getUnit().getOwner() == this.person && event.getOrderType() == this.content.getOrders().getType(StandardOrder.BUILD)) {
             this.sounds.playInterface(SmogfrontSounds.PLACE_BUILDING);
         }
     }

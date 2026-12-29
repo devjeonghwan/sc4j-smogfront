@@ -6,8 +6,8 @@ import org.fogofwarlabs.sc4j.engine.app.SceneClient;
 import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
 import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
 import org.fogofwarlabs.sc4j.engine.file.GameFileFormat;
+import org.fogofwarlabs.sc4j.engine.file.GameFileStart;
 import org.fogofwarlabs.sc4j.engine.file.GameRecording;
-import org.fogofwarlabs.sc4j.engine.file.RecordingStart;
 import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.game.GameSetup;
 import org.fogofwarlabs.sc4j.engine.net.room.RoomSession;
@@ -20,7 +20,7 @@ import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
 import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
 import org.fogofwarlabs.sc4j.smogfront.client.text.GameTexts;
 import org.fogofwarlabs.sc4j.smogfront.game.SmogfrontGames;
-import org.fogofwarlabs.sc4j.smogfront.replay.ReplayLibrary;
+import org.fogofwarlabs.sc4j.engine.file.AutomaticReplay;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -201,13 +201,13 @@ public final class LocalRun implements GameRun {
         SimulationPacer startedPacer = new SimulationPacer(created.getClock().getTickRate());
         GameSession started = SessionFactory.createLocal(client.getWork(), created, this.shared.getContent().getCommands().getRegistry(),
                                                          localPerson);
-        GameFileFormat<?> format = client.getRun().findRecordingFormat();
+        GameFileFormat<?> format = client.getRun().getReplays().findWritingFormat();
 
         startedPacer.setGameClock(created.getClock());
         holder.open(started, startedPacer);
 
         if (format != null) {
-            RecordingStart start = new RecordingStart.Builder(created).addMember(this.shared.getOptions().getPlayerName(), localPerson).build();
+            GameFileStart start = new GameFileStart.Builder(created).addMember(this.shared.getOptions().getPlayerName(), localPerson).build();
             GameRecording startedRecording = format.createRecording(start, RoomSession.CHECKPOINT_INTERVAL);
 
             started.getSimulation().setRecorder(startedRecording);
@@ -307,18 +307,14 @@ public final class LocalRun implements GameRun {
         this.hashes.logEnd(current);
 
         if (recorded != null) {
-            try {
-                LOGGER.info("REPLAY SAVED: {0}", new ReplayLibrary(this.shared.getClient().getRun()).save(recorded));
-            } catch (IOException exception) {
-                LOGGER.warning("REPLAY NOT SAVED: {0}", exception.getMessage());
-            }
+            new AutomaticReplay(this.shared.getClient().getRun().getReplays(), recorded::write).storeAtEnd();
         }
     }
 
     /**
      * Closes the run: finishes it ({@link #finish}), leaves a game other machines run and closes the game's session if the run owns it.
      * <p>
-     * The session of a skirmish belongs to the holder of the scene's session, which closes it.
+     * The session of a skirmish belongs to the holder of the scene's session, which closes it; the run closes the skirmish's game.
      */
     @Override
     public void close() {
@@ -328,6 +324,10 @@ public final class LocalRun implements GameRun {
 
         if (current != null) {
             current.getSimulation().removeTickListener(this.hashes);
+        }
+
+        if (this.game != null) {
+            this.game.close();
         }
     }
 }

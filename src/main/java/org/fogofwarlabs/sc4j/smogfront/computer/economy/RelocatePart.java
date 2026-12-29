@@ -9,6 +9,7 @@ import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.production.ProductionSystem;
 import org.fogofwarlabs.sc4j.engine.production.ResearchSystem;
 import org.fogofwarlabs.sc4j.engine.production.TransformationSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.state.StateHash;
 import org.fogofwarlabs.sc4j.engine.state.snapshot.StateSnapshotReader;
 import org.fogofwarlabs.sc4j.engine.state.snapshot.StateSnapshotWriter;
@@ -91,7 +92,7 @@ public final class RelocatePart implements ComputerPart {
     public void update(@NotNull ComputerWorld world) {
         OrderSystem orders = world.getGame().getSystem(OrderSystem.KEY);
         TransformationSystem transformations = world.getGame().getSystem(TransformationSystem.KEY);
-        OrderType idle = world.getContent().getOrders().getIdle();
+        OrderType idle = world.getContent().getOrders().getType(StandardOrder.IDLE);
 
         for (int index = 0; index < world.getVehicles().size(); index++) {
             Unit vehicle = world.getVehicles().get(index);

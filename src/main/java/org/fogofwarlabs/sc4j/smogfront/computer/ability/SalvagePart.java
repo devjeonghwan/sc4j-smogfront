@@ -6,6 +6,7 @@ import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.entity.pool.EntityPool;
 import org.fogofwarlabs.sc4j.engine.math.IntegerMathUtils;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.state.StateHash;
 import org.fogofwarlabs.sc4j.engine.state.snapshot.StateSnapshotReader;
 import org.fogofwarlabs.sc4j.engine.state.snapshot.StateSnapshotWriter;
@@ -67,7 +68,7 @@ public final class SalvagePart implements ComputerPart {
         WorkerSystem workers = world.getGame().getSystem(WorkerSystem.KEY);
         OrderSystem orders = world.getGame().getSystem(OrderSystem.KEY);
         HarvestSystem harvest = world.getGame().getSystem(HarvestSystem.KEY);
-        OrderType gather = world.getContent().getOrders().getGather();
+        OrderType gather = world.getContent().getOrders().getType(StandardOrder.GATHER);
 
         if (!world.getLevel().isSkilled() || world.getArmy().isThreatened() || world.getWorkers().size() < WORKER_MINIMUM ||
             world.getTick() < this.nextTick) {

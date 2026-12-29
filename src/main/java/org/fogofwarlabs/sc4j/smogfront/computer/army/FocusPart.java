@@ -7,6 +7,7 @@ import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.math.IntegerMathUtils;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.production.TransformationSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerLevel;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerPart;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerWorld;
@@ -53,7 +54,7 @@ public final class FocusPart implements ComputerPart {
         UnitType type = unit.getType();
 
         if (!world.getLevel().isSkilled() || type == null || target == null || !target.isInGame() ||
-            orders.getOrderType(unit) != world.getContent().getOrders().getAttack()) {
+            orders.getOrderType(unit) != world.getContent().getOrders().getType(StandardOrder.ATTACK)) {
             return false;
         }
 
@@ -78,7 +79,7 @@ public final class FocusPart implements ComputerPart {
     public void update(@NotNull ComputerWorld world) {
         OrderSystem orders = world.getGame().getSystem(OrderSystem.KEY);
         TransformationSystem transformations = world.getGame().getSystem(TransformationSystem.KEY);
-        OrderType attack = world.getContent().getOrders().getAttack();
+        OrderType attack = world.getContent().getOrders().getType(StandardOrder.ATTACK);
 
         if (!world.getLevel().isSkilled() || world.getArmy().getStance() == ArmyStatus.RETREAT || world.getMemory().getVisibleCount() == 0) {
             return;

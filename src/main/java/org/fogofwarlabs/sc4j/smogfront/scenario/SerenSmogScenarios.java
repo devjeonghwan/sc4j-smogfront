@@ -13,6 +13,7 @@ import org.fogofwarlabs.sc4j.engine.lifecycle.RemovalCause;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.order.OrderTarget;
 import org.fogofwarlabs.sc4j.engine.player.Player;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.combat.WeaponMount;
 import org.fogofwarlabs.sc4j.engine.visibility.VisibilitySystem;
 import org.fogofwarlabs.sc4j.smogfront.air.AirProperties;
@@ -377,15 +378,15 @@ final class SerenSmogScenarios {
             UnitType type = unit.getType();
 
             if (type == field.getType("zenith")) {
-                field.order(unit, this.content.getOrders().getMove(), OrderTarget.ofPoint(serenX - SUPPORT_CELLS * CELL, unit.getPositionY()));
+                field.order(unit, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(serenX - SUPPORT_CELLS * CELL, unit.getPositionY()));
                 field.order(unit, field.getOrder("set-up"), OrderTarget.NONE, true);
             } else if (type != field.getType("zenith-set")) {
-                field.order(unit, this.content.getOrders().getAttackMove(), OrderTarget.ofPoint(pushX, unit.getPositionY()));
+                field.order(unit, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(pushX, unit.getPositionY()));
             }
         }
 
         if (place != FightPlace.EDGE) {
-            field.orderAll(this.findMovers(field, enemyUnits), this.content.getOrders().getAttackMove(),
+            field.orderAll(this.findMovers(field, enemyUnits), this.content.getOrders().getType(StandardOrder.ATTACK_MOVE),
                            OrderTarget.ofPoint(serenX + FIGHT_GAP / HALF, serenY));
         }
 

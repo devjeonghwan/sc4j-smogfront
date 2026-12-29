@@ -5,6 +5,7 @@ import org.fogofwarlabs.sc4j.engine.content.type.UnitType;
 import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.math.IntegerMathUtils;
 import org.fogofwarlabs.sc4j.engine.math.MutablePoint;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.engine.rules.StandardOrders;
 import org.fogofwarlabs.sc4j.engine.state.StateHash;
 import org.fogofwarlabs.sc4j.engine.state.snapshot.StateSnapshotReader;
@@ -143,9 +144,9 @@ public final class HarassPart implements ComputerPart {
             if (this.phase == LEAVING && home) {
                 world.getMarks().set(unit, UnitMarks.NONE);
             } else if (this.phase == LEAVING) {
-                this.send(world, unit, orders.getMove(), army.getRallyX(), army.getRallyY());
+                this.send(world, unit, orders.getType(StandardOrder.MOVE), army.getRallyX(), army.getRallyY());
             } else {
-                this.send(world, unit, near ? orders.getAttackMove() : orders.getMove(), this.targetX, this.targetY);
+                this.send(world, unit, near ? orders.getType(StandardOrder.ATTACK_MOVE) : orders.getType(StandardOrder.MOVE), this.targetX, this.targetY);
             }
         }
 

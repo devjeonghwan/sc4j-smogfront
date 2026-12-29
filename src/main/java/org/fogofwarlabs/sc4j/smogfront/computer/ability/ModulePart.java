@@ -7,6 +7,7 @@ import org.fogofwarlabs.sc4j.engine.entity.Unit;
 import org.fogofwarlabs.sc4j.engine.math.IntegerMathUtils;
 import org.fogofwarlabs.sc4j.engine.production.Transformation;
 import org.fogofwarlabs.sc4j.engine.production.TransformationSystem;
+import org.fogofwarlabs.sc4j.engine.rules.StandardOrder;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerDeed;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerPart;
 import org.fogofwarlabs.sc4j.smogfront.computer.ComputerWorld;
@@ -288,8 +289,8 @@ public final class ModulePart implements ComputerPart {
             return false;
         }
 
-        return world.isHeading(unit, world.getContent().getOrders().getMove(), station.getPositionX(), station.getPositionY(), STATION_REACH) ||
-               world.order(unit, world.getContent().getOrders().getMove(), station.getPositionX(), station.getPositionY());
+        return world.isHeading(unit, world.getContent().getOrders().getType(StandardOrder.MOVE), station.getPositionX(), station.getPositionY(), STATION_REACH) ||
+               world.order(unit, world.getContent().getOrders().getType(StandardOrder.MOVE), station.getPositionX(), station.getPositionY());
     }
 
     /**
