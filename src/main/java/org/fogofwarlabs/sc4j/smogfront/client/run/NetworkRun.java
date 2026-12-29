@@ -1,44 +1,40 @@
 package org.fogofwarlabs.sc4j.smogfront.client.run;
 
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomChatLine;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.NotNull;
-import org.fogofwarlabs.sc4j.smogfront.rules.TeamOutcomeUtils;
-import org.fogofwarlabs.sc4j.engine.file.AutomaticReplay;
-import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
-import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
-import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
-import org.fogofwarlabs.sc4j.engine.session.ReplayPlayer;
-import org.fogofwarlabs.sc4j.engine.session.GameSession;
-import org.fogofwarlabs.sc4j.engine.player.Player;
-import org.fogofwarlabs.sc4j.engine.net.room.RoomSession;
-import org.fogofwarlabs.sc4j.engine.net.room.GameChat;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomState;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomSlot;
-import org.fogofwarlabs.sc4j.engine.net.lobby.RoomMember;
-import org.fogofwarlabs.sc4j.engine.net.lobby.NetworkGameStart;
-import org.fogofwarlabs.sc4j.engine.net.game.NetworkGame;
-import org.fogofwarlabs.sc4j.engine.lockstep.PeerDeparture;
-import org.fogofwarlabs.sc4j.engine.lockstep.LockstepPeer;
-import org.fogofwarlabs.sc4j.engine.lockstep.DepartureKind;
-import org.fogofwarlabs.sc4j.engine.game.PlayerOutcome;
-import org.fogofwarlabs.sc4j.engine.game.PlayerDepartedEvent;
-import org.fogofwarlabs.sc4j.engine.game.Game;
-import org.fogofwarlabs.sc4j.engine.file.GameRecording;
-import org.fogofwarlabs.sc4j.engine.command.SurrenderCommand;
-import org.fogofwarlabs.sc4j.engine.command.CommandSink;
-import org.fogofwarlabs.sc4j.engine.client.hud.WaitingDialog;
-import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
-import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
-import org.fogofwarlabs.sc4j.engine.app.SceneClient;
-import org.fogofwarlabs.sc4j.base.log.Logger;
-import org.fogofwarlabs.sc4j.base.exception.IgnoreException;
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
+import org.fogofwarlabs.sc4j.base.exception.IgnoreException;
+import org.fogofwarlabs.sc4j.base.log.Logger;
+import org.fogofwarlabs.sc4j.engine.app.SceneClient;
+import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
+import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
+import org.fogofwarlabs.sc4j.engine.client.hud.WaitingDialog;
+import org.fogofwarlabs.sc4j.engine.command.CommandSink;
+import org.fogofwarlabs.sc4j.engine.command.SurrenderCommand;
+import org.fogofwarlabs.sc4j.engine.file.AutomaticReplay;
+import org.fogofwarlabs.sc4j.engine.file.GameRecording;
+import org.fogofwarlabs.sc4j.engine.game.Game;
+import org.fogofwarlabs.sc4j.engine.game.PlayerDepartedEvent;
+import org.fogofwarlabs.sc4j.engine.game.PlayerOutcome;
+import org.fogofwarlabs.sc4j.engine.lockstep.DepartureKind;
+import org.fogofwarlabs.sc4j.engine.lockstep.LockstepPeer;
+import org.fogofwarlabs.sc4j.engine.lockstep.PeerDeparture;
+import org.fogofwarlabs.sc4j.engine.net.game.NetworkGame;
+import org.fogofwarlabs.sc4j.engine.net.lobby.*;
+import org.fogofwarlabs.sc4j.engine.net.room.GameChat;
+import org.fogofwarlabs.sc4j.engine.net.room.RoomSession;
+import org.fogofwarlabs.sc4j.engine.player.Player;
+import org.fogofwarlabs.sc4j.engine.session.GameSession;
+import org.fogofwarlabs.sc4j.engine.session.ReplayPlayer;
+import org.fogofwarlabs.sc4j.engine.session.SimulationPacer;
+import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
+import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
+import org.fogofwarlabs.sc4j.smogfront.rules.TeamOutcomeUtils;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.io.UncheckedIOException;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Runs the started game of a room on a network ({@link RoomSession}) in the lockstep session of the room's network game: the member of this
@@ -54,7 +50,6 @@ public final class NetworkRun implements GameRun {
     private static final @NotNull Logger LOGGER = Logger.of(NetworkRun.class);
 
     private static final @NotNull String LOG_LABEL = "GAME";
-
 
     private final @NotNull SmogfrontClient shared;
     private final @NotNull RoomSession<?> room;

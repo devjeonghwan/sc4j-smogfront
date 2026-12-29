@@ -249,7 +249,8 @@ final class TrafficScenarios {
         ActionVerdict second = field.order(worker, orders.getType(StandardOrder.BUILD), OrderTarget.of(1300, 1150, null, habitat), true);
         Unit husk = field.getGame().getSystem(HarvestSystem.KEY).findResourceContainer(this.content.getAlloy(), 1000, 1150, HUSK_RANGE,
                                                                                        UnitFilter.ANY);
-        ActionVerdict gather = husk != null ? field.order(worker, orders.getType(StandardOrder.GATHER), OrderTarget.ofUnit(husk), true) : ActionVerdict.UNSUPPORTED;
+        ActionVerdict gather = husk != null ? field.order(worker, orders.getType(StandardOrder.GATHER), OrderTarget.ofUnit(husk), true)
+                                            : ActionVerdict.UNSUPPORTED;
 
         lines.add("first habitat at 1150,1150: " + first + ", second at 1300,1150 queued: " + second + ", gather queued: " + gather +
                   ", alloy 1000 -> " + field.getAlloy(field.getSeren()));

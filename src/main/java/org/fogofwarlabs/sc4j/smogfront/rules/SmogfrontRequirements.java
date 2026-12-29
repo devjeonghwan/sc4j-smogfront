@@ -209,7 +209,8 @@ public final class SmogfrontRequirements extends StandardRequirementSystem {
         }
 
         OrderTargetKind targetKind = content.getTable(OrderType.KIND).get(OrderProperties.TARGET_KIND, order);
-        boolean moving = targetKind == OrderTargetKind.POINT || targetKind == OrderTargetKind.POINT_OR_UNIT || order == this.orders.getType(StandardOrder.LOAD);
+        boolean moving = targetKind == OrderTargetKind.POINT || targetKind == OrderTargetKind.POINT_OR_UNIT ||
+                         order == this.orders.getType(StandardOrder.LOAD);
 
         if (moving && content.getTable(UnitType.KIND).get(UnitProperties.MOTION_PROFILE, actorType) == null) {
             return StandardRequirementResult.WRONG_ACTOR;

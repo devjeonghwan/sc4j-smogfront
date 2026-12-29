@@ -289,8 +289,10 @@ public final class ModulePart implements ComputerPart {
             return false;
         }
 
-        return world.isHeading(unit, world.getContent().getOrders().getType(StandardOrder.MOVE), station.getPositionX(), station.getPositionY(), STATION_REACH) ||
-               world.order(unit, world.getContent().getOrders().getType(StandardOrder.MOVE), station.getPositionX(), station.getPositionY());
+        OrderType move = world.getContent().getOrders().getType(StandardOrder.MOVE);
+
+        return world.isHeading(unit, move, station.getPositionX(), station.getPositionY(), STATION_REACH) ||
+               world.order(unit, move, station.getPositionX(), station.getPositionY());
     }
 
     /**

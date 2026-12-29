@@ -2,11 +2,11 @@ package org.fogofwarlabs.sc4j.smogfront.client.menu;
 
 import org.fogofwarlabs.sc4j.base.log.Logger;
 import org.fogofwarlabs.sc4j.engine.app.ClientScene;
-import org.fogofwarlabs.sc4j.engine.file.GameFileEntry;
 import org.fogofwarlabs.sc4j.engine.client.render.Canvas;
 import org.fogofwarlabs.sc4j.engine.client.text.Font;
 import org.fogofwarlabs.sc4j.engine.client.ui.*;
 import org.fogofwarlabs.sc4j.engine.content.type.Faction;
+import org.fogofwarlabs.sc4j.engine.file.GameFileEntry;
 import org.fogofwarlabs.sc4j.engine.file.GameFileLibrary;
 import org.fogofwarlabs.sc4j.engine.file.GameFileSummary;
 import org.fogofwarlabs.sc4j.engine.game.GameTimeUtils;
@@ -44,7 +44,7 @@ import java.util.Locale;
  * <p>
  * Play changes through the loading screen ({@link LoadingScene}) to the game scene, which plays the chosen replay ({@link ReplayRun}) and
  * returns to the title. Delete asks once and then removes the file of the chosen replay. The list is read from the replay folder each time
- * the scene opens ({@link ReplayLibrary}).
+ * the scene opens ({@link GameFileLibrary}).
  */
 public final class ReplaysScene extends PageScene {
     private static final @NotNull Logger LOGGER = Logger.of(ReplaysScene.class);
@@ -207,9 +207,9 @@ public final class ReplaysScene extends PageScene {
      */
     private @NotNull List<@NotNull String> describe(@NotNull GameFileEntry entry) {
         GameFileSummary summary = entry.getSummary();
+        String recorded = DATE_FORMAT.format(entry.getRecordingTime().atZone(ZoneId.systemDefault()));
 
-        return List.of(DATE_FORMAT.format(entry.getRecordingTime().atZone(ZoneId.systemDefault())), this.getShared().getTexts().getMapName(summary.getMapName()),
-                       this.describeLength(summary));
+        return List.of(recorded, this.getShared().getTexts().getMapName(summary.getMapName()), this.describeLength(summary));
     }
 
     private @NotNull String describeLength(@NotNull GameFileSummary summary) {
@@ -219,15 +219,11 @@ public final class ReplaysScene extends PageScene {
     /**
      * Lists the sides of a replay as the loading screen and the details show them: each playing slot's player, faction and colour.
      */
-    private static @Nullable String findName(@NotNull GameFileSummary summary, @NotNull PlayerSlot slot) {
-        return summary.getMembers().stream().filter(member -> slot.equals(member.findSlot())).map(GameFileSummary.Member::getName).findFirst().orElse(null);
-    }
-
     private @NotNull List<LoadingScene.@NotNull Entrant> findEntrants(@NotNull GameFileSummary summary) {
         List<LoadingScene.Entrant> entrants = new ArrayList<>();
 
         for (PlayerSlot slot : GameFileSummary.findPlayingSlots(summary.getPlayers())) {
-            String name = findName(summary, slot);
+            String name = summary.findMemberName(slot.getSlotIndex());
 
             entrants.add(new LoadingScene.Entrant(name != null ? name : this.getShared().getTexts().get(GameText.SEAT_COMPUTER), slot.getFaction(),
                                                   SetupScene.getColor(slot.getColorIndex())));

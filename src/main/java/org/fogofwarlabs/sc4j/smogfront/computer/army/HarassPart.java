@@ -146,7 +146,7 @@ public final class HarassPart implements ComputerPart {
             } else if (this.phase == LEAVING) {
                 this.send(world, unit, orders.getType(StandardOrder.MOVE), army.getRallyX(), army.getRallyY());
             } else {
-                this.send(world, unit, near ? orders.getType(StandardOrder.ATTACK_MOVE) : orders.getType(StandardOrder.MOVE), this.targetX, this.targetY);
+                this.send(world, unit, orders.getType(near ? StandardOrder.ATTACK_MOVE : StandardOrder.MOVE), this.targetX, this.targetY);
             }
         }
 

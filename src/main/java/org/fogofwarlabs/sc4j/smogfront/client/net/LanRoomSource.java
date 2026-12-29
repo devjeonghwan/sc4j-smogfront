@@ -21,12 +21,11 @@ import java.util.List;
  * Finds and opens the rooms of the local network ({@link LanRoomNetwork}).
  */
 public final class LanRoomSource implements RoomSource<NetworkAddress> {
-    private final @NotNull LanRoomNetwork network;
-
     private final @NotNull RoomSessionFactory factory;
     private final @NotNull SmogfrontRoomRules rules;
     private final @NotNull GameTexts texts;
 
+    private final @NotNull LanRoomNetwork network;
     private boolean searched;
 
     /**
@@ -38,12 +37,11 @@ public final class LanRoomSource implements RoomSource<NetworkAddress> {
      * @param texts   the game's texts
      */
     public LanRoomSource(@NotNull ModRun run, @NotNull RoomSessionFactory factory, @NotNull SmogfrontRoomRules rules, @NotNull GameTexts texts) {
-        this.network = run.createLanRooms();
-
         this.factory = factory;
         this.rules   = rules;
         this.texts   = texts;
 
+        this.network  = run.createLanRooms();
         this.searched = false;
     }
 
@@ -131,7 +129,7 @@ public final class LanRoomSource implements RoomSource<NetworkAddress> {
      */
     @Override
     public @NotNull RoomSession<NetworkAddress> host(@NotNull String name, @NotNull String roomName, @NotNull String password,
-                                                        @NotNull MapReference map, int observers) throws IOException {
+                                                     @NotNull MapReference map, int observers) throws IOException {
         return this.factory.host(this.network, this.rules, this.rules.createRoom(map, observers), name, password, roomName);
     }
 

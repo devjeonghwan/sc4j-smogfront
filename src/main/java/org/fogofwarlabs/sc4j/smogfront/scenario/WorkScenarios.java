@@ -204,7 +204,8 @@ final class WorkScenarios {
         Unit warden = field.spawn(field.getSeren(), "warden", bulwarkWreck.getPositionX() - 200, bulwarkWreck.getPositionY());
         int nearest = Integer.MAX_VALUE;
 
-        field.order(warden, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(bulwarkWreck.getPositionX() + 200, SEREN_WRECK_Y));
+        field.order(warden, this.content.getOrders().getType(StandardOrder.MOVE),
+                    OrderTarget.ofPoint(bulwarkWreck.getPositionX() + 200, SEREN_WRECK_Y));
 
         for (int tick = 0; tick < 300; tick++) {
             field.run(1);
@@ -447,7 +448,8 @@ final class WorkScenarios {
                   (field.getTick() - arrivedTick) + " ticks after the first hit points (build time 400), alloy 1000 -> " +
                   field.getAlloy(field.getSeren()));
 
-        field.order(helper, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(tender.getPositionX(), tender.getPositionY() + 30));
+        field.order(helper, this.content.getOrders().getType(StandardOrder.MOVE),
+                    OrderTarget.ofPoint(tender.getPositionX(), tender.getPositionY() + 30));
         field.run(100);
         this.halve(combat, habitat);
         field.setAlloy(field.getSeren(), START_AMOUNT);
@@ -968,8 +970,10 @@ final class WorkScenarios {
         field.run(5);
 
         ActionVerdict first = field.build(worker, "habitat", CHAIN_X, MIDDLE_Y);
-        ActionVerdict second = field.order(worker, orders.getType(StandardOrder.BUILD), OrderTarget.of(CHAIN_X + CHAIN_STEP, MIDDLE_Y, null, habitat), true);
-        ActionVerdict third = field.order(worker, orders.getType(StandardOrder.BUILD), OrderTarget.of(CHAIN_X + 2 * CHAIN_STEP, MIDDLE_Y, null, habitat), true);
+        ActionVerdict second = field.order(worker, orders.getType(StandardOrder.BUILD),
+                                           OrderTarget.of(CHAIN_X + CHAIN_STEP, MIDDLE_Y, null, habitat), true);
+        ActionVerdict third = field.order(worker, orders.getType(StandardOrder.BUILD),
+                                          OrderTarget.of(CHAIN_X + 2 * CHAIN_STEP, MIDDLE_Y, null, habitat), true);
 
         lines.add("three habitats from " + CHAIN_X + "," + MIDDLE_Y + " in steps of " + CHAIN_STEP + ": " + first + ", queued " + second + ", " +
                   third + "; queued orders " + orderSystem.getQueuedOrderCount(worker) + ", alloy 1000 -> " + field.getAlloy(seren));

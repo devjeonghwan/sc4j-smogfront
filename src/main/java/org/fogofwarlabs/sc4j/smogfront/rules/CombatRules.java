@@ -154,7 +154,8 @@ public final class CombatRules {
     private @NotNull TrafficSystem createTraffic() {
         StandardOrders orders = this.content.getOrders();
 
-        return new TrafficSystem(orders.getType(StandardOrder.MOVE), orders.getType(StandardOrder.GATHER), orders.getType(StandardOrder.RETURN_RESOURCES));
+        return new TrafficSystem(orders.getType(StandardOrder.MOVE), orders.getType(StandardOrder.GATHER),
+                                 orders.getType(StandardOrder.RETURN_RESOURCES));
     }
 
     /**
@@ -237,7 +238,8 @@ public final class CombatRules {
 
         behaviors.register(orders.getType(StandardOrder.MOVE), march);
         behaviors.register(orders.getType(StandardOrder.GUARD), new FacingBehavior(new SentryBehavior(combat, shots), combat, motionModel));
-        behaviors.register(orders.getType(StandardOrder.ATTACK_MOVE), new FacingBehavior(new AdvanceBehavior(combat, shots, march), combat, motionModel));
+        behaviors.register(orders.getType(StandardOrder.ATTACK_MOVE),
+                           new FacingBehavior(new AdvanceBehavior(combat, shots, march), combat, motionModel));
     }
 
     /**

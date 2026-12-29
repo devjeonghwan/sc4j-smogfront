@@ -20,11 +20,7 @@ import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.game.MapReference;
 import org.fogofwarlabs.sc4j.engine.lifecycle.RemovalCause;
 import org.fogofwarlabs.sc4j.engine.math.FixedPointUtils;
-import org.fogofwarlabs.sc4j.engine.mod.HeadlessTask;
-import org.fogofwarlabs.sc4j.engine.mod.LaunchRequest;
-import org.fogofwarlabs.sc4j.engine.mod.ModException;
-import org.fogofwarlabs.sc4j.engine.mod.ModRun;
-import org.fogofwarlabs.sc4j.engine.mod.ProgramOptions;
+import org.fogofwarlabs.sc4j.engine.mod.*;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.order.OrderTarget;
 import org.fogofwarlabs.sc4j.engine.player.Player;
@@ -298,8 +294,7 @@ public final class ScenarioTask implements HeadlessTask {
      */
     @Override
     public void run(@NotNull ModRun run, @NotNull LaunchRequest request) throws ModException {
-        ProgramOptions arguments = run.getContext().getArguments().parseOptions(NAME, Set.of(NAME_OPTION, SEED_OPTION, RECORD_OPTION),
-                                                      Set.of());
+        ProgramOptions arguments = run.getContext().getArguments().parseOptions(NAME, Set.of(NAME_OPTION, SEED_OPTION, RECORD_OPTION), Set.of());
         String name = arguments.find(NAME_OPTION);
         long seed = arguments.readLong(SEED_OPTION, 1L);
 
@@ -439,7 +434,8 @@ public final class ScenarioTask implements HeadlessTask {
 
         lines.add("24 wardens to 1400,1150: at rest after " + restTick + " ticks, overlapping pairs " + field.countOverlaps(units, 0) +
                   ", pairs overlapping more than 2 " + field.countOverlaps(units, 2) + ", farthest " +
-                  field.findLargestDistance(units, GROUP_TARGET_X, GROUP_TARGET_Y) + ", idle " + field.countOrder(units, orders.getType(StandardOrder.GUARD)));
+                  field.findLargestDistance(units, GROUP_TARGET_X, GROUP_TARGET_Y) + ", idle " +
+                  field.countOrder(units, orders.getType(StandardOrder.GUARD)));
     }
 
     /**
@@ -540,7 +536,8 @@ public final class ScenarioTask implements HeadlessTask {
         field.run(1);
 
         int startAlloy = economy.getAmount(field.getSeren(), this.content.getAlloy());
-        int autonomous = field.countOrder(workers, orders.getType(StandardOrder.GATHER)) + field.countOrder(workers, orders.getType(StandardOrder.RETURN_RESOURCES));
+        int autonomous = field.countOrder(workers, orders.getType(StandardOrder.GATHER)) +
+                         field.countOrder(workers, orders.getType(StandardOrder.RETURN_RESOURCES));
 
         if (husk != null && autonomous < workers.size()) {
             field.orderAll(workers, orders.getType(StandardOrder.GATHER), OrderTarget.ofUnit(husk));
@@ -652,7 +649,8 @@ public final class ScenarioTask implements HeadlessTask {
 
         lines.add("husk at " + husk.getPositionX() + "," + husk.getPositionY() + " emptied: in the game " + husk.isInGame() + ", workers " +
                   workers.size() + ", gathering or returning " +
-                  (field.countOrder(workers, orders.getType(StandardOrder.GATHER)) + field.countOrder(workers, orders.getType(StandardOrder.RETURN_RESOURCES))) +
+                  (field.countOrder(workers, orders.getType(StandardOrder.GATHER)) +
+                   field.countOrder(workers, orders.getType(StandardOrder.RETURN_RESOURCES))) +
                   ", still on the empty husk " + onEmpty + ", idle worker ticks " + idleSamples);
     }
 
@@ -905,7 +903,8 @@ public final class ScenarioTask implements HeadlessTask {
         Unit crawler = field.findUnits(field.getFaber(), "crawler").get(0);
 
         field.run(20);
-        field.orderAll(wardens, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(crawler.getPositionX(), crawler.getPositionY()));
+        field.orderAll(wardens, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE),
+                       OrderTarget.ofPoint(crawler.getPositionX(), crawler.getPositionY()));
 
         for (int step = 1; step <= 14; step++) {
             field.run(250);

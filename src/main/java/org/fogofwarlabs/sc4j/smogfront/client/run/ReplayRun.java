@@ -1,13 +1,11 @@
 package org.fogofwarlabs.sc4j.smogfront.client.run;
 
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
-import org.fogofwarlabs.sc4j.engine.file.GameFileEntry;
 import org.fogofwarlabs.sc4j.engine.app.SceneClient;
 import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
 import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
-import org.fogofwarlabs.sc4j.engine.file.GameFileSummary;
+import org.fogofwarlabs.sc4j.engine.file.GameFileEntry;
 import org.fogofwarlabs.sc4j.engine.file.GamePlayback;
-import org.fogofwarlabs.sc4j.engine.game.PlayerSlot;
 import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.player.Player;
 import org.fogofwarlabs.sc4j.engine.session.GameSession;
@@ -65,18 +63,6 @@ public final class ReplayRun implements GameRun {
         this.seats = new ArrayList<>();
 
         this.finished = false;
-    }
-
-    private @Nullable String findName(int slotIndex) {
-        for (GameFileSummary.Member member : this.entry.getSummary().getMembers()) {
-            PlayerSlot slot = member.findSlot();
-
-            if (slot != null && slot.getSlotIndex() == slotIndex) {
-                return member.getName();
-            }
-        }
-
-        return null;
     }
 
     private @NotNull ReplayPlayer requirePlayer() {
@@ -216,7 +202,7 @@ public final class ReplayRun implements GameRun {
         holder.open(started, playing.getPacer());
 
         this.seats.clear();
-        this.seats.addAll(Seat.listOf(created, this.shared.getTexts(), this::findName));
+        this.seats.addAll(Seat.listOf(created, this.shared.getTexts(), this.entry.getSummary()::findMemberName));
     }
 
     /**

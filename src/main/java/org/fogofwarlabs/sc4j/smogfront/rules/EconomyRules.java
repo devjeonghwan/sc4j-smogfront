@@ -145,7 +145,8 @@ public final class EconomyRules {
                                                                       this.content.getOrders().getType(StandardOrder.RETURN_RESOURCES)))
                .useSystem(RepairSystem.KEY, context -> new RepairSystem(this.content.getRepairOrder(), this.content.getInfantryTag(),
                                                                         this.content.getAlloy()))
-               .useSystem(BuildCrews.KEY, context -> new BuildCrews(this.content.getOrders().getType(StandardOrder.BUILD), this.content.getRepairOrder()))
+               .useSystem(BuildCrews.KEY, context -> new BuildCrews(this.content.getOrders().getType(StandardOrder.BUILD),
+                                                                    this.content.getRepairOrder()))
                .useSystem(ModuleSwaps.KEY, context -> new ModuleSwaps())
                .useSystem(CheatSystem.KEY, context -> new CheatSystem(this.content.getAlloy(), this.content.getCondensate(),
                                                                       this.content.getSupply(), SmogfrontRules.SUPPLY_LIMIT));
@@ -168,8 +169,8 @@ public final class EconomyRules {
     private @NotNull WorkerSystem createWorkers() {
         StandardOrders orders = this.content.getOrders();
 
-        return new WorkerSystem(orders.getType(StandardOrder.GATHER), orders.getType(StandardOrder.RETURN_RESOURCES), orders.getType(StandardOrder.BUILD), this.content.getRepairOrder(),
-                                this.settings.getResourceSearchRange());
+        return new WorkerSystem(orders.getType(StandardOrder.GATHER), orders.getType(StandardOrder.RETURN_RESOURCES),
+                                orders.getType(StandardOrder.BUILD), this.content.getRepairOrder(), this.settings.getResourceSearchRange());
     }
 
     /**
@@ -273,7 +274,8 @@ public final class EconomyRules {
     public void registerWorkBehaviors(@NotNull OrderRegistry<OrderBehavior<OrderContext>> behaviors) {
         StandardOrders orders = this.content.getOrders();
 
-        behaviors.register(orders.getType(StandardOrder.GATHER), new WorkerGatherBehavior(orders.getType(StandardOrder.RETURN_RESOURCES), this.settings.getResourceSearchRange()));
+        behaviors.register(orders.getType(StandardOrder.GATHER),
+                           new WorkerGatherBehavior(orders.getType(StandardOrder.RETURN_RESOURCES), this.settings.getResourceSearchRange()));
         behaviors.register(orders.getType(StandardOrder.RETURN_RESOURCES), new WorkerReturnBehavior(orders.getType(StandardOrder.GATHER)));
 
         behaviors.register(this.content.getVehicleOrder(), new SiteBuildBehavior());

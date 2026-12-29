@@ -263,7 +263,8 @@ final class SpacingScenarios {
         workers.addAll(field.spawnBlock(player, workerName, extra, SPAWN_ROW, spawnX, spawnY, SPAWN_GAP));
 
         for (int index = 0; index < workers.size(); index++) {
-            field.order(workers.get(index), this.content.getOrders().getType(StandardOrder.GATHER), OrderTarget.ofUnit(husks.get(index % husks.size())));
+            field.order(workers.get(index), this.content.getOrders().getType(StandardOrder.GATHER),
+                        OrderTarget.ofUnit(husks.get(index % husks.size())));
         }
 
         return husks;

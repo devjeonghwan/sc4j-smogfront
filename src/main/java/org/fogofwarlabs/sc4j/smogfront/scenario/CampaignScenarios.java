@@ -1,8 +1,8 @@
 package org.fogofwarlabs.sc4j.smogfront.scenario;
 
-import org.fogofwarlabs.sc4j.base.file.LocalFolder;
-import org.fogofwarlabs.sc4j.base.file.LocalFile;
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
+import org.fogofwarlabs.sc4j.base.file.LocalFile;
+import org.fogofwarlabs.sc4j.base.file.LocalFolder;
 import org.fogofwarlabs.sc4j.engine.file.*;
 import org.fogofwarlabs.sc4j.engine.game.*;
 import org.fogofwarlabs.sc4j.engine.map.MapModel;
@@ -58,6 +58,8 @@ final class CampaignScenarios {
     private static final int CHECKPOINT_INTERVAL = 100;
     private static final int FULL_STRENGTH = 3;
     private static final int EXTRA_UNITS = 3;
+
+    private static final @NotNull String FOLDER_PREFIX = "campaign-";
 
     /**
      * A part of a situation that writes files to a folder.
@@ -310,12 +312,14 @@ final class CampaignScenarios {
     }
 
     private void runInFolder(@NotNull ModFiles files, @NotNull FolderAction action) throws IOException {
-        LocalFolder folder = files.getCacheFolder().getFolder("campaign-check");
+        LocalFolder folder = files.getCacheFolder().getFolder(FOLDER_PREFIX + UUID.randomUUID());
+
+        folder.create();
 
         try {
             action.run(folder);
         } finally {
-            folder.delete();
+            folder.deleteTree();
         }
     }
 

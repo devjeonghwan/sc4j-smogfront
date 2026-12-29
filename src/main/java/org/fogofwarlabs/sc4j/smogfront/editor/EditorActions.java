@@ -1,8 +1,8 @@
 package org.fogofwarlabs.sc4j.smogfront.editor;
 
-import org.fogofwarlabs.sc4j.base.file.RecentItems;
-import org.fogofwarlabs.sc4j.base.file.LocalFolder;
 import org.fogofwarlabs.sc4j.base.file.LocalFile;
+import org.fogofwarlabs.sc4j.base.file.LocalFolder;
+import org.fogofwarlabs.sc4j.base.file.RecentItems;
 import org.fogofwarlabs.sc4j.engine.app.ClientScene;
 import org.fogofwarlabs.sc4j.engine.client.ui.UiLayerStack;
 import org.fogofwarlabs.sc4j.engine.client.ui.Widget;
@@ -47,6 +47,8 @@ final class EditorActions {
     private static final @NotNull String MAP_FILE_EXTENSION = ".json";
     private static final @NotNull String RECOVERY_FOLDER = "editor";
     private static final long RECOVERY_INTERVAL = 15_000;
+    private static final @NotNull String RECENT_FILE = "recent.txt";
+    private static final int RECENT_COUNT = 8;
 
     private static final int DEFAULT_SIZE = 96;
     private static final int DEFAULT_PLAYERS = 2;
@@ -58,8 +60,6 @@ final class EditorActions {
     private static final float NEW_HEIGHT = 250;
     private static final float OPEN_WIDTH = 720;
     private static final float OPEN_HEIGHT = 460;
-    private static final @NotNull String RECENT_FILE = "recent.txt";
-    private static final int RECENT_COUNT = 8;
     private static final float MELEE_CHECKS_WIDTH = 620;
     private static final float MELEE_CHECKS_HEIGHT = 260;
     private static final float CHECKS_WIDTH = 720;
@@ -309,7 +309,7 @@ final class EditorActions {
         try {
             EditorMap restored = this.session.getCodec().open(this.session.getCodec().read(this.recovery.read(), this.recovery.getLocation()));
 
-            this.session.startRecovered(restored, this.findRecoverySource());
+            this.session.startRecovered(restored, this.recovery.readSource(this.getMapFolder()));
 
             this.recoveryWritten = true;
 
@@ -317,16 +317,6 @@ final class EditorActions {
         } catch (IOException | RuntimeException exception) {
             this.session.setMessage(this.getTexts().format(EditorText.OPEN_FAILED, exception.getMessage()));
         }
-    }
-
-    /**
-     * Finds the file a restored map saves to: a map in the mod's map folder. A map of another place needs a new pick, as a saved path is no
-     * permission.
-     */
-    private @Nullable LocalFile findRecoverySource() {
-        String source = this.recovery.readSource();
-
-        return source == null ? null : this.getMapFolder().findFile(source);
     }
 
     /**
@@ -590,9 +580,9 @@ final class EditorActions {
         }
     }
 
-    private @Nullable MapModel readMapFile(@NotNull LocalFile path) {
+    private @Nullable MapModel readMapFile(@NotNull LocalFile file) {
         try {
-            return this.session.getCodec().read(path.readAllBytes(), path.getName());
+            return this.session.getCodec().read(file.readAllBytes(), file.getName());
         } catch (IOException | RuntimeException exception) {
             return null;
         }
@@ -611,7 +601,7 @@ final class EditorActions {
 
         try {
             for (LocalFile entry : this.getMapFolder().getFiles()) {
-                if (entry.getName().endsWith(MAP_FILE_EXTENSION)) {
+                if (entry.getName().toLowerCase(Locale.ROOT).endsWith(MAP_FILE_EXTENSION)) {
                     files.add(entry);
                 }
             }
@@ -636,13 +626,13 @@ final class EditorActions {
         return references;
     }
 
-    private void openFile(@NotNull LocalFile path) {
+    private void openFile(@NotNull LocalFile file) {
         try {
-            byte[] contents = path.readAllBytes();
-            EditorMap opened = this.session.getCodec().open(this.session.getCodec().read(contents, path.getName()));
+            byte[] contents = file.readAllBytes();
+            EditorMap opened = this.session.getCodec().open(this.session.getCodec().read(contents, file.getName()));
 
-            this.session.startEditing(opened, path);
-            this.recentMaps.add(MapChoice.toKey(path));
+            this.session.startEditing(opened, file);
+            this.recentMaps.add(MapChoice.toKey(file));
         } catch (IOException | RuntimeException exception) {
             this.session.setMessage(this.getTexts().format(EditorText.OPEN_FAILED, exception.getMessage()));
         }
@@ -734,6 +724,7 @@ final class EditorActions {
         } catch (IOException exception) {
             name.setText(this.session.getMap().getName());
         }
+
         ownCaption.setHeading(true);
 
         ownCaption.setBounds(0, 0, listWidth, skin.getRowHeight());

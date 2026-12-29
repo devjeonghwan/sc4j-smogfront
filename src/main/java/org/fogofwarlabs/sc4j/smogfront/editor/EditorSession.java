@@ -1,8 +1,8 @@
 package org.fogofwarlabs.sc4j.smogfront.editor;
 
-import org.fogofwarlabs.sc4j.base.file.LocalFolder;
-import org.fogofwarlabs.sc4j.base.file.LocalFile;
 import org.fogofwarlabs.sc4j.base.exception.Exceptions;
+import org.fogofwarlabs.sc4j.base.file.LocalFile;
+import org.fogofwarlabs.sc4j.base.file.LocalFolder;
 import org.fogofwarlabs.sc4j.engine.map.PreplacedUnit;
 import org.fogofwarlabs.sc4j.engine.map.RectangleRegion;
 import org.fogofwarlabs.sc4j.engine.map.StartLocation;
@@ -29,6 +29,8 @@ import java.util.function.UnaryOperator;
  */
 public final class EditorSession {
     private static final @NotNull String MAP_FILE_EXTENSION = ".json";
+    private static final @NotNull String MAP_FILE_PREFIX = "map-";
+    private static final @NotNull String DEFAULT_MAP_FILE = "map";
 
     private static final float LOCATION_EDGE = 6;
     private static final float LOCATION_LABEL_HEIGHT = 18;
@@ -154,11 +156,12 @@ public final class EditorSession {
      * @param folder the folder
      * @param name   the name
      * @return the file
+     * @throws IOException if the folder cannot be read
      */
     public static @NotNull LocalFile findFreeFile(@NotNull LocalFolder folder, @NotNull String name) throws IOException {
         String stem = name.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", "-").replaceAll("^-+|-+$", "");
 
-        return folder.getFreeFile((stem.isEmpty() ? "map" : stem) + MAP_FILE_EXTENSION);
+        return folder.getFreeFile(getMapFile(folder, stem).getName());
     }
 
     /**
@@ -175,7 +178,20 @@ public final class EditorSession {
                       : stripped;
         String safe = stem.replaceAll("[\\\\/:*?\"<>|]+", "-");
 
-        return folder.getFile((safe.isEmpty() ? "map" : safe) + MAP_FILE_EXTENSION);
+        return getMapFile(folder, safe);
+    }
+
+    /**
+     * Returns the map file of a name in a folder. A name no file may have, such as {@code con}, gets the prefix {@value #MAP_FILE_PREFIX}.
+     */
+    private static @NotNull LocalFile getMapFile(@NotNull LocalFolder folder, @NotNull String stem) {
+        String fileName = (stem.isEmpty() ? DEFAULT_MAP_FILE : stem) + MAP_FILE_EXTENSION;
+
+        try {
+            return folder.getFile(fileName);
+        } catch (IllegalArgumentException exception) {
+            return folder.getFile(MAP_FILE_PREFIX + fileName);
+        }
     }
 
     private final @NotNull SmogfrontContent content;

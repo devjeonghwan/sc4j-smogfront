@@ -1,7 +1,7 @@
 package org.fogofwarlabs.sc4j.smogfront.editor;
 
-import org.fogofwarlabs.sc4j.base.file.LocalFolder;
 import org.fogofwarlabs.sc4j.base.file.LocalFile;
+import org.fogofwarlabs.sc4j.base.file.LocalFolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -65,13 +65,16 @@ public final class RecoveryCopy {
     }
 
     /**
-     * @return the map's own file, or {@code null} for a map without one or if the note cannot be read
+     * Reads the note of the map's own file. A file outside the folder of the maps is not used, as a noted path gives no permission to it.
+     *
+     * @param maps the folder of the person's maps
+     * @return the map's own file, or {@code null} for a map without one, for a file outside the folder or if the note cannot be read
      */
-    public @Nullable String readSource() {
+    public @Nullable LocalFile readSource(@NotNull LocalFolder maps) {
         try {
             String text = this.sourceFile.exists() ? this.sourceFile.readText().strip() : "";
 
-            return text.isEmpty() ? null : text;
+            return text.isEmpty() ? null : maps.getFile(text);
         } catch (IOException | RuntimeException exception) {
             return null;
         }

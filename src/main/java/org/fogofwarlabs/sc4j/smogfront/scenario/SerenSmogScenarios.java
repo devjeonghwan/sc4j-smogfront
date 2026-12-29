@@ -378,7 +378,8 @@ final class SerenSmogScenarios {
             UnitType type = unit.getType();
 
             if (type == field.getType("zenith")) {
-                field.order(unit, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(serenX - SUPPORT_CELLS * CELL, unit.getPositionY()));
+                field.order(unit, this.content.getOrders().getType(StandardOrder.MOVE),
+                            OrderTarget.ofPoint(serenX - SUPPORT_CELLS * CELL, unit.getPositionY()));
                 field.order(unit, field.getOrder("set-up"), OrderTarget.NONE, true);
             } else if (type != field.getType("zenith-set")) {
                 field.order(unit, this.content.getOrders().getType(StandardOrder.ATTACK_MOVE), OrderTarget.ofPoint(pushX, unit.getPositionY()));

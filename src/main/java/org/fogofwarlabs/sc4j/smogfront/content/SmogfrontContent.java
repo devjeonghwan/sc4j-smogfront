@@ -360,7 +360,8 @@ public final class SmogfrontContent implements Closeable {
         this.liftOrder       = content.require(OrderType.KIND, ContentId.of(content.getNamespace(), LIFT));
 
         this.modeOrders    = collectModeOrders(content);
-        this.abilityOrders = collectAbilityOrders(content, List.of(orders.getType(StandardOrder.LOAD), orders.getType(StandardOrder.UNLOAD), this.liftOrder));
+        this.abilityOrders = collectAbilityOrders(content, List.of(orders.getType(StandardOrder.LOAD), orders.getType(StandardOrder.UNLOAD),
+                                                                   this.liftOrder));
     }
 
     /**
@@ -526,7 +527,7 @@ public final class SmogfrontContent implements Closeable {
 
     /**
      * Returns the order types of the abilities of the unit types, in the order the unit types name them, then the transport orders
-     * ({@link StandardOrders#getLoad}, {@link StandardOrders#getUnload}, {@link #getLiftOrder}).
+     * ({@link StandardOrder#LOAD}, {@link StandardOrder#UNLOAD}, {@link #getLiftOrder}).
      *
      * @return the order types, unmodifiable
      */

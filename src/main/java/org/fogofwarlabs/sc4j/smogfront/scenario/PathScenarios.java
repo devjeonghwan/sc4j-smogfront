@@ -652,7 +652,8 @@ final class PathScenarios {
 
         lines.add(count + " tenders at one husk for 2 minutes: alloy " + (economy.getAmount(field.getSeren(), this.content.getAlloy()) - startAlloy) +
                   ", stuck stretches " + watch.getStuckStretches() + ", longest without progress " + watch.getLongest() +
-                  " ticks, wall contacts " + watch.getWallContacts() + ", idle at the end " + field.countOrder(tenders, orders.getType(StandardOrder.IDLE)));
+                  " ticks, wall contacts " + watch.getWallContacts() + ", idle at the end " +
+                  field.countOrder(tenders, orders.getType(StandardOrder.IDLE)));
     }
 
     /**

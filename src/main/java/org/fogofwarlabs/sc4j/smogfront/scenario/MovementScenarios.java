@@ -395,7 +395,8 @@ final class MovementScenarios {
         int moved = 0;
 
         for (Unit tender : tenders) {
-            field.order(tender, this.content.getOrders().getType(StandardOrder.MOVE), OrderTarget.ofPoint(tender.getPositionX(), tender.getPositionY() + FULL_STEP));
+            field.order(tender, this.content.getOrders().getType(StandardOrder.MOVE),
+                        OrderTarget.ofPoint(tender.getPositionX(), tender.getPositionY() + FULL_STEP));
         }
 
         field.run(FULL_TICKS);

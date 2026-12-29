@@ -251,12 +251,14 @@ public final class SlotCardSource implements CommandCardSource {
         this.unitTypes = game.getContent().getTable(UnitType.KIND);
         this.offers    = game.getPlayerActions();
 
-        this.orders       = List.of(standard.getType(StandardOrder.MOVE), standard.getType(StandardOrder.STOP), standard.getType(StandardOrder.ATTACK), standard.getType(StandardOrder.PATROL), standard.getType(StandardOrder.HOLD_POSITION),
-                                    standard.getType(StandardOrder.GATHER));
+        this.orders       = List.of(standard.getType(StandardOrder.MOVE), standard.getType(StandardOrder.STOP),
+                                    standard.getType(StandardOrder.ATTACK), standard.getType(StandardOrder.PATROL),
+                                    standard.getType(StandardOrder.HOLD_POSITION), standard.getType(StandardOrder.GATHER));
         this.orderActions = List.of(
                 new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.MOVE), null, true),
                 new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.STOP), null, false),
-                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.ATTACK), standard.getType(StandardOrder.ATTACK_MOVE), true),
+                new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.ATTACK), standard.getType(StandardOrder.ATTACK_MOVE),
+                                true),
                 new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.PATROL), null, true),
                 new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.HOLD_POSITION), null, false),
                 new OrderAction(game, commands.getOrderCommand(), standard.getType(StandardOrder.GATHER), null, true)
@@ -299,13 +301,15 @@ public final class SlotCardSource implements CommandCardSource {
      * Creates the actions of the ability orders and of the transport orders of the content, in the order of the content.
      */
     private void createAbilityActions(@NotNull Game game, @NotNull StandardCommands commands) {
+        StandardOrders standard = this.content.getOrders();
+
         for (OrderType order : this.content.getOrderTypes()) {
             if (SmogfrontAbilitySystem.isAbility(game, order)) {
                 this.abilityActions.add(new AbilityAction(game, commands.getOrderCommand(), order, this.notices));
             }
         }
 
-        for (OrderType order : List.of(this.content.getOrders().getType(StandardOrder.LOAD), this.content.getOrders().getType(StandardOrder.UNLOAD), this.content.getLiftOrder())) {
+        for (OrderType order : List.of(standard.getType(StandardOrder.LOAD), standard.getType(StandardOrder.UNLOAD), this.content.getLiftOrder())) {
             this.cargoActions.add(new CargoAction(game, commands.getOrderCommand(), order, this.notices));
         }
     }
@@ -712,8 +716,8 @@ public final class SlotCardSource implements CommandCardSource {
         StandardCommands commands = this.content.getCommands();
         ConstructAction construct = new ConstructAction(this.game, commands.getConstructCommand(), built);
 
-        return new QueuedConstructAction(construct, this.sites, this.game, commands.getOrderCommand(), this.content.getOrders().getType(StandardOrder.BUILD),
-                                         this.notices);
+        return new QueuedConstructAction(construct, this.sites, this.game, commands.getOrderCommand(),
+                                         this.content.getOrders().getType(StandardOrder.BUILD), this.notices);
     }
 
     private @NotNull TrainAction findTrainAction(@NotNull UnitType made) {

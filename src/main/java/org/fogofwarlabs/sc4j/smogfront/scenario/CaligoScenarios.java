@@ -363,7 +363,8 @@ final class CaligoScenarios {
         List<Unit> drovers = field.spawnBlock(player, "drover", DROVER_COUNT, DROVER_ROW, hallX + DROVER_OFFSET, hallY + DROVER_OFFSET, SPACING);
 
         for (int index = 0; index < drovers.size(); index++) {
-            field.order(drovers.get(index), this.content.getOrders().getType(StandardOrder.GATHER), OrderTarget.ofUnit(husks.get(index % husks.size())));
+            field.order(drovers.get(index), this.content.getOrders().getType(StandardOrder.GATHER),
+                        OrderTarget.ofUnit(husks.get(index % husks.size())));
         }
 
         game.getSystem(RallyPoints.KEY).setRallyTarget(hearth, husks.getFirst());

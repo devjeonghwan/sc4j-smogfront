@@ -5,6 +5,7 @@ import org.fogofwarlabs.sc4j.base.log.Logger;
 import org.fogofwarlabs.sc4j.engine.app.SceneClient;
 import org.fogofwarlabs.sc4j.engine.app.scene.SceneSession;
 import org.fogofwarlabs.sc4j.engine.client.game.GameScreen;
+import org.fogofwarlabs.sc4j.engine.file.AutomaticReplay;
 import org.fogofwarlabs.sc4j.engine.file.GameFileFormat;
 import org.fogofwarlabs.sc4j.engine.file.GameFileStart;
 import org.fogofwarlabs.sc4j.engine.file.GameRecording;
@@ -20,7 +21,6 @@ import org.fogofwarlabs.sc4j.smogfront.client.SmogfrontClient;
 import org.fogofwarlabs.sc4j.smogfront.client.text.GameText;
 import org.fogofwarlabs.sc4j.smogfront.client.text.GameTexts;
 import org.fogofwarlabs.sc4j.smogfront.game.SmogfrontGames;
-import org.fogofwarlabs.sc4j.engine.file.AutomaticReplay;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -319,6 +319,7 @@ public final class LocalRun implements GameRun {
     @Override
     public void close() {
         GameSession current = this.session;
+        Game played = this.game;
 
         this.finish();
 
@@ -326,8 +327,8 @@ public final class LocalRun implements GameRun {
             current.getSimulation().removeTickListener(this.hashes);
         }
 
-        if (this.game != null) {
-            this.game.close();
+        if (played != null) {
+            played.close();
         }
     }
 }

@@ -21,8 +21,8 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Finds and opens the rooms of Beacon.Link ({@link LinkRoomNetwork}), which the run offers when it was started with first peers. Its status says whether it is
- * connecting, connected or without peers. In a run with a Beacon.Link account the person plays under the account's name.
+ * Finds and opens the rooms of Beacon.Link ({@link LinkRoomNetwork}), which the run offers when it was started with first peers. Its status says
+ * whether it is connecting, connected or without peers. In a run with a Beacon.Link account the person plays under the account's name.
  */
 public final class LinkRoomSource implements RoomSource<LinkParticipant> {
     /**
@@ -52,7 +52,6 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
     private final @NotNull SmogfrontRoomRules rules;
     private final @NotNull GameTexts texts;
     private final @Nullable LinkAccount account;
-
     private final @Nullable LinkRoomNetwork network;
 
     /**
@@ -70,7 +69,6 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
         this.rules   = rules;
         this.texts   = texts;
         this.account = beaconLink == null ? null : beaconLink.getAccount();
-
         this.network = beaconLink == null ? null : new LinkRoomNetwork(beaconLink);
     }
 
@@ -85,23 +83,24 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
     /**
      * Returns the short line that says what the source does or why it finds nothing, such as that it is connecting.
      * <p>
-     * Beacon.Link is off in a run without it, connecting until a peer registered this machine, without peers when none can be reached, and connected otherwise.
+     * Beacon.Link is off without a session, connecting until a peer registered the session, without peers when none can be reached, and
+     * connected otherwise.
      *
      * @return the line
      */
     @Override
     public @NotNull String getStatus() {
-        LinkRoomNetwork current = this.network;
+        BeaconLinkSession current = this.findSession();
 
         if (current == null) {
             return this.texts.get(GameText.NETWORK_LINK_OFF);
         }
 
-        if (current.getState() == RoomNetworkState.READY) {
+        if (current.isRegistered()) {
             return this.texts.get(GameText.NETWORK_CONNECTED);
         }
 
-        return this.texts.get(current.getState() == RoomNetworkState.FAILED ? GameText.NETWORK_NO_PEERS : GameText.NETWORK_CONNECTING);
+        return this.texts.get(current.getFailure() != null ? GameText.NETWORK_NO_PEERS : GameText.NETWORK_CONNECTING);
     }
 
     /**
@@ -136,9 +135,13 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
      * @return the community, or {@code null} until a peer registered the session
      */
     public @Nullable CommunitySession findCommunity() {
-        BeaconLinkSession current = this.network == null ? null : this.network.findSession();
+        BeaconLinkSession current = this.findSession();
 
         return current != null && current.isRegistered() ? current.getCommunity() : null;
+    }
+
+    private @Nullable BeaconLinkSession findSession() {
+        return this.network == null ? null : this.network.findSession();
     }
 
 
@@ -179,12 +182,6 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
         return this.network;
     }
 
-    private @NotNull RoomSession<LinkParticipant> showInRoom(@NotNull RoomSession<LinkParticipant> room) {
-        setStatus(room, PlayerStatus.IN_ROOM);
-
-        return room;
-    }
-
     /**
      * Creates a room on the network with this machine as its host.
      *
@@ -194,14 +191,18 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
      * @param map       the map of the room
      * @param observers the number of members the room takes beside its slots
      * @return the created {@link RoomSession} instance, closed by the caller
-     * @throws IOException if the room cannot be opened on the network or Beacon.Link is not connected
+     * @throws IOException           if the room cannot be opened on the network or the run has no Beacon.Link
+     * @throws IllegalStateException if Beacon.Link is not connected
      */
     @Override
     public @NotNull RoomSession<LinkParticipant> host(@NotNull String name, @NotNull String roomName, @NotNull String password,
                                                       @NotNull MapReference map, int observers) throws IOException {
-        RoomState room = this.rules.createRoom(map, observers);
+        RoomState state = this.rules.createRoom(map, observers);
+        RoomSession<LinkParticipant> room = this.factory.host(this.requireNetwork(), this.rules, state, this.findName(name), password, roomName);
 
-        return this.showInRoom(this.factory.host(this.requireNetwork(), this.rules, room, this.findName(name), password, roomName));
+        setStatus(room, PlayerStatus.IN_ROOM);
+
+        return room;
     }
 
     /**
@@ -211,11 +212,16 @@ public final class LinkRoomSource implements RoomSource<LinkParticipant> {
      * @param found    the room
      * @param password the typed password, empty for a room without one
      * @return the created {@link RoomSession} instance, closed by the caller
-     * @throws IOException if Beacon.Link is not connected
+     * @throws IOException           if the room cannot be joined or the run has no Beacon.Link
+     * @throws IllegalStateException if Beacon.Link is not connected
      */
     @Override
     public @NotNull RoomSession<LinkParticipant> join(@NotNull String name, @NotNull FoundRoom<LinkParticipant> found, @NotNull String password) throws IOException {
-        return this.showInRoom(this.factory.join(this.requireNetwork(), found, password, this.findName(name)));
+        RoomSession<LinkParticipant> room = this.factory.join(this.requireNetwork(), found, password, this.findName(name));
+
+        setStatus(room, PlayerStatus.IN_ROOM);
+
+        return room;
     }
 
 
