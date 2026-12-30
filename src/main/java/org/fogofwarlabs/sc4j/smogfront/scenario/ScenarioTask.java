@@ -20,7 +20,11 @@ import org.fogofwarlabs.sc4j.engine.game.Game;
 import org.fogofwarlabs.sc4j.engine.game.MapReference;
 import org.fogofwarlabs.sc4j.engine.lifecycle.RemovalCause;
 import org.fogofwarlabs.sc4j.engine.math.FixedPointUtils;
-import org.fogofwarlabs.sc4j.engine.mod.*;
+import org.fogofwarlabs.sc4j.engine.mod.LaunchRequest;
+import org.fogofwarlabs.sc4j.engine.mod.ModException;
+import org.fogofwarlabs.sc4j.engine.mod.ModRun;
+import org.fogofwarlabs.sc4j.engine.mod.ModTask;
+import org.fogofwarlabs.sc4j.engine.mod.ProgramOptions;
 import org.fogofwarlabs.sc4j.engine.order.OrderSystem;
 import org.fogofwarlabs.sc4j.engine.order.OrderTarget;
 import org.fogofwarlabs.sc4j.engine.player.Player;
@@ -82,7 +86,7 @@ import java.util.Set;
  * ({@link TriggerEditorScenarios#NAMES}). The situations whose name starts with {@code cheat} and does not end with {@code two-persons} run with a
  * computer player as the opponent, the others with a second person who gives no orders. Two runs of the same situation and seed log the same lines.
  */
-public final class ScenarioTask implements HeadlessTask {
+public final class ScenarioTask implements ModTask {
     /**
      * The name of the task.
      */

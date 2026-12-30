@@ -6,7 +6,11 @@ import org.fogofwarlabs.sc4j.engine.file.GameFileFormat;
 import org.fogofwarlabs.sc4j.engine.file.GameFileStart;
 import org.fogofwarlabs.sc4j.engine.file.GameRecording;
 import org.fogofwarlabs.sc4j.engine.game.*;
-import org.fogofwarlabs.sc4j.engine.mod.*;
+import org.fogofwarlabs.sc4j.engine.mod.LaunchRequest;
+import org.fogofwarlabs.sc4j.engine.mod.ModException;
+import org.fogofwarlabs.sc4j.engine.mod.ModRun;
+import org.fogofwarlabs.sc4j.engine.mod.ModTask;
+import org.fogofwarlabs.sc4j.engine.mod.ProgramOptions;
 import org.fogofwarlabs.sc4j.engine.mod.task.SimulateTask;
 import org.fogofwarlabs.sc4j.engine.mod.task.TaskOutputUtils;
 import org.fogofwarlabs.sc4j.engine.simulation.Simulation;
@@ -25,12 +29,12 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Runs games of computer players without window, audio and input and reports how they played: the headless task
+ * Runs games of computer players without window, audio and input and reports how they played: the task
  * {@value #NAME}, which takes the place of the engine's task of that name and keeps its options. Beyond them the task takes the factions,
  * the teams and the levels of the slots of the map, a slot that a person who does nothing plays, and a number of games, which are played with
  * one seed after the other. The task logs one line per game with the outcome and, for each side, what {@link SideReport} observed.
  */
-public final class ComputerSimulateTask implements HeadlessTask {
+public final class ComputerSimulateTask implements ModTask {
     /**
      * The name of the task.
      */
