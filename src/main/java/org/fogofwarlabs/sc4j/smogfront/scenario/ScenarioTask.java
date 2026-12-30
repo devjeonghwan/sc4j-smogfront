@@ -82,7 +82,7 @@ import java.util.Set;
  * ({@link TriggerEditorScenarios#NAMES}). The situations whose name starts with {@code cheat} and does not end with {@code two-persons} run with a
  * computer player as the opponent, the others with a second person who gives no orders. Two runs of the same situation and seed log the same lines.
  */
-public final class ScenarioTask implements HeadlessTask {
+public final class ScenarioTask implements ModTask {
     /**
      * The name of the task.
      */
