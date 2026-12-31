@@ -79,7 +79,7 @@ python assets/terrain/build.py [--tileset <이름>] [--blender <실행 파일>]
 
 | 명령 | 만드는 것 |
 |---|---|
-| `python assets/2d/cut.py` | 아이콘, 커서, 이펙트, 데칼, 문장, 로고, 스모그 밀도, 런처 아이콘과 배너 |
+| `python assets/2d/cut.py` | 아이콘, 커서, 이펙트, 데칼, 문장, 로고, 스모그 밀도, 런처 배너 |
 | `python assets/2d/front_cut.py` | 메뉴 배경, 패널, 버튼, 초상화 |
 | `python assets/2d/hud_cut.py` | 게임 화면의 판, 테두리, 버튼 |
 | `python assets/2d/puffs.py` | 연기 아틀라스 |

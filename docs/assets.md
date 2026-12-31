@@ -79,7 +79,7 @@ Renders the tileset `smogland`, `mire` or `frost` to `pack/tiles/<name>.png` and
 
 | Command | Writes |
 |---|---|
-| `python assets/2d/cut.py` | icons, cursors, effects, decals, emblems, logo, smog density, launcher icon and banner |
+| `python assets/2d/cut.py` | icons, cursors, effects, decals, emblems, logo, smog density, launcher banner |
 | `python assets/2d/front_cut.py` | menu backdrop, panel, buttons, portraits |
 | `python assets/2d/hud_cut.py` | plates, frames and buttons of the game screen |
 | `python assets/2d/puffs.py` | smoke atlas |
