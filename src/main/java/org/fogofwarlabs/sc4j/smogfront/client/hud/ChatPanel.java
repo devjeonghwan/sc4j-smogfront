@@ -230,32 +230,13 @@ public final class ChatPanel extends Widget implements MessageDisplay {
         int color = theme.getColor(HudStyles.MESSAGE_COLOR);
         float lineHeight = font.getLineHeight() + scale.of(LINE_GAP);
         float lineY = y + this.getHeight() - font.getLineHeight();
-        float shadow = scale.of(SHADOW_OFFSET);
 
-        DrawUtils.drawRight(canvas, font, this.status, x + this.getWidth(), y, shadow, theme.getColor(HudStyles.STATUS_COLOR));
+        DrawUtils.drawRight(canvas, font, this.status, x + this.getWidth(), y, scale.of(SHADOW_OFFSET), theme.getColor(HudStyles.STATUS_COLOR));
 
         if (this.console.isOpen()) {
-            TextEditModel editor = this.console.getCommandLine().getEditor();
-            float padding = scale.of(FIELD_PADDING);
-            float fieldWidth = Math.min(scale.of(FIELD_WIDTH), this.getWidth());
-            float fieldTop = lineY - padding;
-            float fieldHeight = font.getLineHeight() + 2 * padding;
-            float thickness = scale.of(ACCENT_THICKNESS);
+            this.drawTypedLine(canvas, theme, x, lineY);
 
-            canvas.fillRectangle(x, fieldTop, fieldWidth, fieldHeight, FIELD_COLOR);
-            canvas.fillRectangle(x, fieldTop + fieldHeight - thickness, fieldWidth, thickness, theme.getColor(HudThemeUtils.ACCENT));
-            canvas.setClip(Math.round(x), Math.round(fieldTop), Math.round(fieldWidth - padding), Math.round(fieldHeight));
-
-            float textLeft = DrawUtils.drawShadowed(canvas, font, Console.PROMPT, x + padding, lineY, shadow, color);
-
-            DrawUtils.drawShadow(canvas, font, editor.getShownText(), textLeft, lineY, shadow, color);
-
-            float caretLeft = FieldSkinUtils.drawEditedText(canvas, font, editor, 0, textLeft, lineY, color, theme.getColor(Widget.SELECTION_COLOR));
-
-            DrawUtils.drawShadowed(canvas, font, CARET, caretLeft, lineY, shadow, color);
-            canvas.setClip(0, 0, -1, -1);
-
-            lineY -= padding + scale.of(FIELD_GAP);
+            lineY -= scale.of(FIELD_PADDING) + scale.of(FIELD_GAP);
         }
 
         for (int index = messages.getLineCount() - 1; index >= 0; index--) {
@@ -267,6 +248,35 @@ public final class ChatPanel extends Widget implements MessageDisplay {
                 drawLine(canvas, font, scale, messages.getLine(index), x, lineY, color & ~ALPHA_MASK | alpha);
             }
         }
+    }
+
+    /**
+     * Draws the typed line in its field: the prompt, the edited text with its selection and composition, and the caret.
+     */
+    private void drawTypedLine(@NotNull Canvas canvas, @NotNull Theme theme, float x, float y) {
+        TextEditModel editor = this.console.getCommandLine().getEditor();
+        InterfaceScale scale = InterfaceScale.of(theme);
+        Font font = theme.get(Widget.FONT);
+        int color = theme.getColor(HudStyles.MESSAGE_COLOR);
+        float shadow = scale.of(SHADOW_OFFSET);
+        float padding = scale.of(FIELD_PADDING);
+        float fieldWidth = Math.min(scale.of(FIELD_WIDTH), this.getWidth());
+        float fieldTop = y - padding;
+        float fieldHeight = font.getLineHeight() + 2 * padding;
+        float thickness = scale.of(ACCENT_THICKNESS);
+
+        canvas.fillRectangle(x, fieldTop, fieldWidth, fieldHeight, FIELD_COLOR);
+        canvas.fillRectangle(x, fieldTop + fieldHeight - thickness, fieldWidth, thickness, theme.getColor(HudThemeUtils.ACCENT));
+        canvas.setClip(Math.round(x), Math.round(fieldTop), Math.round(fieldWidth - padding), Math.round(fieldHeight));
+
+        float textLeft = DrawUtils.drawShadowed(canvas, font, Console.PROMPT, x + padding, y, shadow, color);
+
+        DrawUtils.drawShadow(canvas, font, editor.getShownText(), textLeft, y, shadow, color);
+
+        float caretLeft = FieldSkinUtils.drawEditedText(canvas, font, editor, 0, textLeft, y, color, theme.getColor(Widget.SELECTION_COLOR));
+
+        DrawUtils.drawShadowed(canvas, font, CARET, caretLeft, y, shadow, color);
+        canvas.setClip(0, 0, -1, -1);
     }
 
     /**
