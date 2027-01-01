@@ -176,7 +176,7 @@ public final class ChatPanel extends Widget implements MessageDisplay {
      * @param text  the text of the line
      */
     public void addChatLine(@NotNull String name, int color, @NotNull String text) {
-        this.addMessage(StyledText.builder().append(name, color).append(NAME_SEPARATOR).append(text).build());
+        this.addMessage(new StyledText.Builder().append(name, color).append(NAME_SEPARATOR).append(text).build());
     }
 
     /**
@@ -187,7 +187,7 @@ public final class ChatPanel extends Widget implements MessageDisplay {
      * @param text  the text of the notice
      */
     public void addSideNotice(@NotNull String name, int color, @NotNull String text) {
-        this.addMessage(StyledText.builder().append(name, color).append(" ").append(text).build());
+        this.addMessage(new StyledText.Builder().append(name, color).append(" ").append(text).build());
     }
 
     /**

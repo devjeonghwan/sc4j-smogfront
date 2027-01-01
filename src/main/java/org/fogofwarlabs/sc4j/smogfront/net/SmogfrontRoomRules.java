@@ -73,7 +73,7 @@ public final class SmogfrontRoomRules extends StandardRoomRules {
     public static @NotNull NetworkGameSettings createNetworkSettings() {
         WaitingTimes waitingTimes = WaitingTimes.STANDARD.withDropTimes(ConnectionState.CONNECTED, DROP_REQUEST_MILLISECONDS, DROP_MILLISECONDS);
 
-        return new NetworkGameSettings(TickRate.ofMilliseconds(SmogfrontRules.TICK_MILLISECONDS))
+        return new NetworkGameSettings(TickRate.ofMillis(SmogfrontRules.TICK_MILLISECONDS))
                 .withTimeouts(new TransportTimeouts(TransportTimeouts.DEFAULT_RESEND_MILLIS, waitingTimes));
     }
 
