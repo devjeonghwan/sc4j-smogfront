@@ -180,8 +180,9 @@ public final class SmogfrontRoomRules extends StandardRoomRules {
     }
 
     /**
-     * Checks a change a member asks for, or a guest's join. A host change ({@link RoomChange#isHostChange()}) of another member than the host is
-     * refused by the lobby before the rules see it; a refused join refuses the guest as if the room were full. A leave is not checked.
+     * Checks a change that a member asks for, or the join of a member. The lobby refuses a host change ({@link RoomChange#isHostChange()}) of
+     * another member than the host without a call of the rules. A guest whose join is refused is refused as if the room were full; if the join of
+     * the host is refused, the room is not opened. A leave is not checked.
      * <p>
      * The change passes the engine's default checks and leads to a valid room ({@link #isValid}).
      *
